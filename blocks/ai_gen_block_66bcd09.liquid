@@ -1,0 +1,443 @@
+{% doc %}
+  @prompt
+    Create a numbered pagination component for collection pages that displays all page numbers as clickable links (e.g., 1, 2, 3, 4, 5...) instead of just previous/next buttons. Include ellipsis (...) for large page counts and highlight the current page.
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-pagination-{{ ai_gen_id }} {
+    display: block;
+    width: {{ block.settings.desktop_width_percent }}%;
+    max-width: 100%;
+  }
+
+  .ai-pagination-wrapper-{{ ai_gen_id }} {
+    display: flex;
+    justify-content: {{ block.settings.alignment }};
+    align-items: center;
+    gap: {{ block.settings.gap }}px;
+    flex-wrap: wrap;
+  }
+
+  .ai-pagination-item-{{ ai_gen_id }} {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: {{ block.settings.item_size }}px;
+    height: {{ block.settings.item_size }}px;
+    padding: 0 {{ block.settings.item_padding }}px;
+    background-color: {{ block.settings.item_background }};
+    color: {{ block.settings.item_text_color }};
+    border: {{ block.settings.border_width }}px solid {{ block.settings.border_color }};
+    border-radius: {{ block.settings.border_radius }}px;
+    text-decoration: none;
+    font-size: {{ block.settings.font_size }}px;
+    font-weight: {{ block.settings.font_weight }};
+    transition: all 0.2s ease;
+    cursor: pointer;
+  }
+
+  .ai-pagination-item-{{ ai_gen_id }}:hover {
+    background-color: {{ block.settings.item_hover_background }};
+    color: {{ block.settings.item_hover_text_color }};
+    border-color: {{ block.settings.border_hover_color }};
+  }
+
+  .ai-pagination-item-{{ ai_gen_id }}.active {
+    background-color: {{ block.settings.active_background }};
+    color: {{ block.settings.active_text_color }};
+    border-color: {{ block.settings.active_border_color }};
+    cursor: default;
+    pointer-events: none;
+  }
+
+  .ai-pagination-item-{{ ai_gen_id }}.disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  .ai-pagination-ellipsis-{{ ai_gen_id }} {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: {{ block.settings.item_size }}px;
+    height: {{ block.settings.item_size }}px;
+    color: {{ block.settings.item_text_color }};
+    font-size: {{ block.settings.font_size }}px;
+    user-select: none;
+  }
+
+  .ai-pagination-arrow-{{ ai_gen_id }} {
+    width: 16px;
+    height: 16px;
+    stroke: currentColor;
+    stroke-width: 2;
+    fill: none;
+  }
+
+  @media screen and (max-width: 749px) {
+    .ai-pagination-item-{{ ai_gen_id }} {
+      min-width: {{ block.settings.item_size | times: 0.85 }}px;
+      height: {{ block.settings.item_size | times: 0.85 }}px;
+      font-size: {{ block.settings.font_size | times: 0.9 }}px;
+    }
+
+    .ai-pagination-ellipsis-{{ ai_gen_id }} {
+      min-width: {{ block.settings.item_size | times: 0.85 }}px;
+      height: {{ block.settings.item_size | times: 0.85 }}px;
+      font-size: {{ block.settings.font_size | times: 0.9 }}px;
+    }
+  }
+{% endstyle %}
+
+<pagination-component-{{ ai_gen_id }}
+  class="ai-pagination-{{ ai_gen_id }}"
+  {{ block.shopify_attributes }}
+>
+  {% if paginate %}
+    <div class="ai-pagination-wrapper-{{ ai_gen_id }}">
+      {% if paginate.previous %}
+        <a
+          href="{{ paginate.previous.url }}"
+          class="ai-pagination-item-{{ ai_gen_id }}"
+          aria-label="Previous page"
+        >
+          <svg class="ai-pagination-arrow-{{ ai_gen_id }}" viewBox="0 0 24 24">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </a>
+      {% else %}
+        <span class="ai-pagination-item-{{ ai_gen_id }} disabled" aria-label="Previous page">
+          <svg class="ai-pagination-arrow-{{ ai_gen_id }}" viewBox="0 0 24 24">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </span>
+      {% endif %}
+
+      {% liquid
+        assign current_page = paginate.current_page
+        assign total_pages = paginate.pages
+        assign max_visible = block.settings.max_visible_pages
+        assign show_first = false
+        assign show_last = false
+        assign start_page = 1
+        assign end_page = total_pages
+
+        if total_pages > max_visible
+          assign half_visible = max_visible | divided_by: 2
+          assign start_page = current_page | minus: half_visible
+          assign end_page = current_page | plus: half_visible
+
+          if start_page < 1
+            assign start_page = 1
+            assign end_page = max_visible
+          endif
+
+          if end_page > total_pages
+            assign end_page = total_pages
+            assign start_page = total_pages | minus: max_visible | plus: 1
+          endif
+
+          assign total_minus_one = total_pages | minus: 1
+
+          if start_page > 2
+            assign show_first = true
+          endif
+
+          if end_page < total_minus_one
+            assign show_last = true
+          endif
+        endif
+      %}
+
+      {% if show_first %}
+        <a href="{{ paginate.parts.first.url }}" class="ai-pagination-item-{{ ai_gen_id }}">
+          1
+        </a>
+        {% if start_page > 2 %}
+          <span class="ai-pagination-ellipsis-{{ ai_gen_id }}">...</span>
+        {% endif %}
+      {% endif %}
+
+      {% for i in (start_page..end_page) %}
+        {% if i == current_page %}
+          <span class="ai-pagination-item-{{ ai_gen_id }} active" aria-current="page">
+            {{ i }}
+          </span>
+        {% else %}
+          {% assign page_part = paginate.parts | where: 'title', i | first %}
+          <a href="{{ page_part.url }}" class="ai-pagination-item-{{ ai_gen_id }}">
+            {{ i }}
+          </a>
+        {% endif %}
+      {% endfor %}
+
+      {% if show_last %}
+        {% assign total_minus_one = total_pages | minus: 1 %}
+        {% if end_page < total_minus_one %}
+          <span class="ai-pagination-ellipsis-{{ ai_gen_id }}">...</span>
+        {% endif %}
+        <a href="{{ paginate.parts.last.url }}" class="ai-pagination-item-{{ ai_gen_id }}">
+          {{ total_pages }}
+        </a>
+      {% endif %}
+
+      {% if paginate.next %}
+        <a
+          href="{{ paginate.next.url }}"
+          class="ai-pagination-item-{{ ai_gen_id }}"
+          aria-label="Next page"
+        >
+          <svg class="ai-pagination-arrow-{{ ai_gen_id }}" viewBox="0 0 24 24">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </a>
+      {% else %}
+        <span class="ai-pagination-item-{{ ai_gen_id }} disabled" aria-label="Next page">
+          <svg class="ai-pagination-arrow-{{ ai_gen_id }}" viewBox="0 0 24 24">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </span>
+      {% endif %}
+    </div>
+  {% else %}
+    <div class="ai-pagination-wrapper-{{ ai_gen_id }}" style="justify-content: center; padding: 20px; color: #999; font-style: italic;">
+      Add this block to a collection page with pagination enabled
+    </div>
+  {% endif %}
+</pagination-component-{{ ai_gen_id }}>
+
+<script>
+  (function() {
+    class PaginationComponent{{ ai_gen_id }} extends HTMLElement {
+      constructor() {
+        super();
+      }
+
+      connectedCallback() {
+        this.setupAccessibility();
+      }
+
+      setupAccessibility() {
+        const activeItem = this.querySelector('.ai-pagination-item-{{ ai_gen_id }}.active');
+        if (activeItem) {
+          activeItem.setAttribute('aria-current', 'page');
+        }
+      }
+    }
+
+    customElements.define('pagination-component-{{ ai_gen_id }}', PaginationComponent{{ ai_gen_id }});
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Numbered pagination",
+  "tag": null,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Alignment",
+      "options": [
+        {
+          "value": "flex-start",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "flex-end",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "range",
+      "id": "desktop_width_percent",
+      "label": "Desktop width",
+      "min": 50,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "max_visible_pages",
+      "label": "Maximum visible page numbers",
+      "min": 5,
+      "max": 15,
+      "step": 2,
+      "default": 7
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "label": "Space between items",
+      "min": 4,
+      "max": 20,
+      "step": 2,
+      "unit": "px",
+      "default": 8
+    },
+    {
+      "type": "header",
+      "content": "Item style"
+    },
+    {
+      "type": "range",
+      "id": "item_size",
+      "label": "Item size",
+      "min": 32,
+      "max": 60,
+      "step": 4,
+      "unit": "px",
+      "default": 44
+    },
+    {
+      "type": "range",
+      "id": "item_padding",
+      "label": "Item padding",
+      "min": 4,
+      "max": 20,
+      "step": 2,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "label": "Border radius",
+      "min": 0,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "border_width",
+      "label": "Border width",
+      "min": 0,
+      "max": 4,
+      "step": 1,
+      "unit": "px",
+      "default": 1
+    },
+    {
+      "type": "range",
+      "id": "font_size",
+      "label": "Font size",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 15
+    },
+    {
+      "type": "select",
+      "id": "font_weight",
+      "label": "Font weight",
+      "options": [
+        {
+          "value": "400",
+          "label": "Normal"
+        },
+        {
+          "value": "500",
+          "label": "Medium"
+        },
+        {
+          "value": "600",
+          "label": "Semi-bold"
+        },
+        {
+          "value": "700",
+          "label": "Bold"
+        }
+      ],
+      "default": "500"
+    },
+    {
+      "type": "header",
+      "content": "Default state colors"
+    },
+    {
+      "type": "color",
+      "id": "item_background",
+      "label": "Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "item_text_color",
+      "label": "Text",
+      "default": "#30316e"
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Border",
+      "default": "#cbd0e0"
+    },
+    {
+      "type": "header",
+      "content": "Hover state colors"
+    },
+    {
+      "type": "color",
+      "id": "item_hover_background",
+      "label": "Background",
+      "default": "#4d4e8e"
+    },
+    {
+      "type": "color",
+      "id": "item_hover_text_color",
+      "label": "Text",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "border_hover_color",
+      "label": "Border",
+      "default": "#4d4e8e"
+    },
+    {
+      "type": "header",
+      "content": "Active page colors"
+    },
+    {
+      "type": "color",
+      "id": "active_background",
+      "label": "Background",
+      "default": "#30316e"
+    },
+    {
+      "type": "color",
+      "id": "active_text_color",
+      "label": "Text",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "active_border_color",
+      "label": "Border",
+      "default": "#30316e"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Numbered pagination"
+    }
+  ]
+}
+{% endschema %}
