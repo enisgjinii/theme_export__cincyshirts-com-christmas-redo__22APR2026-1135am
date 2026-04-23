@@ -8,8 +8,14 @@ The operational rules for this project are maintained in:
 
 - `/agents.md` (root)
 - `/.github/copilot-instructions.md`
+- `/.github/project-history/fiverr-client-conversation-apr-2026.md` (client/discovery transcript archive)
 
 If guidance conflicts, prefer the stricter rule and keep work within Phase 1 boundaries.
+
+## Client context archive
+
+- Detailed Fiverr discovery + agreement transcript is archived at `/.github/project-history/fiverr-client-conversation-apr-2026.md`.
+- Use it for scope intent and timeline context; do not let it override stricter technical safety constraints in this repository.
 
 ## Scope gate
 
