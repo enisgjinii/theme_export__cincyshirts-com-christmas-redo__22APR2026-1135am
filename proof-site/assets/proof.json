@@ -1,0 +1,38 @@
+{
+  "generatedAt": "2026-04-29T14:37:22.705Z",
+  "metrics": {
+    "products": 6619,
+    "readyProducts": 1656,
+    "generatedVariants": 106006,
+    "reviewItems": 5130,
+    "skuCollisions": 0,
+    "liveTestSkus": 13
+  },
+  "live": {
+    "title": "Embrace Change",
+    "handle": "embrace-change",
+    "variantCount": 13,
+    "firstSku": "CN18494-TEE-SOFT-SAPPHIRE-S",
+    "skus": [
+      "CN18494-TEE-SOFT-SAPPHIRE-S",
+      "CN18494-TEE-SOFT-SAPPHIRE-M",
+      "CN18494-TEE-SOFT-SAPPHIRE-L",
+      "CN18494-TEE-SOFT-SAPPHIRE-XL",
+      "CN18494-TEE-SOFT-SAPPHIRE-2X",
+      "CN18494-TEE-SOFT-SAPPHIRE-3X",
+      "CN18494-TEE-CC-SAPPHIRE-S",
+      "CN18494-TEE-CC-SAPPHIRE-M",
+      "CN18494-TEE-CC-SAPPHIRE-L",
+      "CN18494-TEE-CC-SAPPHIRE-XL",
+      "CN18494-TEE-CC-SAPPHIRE-2X",
+      "CN18494-TEE-CC-SAPPHIRE-3X",
+      "CN18494-TEE-CC-SAPPHIRE-4X"
+    ]
+  },
+  "scope": {
+    "store": "Cincy Shirts only",
+    "phase": "Phase 1 single-color logic",
+    "fullCatalogPushed": false,
+    "liveTest": "Embrace Change SKU update only"
+  }
+}

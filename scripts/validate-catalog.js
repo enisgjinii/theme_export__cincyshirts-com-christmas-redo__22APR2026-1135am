@@ -7,6 +7,8 @@ const path = require('node:path');
 const ROOT = path.resolve(__dirname, '..');
 const DATA_DIR = path.join(ROOT, 'data');
 const CATALOG_PATH = path.join(DATA_DIR, 'garment-catalog.json');
+const PRODUCTS_PATH = path.join(DATA_DIR, 'products.json');
+const CURRENT_SKUS_PATH = path.join(DATA_DIR, 'current-skus.json');
 
 const REQUIRED_ENV = [
   'SHOPIFY_STORE_DOMAIN',
@@ -17,8 +19,9 @@ const REQUIRED_ENV = [
 ];
 
 const ALLOWED_GARMENTS = new Set(['TEE', 'HOOD', 'CREW', 'LTEE', 'LSL', 'YTEE', 'TANK']);
-const ALLOWED_BRANDS = new Set(['CC', 'BELLA', 'GILDAN', 'NEXT']);
-const UPPER_TOKEN = /^[A-Z0-9]+$/;
+const ALLOWED_BRANDS = new Set(['CC', 'BELLA', 'GILDAN', 'NEXT', 'RS', 'IND']);
+const UPPER_TOKEN = /^[A-Z0-9/]+$/;
+const ART_CODE_RE = /^CN\d{4,5}$/;
 
 function fail(message) {
   console.error(`[validate] ERROR: ${message}`);
@@ -88,6 +91,11 @@ function validateCatalog(catalog) {
       errors += 1;
     }
 
+    if (row.price_by_size && typeof row.price_by_size !== 'object') {
+      console.error(`[validate] ${label}: price_by_size must be an object when present`);
+      errors += 1;
+    }
+
     for (const color of row.colors_available || []) {
       if (!UPPER_TOKEN.test(color)) {
         console.error(`[validate] ${label}: color '${color}' must be uppercase alphanumeric`);
@@ -100,6 +108,11 @@ function validateCatalog(catalog) {
         console.error(`[validate] ${label}: size '${size}' must be uppercase`);
         errors += 1;
       }
+
+      if (row.price_by_size && row.price_by_size[size] !== undefined && Number.isNaN(Number(row.price_by_size[size]))) {
+        console.error(`[validate] ${label}: price_by_size.${size} must be numeric`);
+        errors += 1;
+      }
     }
   }
 
@@ -110,11 +123,103 @@ function validateCatalog(catalog) {
   console.log(`[validate] Catalog looks good (${catalog.length} entries).`);
 }
 
+function validateProducts(products) {
+  if (!Array.isArray(products)) {
+    fail('products.json must contain a top-level array');
+  }
+
+  if (products.length === 0) {
+    fail('products.json cannot be empty');
+  }
+
+  let errors = 0;
+  const artCodes = new Set();
+
+  for (let i = 0; i < products.length; i += 1) {
+    const row = products[i];
+    const label = `product row ${i + 1}`;
+
+    if (!row.product_title || typeof row.product_title !== 'string') {
+      console.error(`[validate] ${label}: product_title is required`);
+      errors += 1;
+    }
+
+    const artCode = String(row.art_code || '').toUpperCase();
+    if (!ART_CODE_RE.test(artCode)) {
+      console.error(`[validate] ${label}: art_code must match CN0000 or CN00000 Phase 1 format`);
+      errors += 1;
+    } else if (artCodes.has(artCode)) {
+      console.error(`[validate] ${label}: duplicate art_code '${artCode}'`);
+      errors += 1;
+    } else {
+      artCodes.add(artCode);
+    }
+
+    if (Array.isArray(row.colors) && row.colors.length > 0) {
+      console.error(`[validate] ${label}: colors array is Phase 2+ behavior; use exactly one color_phase1`);
+      errors += 1;
+    }
+
+    const color = String(row.color_phase1 || '').toUpperCase();
+    if (!UPPER_TOKEN.test(color)) {
+      console.error(`[validate] ${label}: color_phase1 is required and must be uppercase alphanumeric`);
+      errors += 1;
+    }
+
+    if (typeof row.active !== 'boolean') {
+      console.error(`[validate] ${label}: active must be true or false`);
+      errors += 1;
+    }
+  }
+
+  if (errors > 0) {
+    fail(`Product validation failed with ${errors} issue(s)`);
+  }
+
+  console.log(`[validate] Products look good (${products.length} entries).`);
+}
+
+function validateCurrentSkus(currentSkus) {
+  if (!Array.isArray(currentSkus)) {
+    fail('current-skus.json must contain a top-level array');
+  }
+
+  let errors = 0;
+  const seen = new Set();
+
+  for (let i = 0; i < currentSkus.length; i += 1) {
+    const sku = String(currentSkus[i] || '').toUpperCase();
+    const label = `current SKU row ${i + 1}`;
+
+    if (!sku) {
+      console.error(`[validate] ${label}: current SKU cannot be blank`);
+      errors += 1;
+    }
+
+    if (seen.has(sku)) {
+      console.error(`[validate] ${label}: duplicate current SKU '${sku}'`);
+      errors += 1;
+    }
+
+    seen.add(sku);
+  }
+
+  if (errors > 0) {
+    fail(`Current SKU validation failed with ${errors} issue(s)`);
+  }
+
+  console.log(`[validate] Current SKU reference looks good (${currentSkus.length} entries).`);
+}
+
 function main() {
   console.log('[validate] Starting Phase 1 catalog validation...');
   validateEnv();
   const catalog = loadJson(CATALOG_PATH);
+  const products = loadJson(PRODUCTS_PATH);
+  const currentSkus = loadJson(CURRENT_SKUS_PATH);
   validateCatalog(catalog);
+  validateProducts(products);
+  validateCurrentSkus(currentSkus);
   console.log('[validate] Completed successfully.');
 }
 

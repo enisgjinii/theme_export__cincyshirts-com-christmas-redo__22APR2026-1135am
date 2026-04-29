@@ -14,6 +14,7 @@ Keep this as-is for now:
 
 - `SHOPIFY_STORE_DOMAIN=cincyshirts.myshopify.com`
 - `DRY_RUN=true`
+- `LIVE_SHOPIFY_APPROVED=false`
 
 ## 2) Install dependencies (one time)
 
@@ -27,27 +28,35 @@ Update these files with your real data:
 - [ ] `data/current-skus.json` (Sheet 2: Current SKUs)
 - [ ] `data/garment-catalog.json` (Sheet 3: Garment Catalog)
 
-## 4) Run validation + SKU generation
+## 4) Import sheet data and run the full local workflow
 
-- [ ] `npm run validate`
-- [ ] `npm run generate`
+- [ ] `npm run refresh`
+- [ ] `npm run preview`
+- [ ] Open `http://127.0.0.1:3000`
 
 Then review:
 
 - [ ] `data/sku-map.json`
+- [ ] `data/local-run-report.md`
+- [ ] `data/local-workbook-import-report.md`
+- [ ] `data/product-review.json`
+- [ ] Latest `data/snapshot-*.json`
 - [ ] Summary counts (`variants_generated`, `collision_with_current`, etc.)
 
 ## 5) Resolve issues before any push
 
 - [ ] Fix any malformed data
+- [ ] Review products missing Phase 1 color
+- [ ] Review products where the selected color is not in the garment catalog
 - [ ] Fix any unexpected SKU collisions
 - [ ] Re-run `npm run validate && npm run generate` until clean
 
 ## 6) Stage-test safely
 
-- [ ] Create a small tagged set in Shopify (e.g., `staging-test`)
+- [ ] Pick 1-3 ready products from the local admin preview
 - [ ] Keep `DRY_RUN=true`
-- [ ] Run `npm run push` to create snapshot + verify flow
+- [ ] Run `npm run stage:dry-run` to create `data/staged-sku-map.json` and dry-run only that small subset
+- [ ] Review `data/staged-run-report.md`
 - [ ] Run `npm run rollback` to verify rollback simulation
 
 ## 7) Production readiness gate (do not skip)
@@ -61,11 +70,12 @@ Only proceed if all are true:
 
 ## 8) Important current limitation
 
-`npm run push` and `npm run rollback` are currently **dry-run-safe placeholders** for live Shopify mutations.
+`npm run push` and `npm run rollback` are safe for local review while `DRY_RUN=true`.
 
 That means:
 
 - They create/read snapshots and validate flow
-- They do **not** yet execute real live mutation/restore calls when `DRY_RUN=false`
+- They do **not** execute Shopify mutations during local dry-run
+- They refuse live execution unless `LIVE_SHOPIFY_APPROVED=true` is explicitly set
 
-If you want, next step is implementing real Shopify bulk mutation logic (batch <= 250, halt on first API error, report failing SKU).
+Do not set `DRY_RUN=false` or `LIVE_SHOPIFY_APPROVED=true` until dry-run output, staging tests, collision review, and rollback path are approved.

@@ -1,0 +1,14 @@
+Admin API access token
+Use your access token to request data from the Admin API.
+
+To protect your data, you’ll only be able to reveal your Admin API token once. Copy and save your Admin API access token in a secure place.
+Admin API access token text field
+d2290330f0d5a796e9250f749a223d44
+Created May 8, 2018 at 17:17 UTC
+
+Storefront API access token
+Use your access token to request data from Storefront API.
+
+Storefront API access token text field
+7fc33a1ff11fdb108f6822ec3a8a8fc8
+Created May 8, 2018 at 17:17 UTC

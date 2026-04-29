@@ -1,0 +1,185 @@
+{
+  "generated_at": "2026-04-29T14:10:55.810Z",
+  "staged": true,
+  "summary": {
+    "staged_products": 1,
+    "variants_generated": 13
+  },
+  "stage_filter": {
+    "mode": "LIVE_VERIFIED_STAGE",
+    "selected_art_codes": [
+      "CN18494"
+    ]
+  },
+  "variants": [
+    {
+      "product_title": "Embrace Change",
+      "art_code": "CN18494",
+      "phase1_color": "SAPPHIRE",
+      "garment_code": "TEE",
+      "brand_code": "SOFT",
+      "style": "Softstyle T-Shirt",
+      "garment_group": "tshirt",
+      "size": "S",
+      "sku": "CN18494-TEE-SOFT-SAPPHIRE-S",
+      "retail_price": 30,
+      "source": "live_staged_test"
+    },
+    {
+      "product_title": "Embrace Change",
+      "art_code": "CN18494",
+      "phase1_color": "SAPPHIRE",
+      "garment_code": "TEE",
+      "brand_code": "SOFT",
+      "style": "Softstyle T-Shirt",
+      "garment_group": "tshirt",
+      "size": "M",
+      "sku": "CN18494-TEE-SOFT-SAPPHIRE-M",
+      "retail_price": 30,
+      "source": "live_staged_test"
+    },
+    {
+      "product_title": "Embrace Change",
+      "art_code": "CN18494",
+      "phase1_color": "SAPPHIRE",
+      "garment_code": "TEE",
+      "brand_code": "SOFT",
+      "style": "Softstyle T-Shirt",
+      "garment_group": "tshirt",
+      "size": "L",
+      "sku": "CN18494-TEE-SOFT-SAPPHIRE-L",
+      "retail_price": 30,
+      "source": "live_staged_test"
+    },
+    {
+      "product_title": "Embrace Change",
+      "art_code": "CN18494",
+      "phase1_color": "SAPPHIRE",
+      "garment_code": "TEE",
+      "brand_code": "SOFT",
+      "style": "Softstyle T-Shirt",
+      "garment_group": "tshirt",
+      "size": "XL",
+      "sku": "CN18494-TEE-SOFT-SAPPHIRE-XL",
+      "retail_price": 30,
+      "source": "live_staged_test"
+    },
+    {
+      "product_title": "Embrace Change",
+      "art_code": "CN18494",
+      "phase1_color": "SAPPHIRE",
+      "garment_code": "TEE",
+      "brand_code": "SOFT",
+      "style": "Softstyle T-Shirt",
+      "garment_group": "tshirt",
+      "size": "2X",
+      "sku": "CN18494-TEE-SOFT-SAPPHIRE-2X",
+      "retail_price": 30,
+      "source": "live_staged_test"
+    },
+    {
+      "product_title": "Embrace Change",
+      "art_code": "CN18494",
+      "phase1_color": "SAPPHIRE",
+      "garment_code": "TEE",
+      "brand_code": "SOFT",
+      "style": "Softstyle T-Shirt",
+      "garment_group": "tshirt",
+      "size": "3X",
+      "sku": "CN18494-TEE-SOFT-SAPPHIRE-3X",
+      "retail_price": 30,
+      "source": "live_staged_test"
+    },
+    {
+      "product_title": "Embrace Change",
+      "art_code": "CN18494",
+      "phase1_color": "SAPPHIRE",
+      "garment_code": "TEE",
+      "brand_code": "CC",
+      "style": "Comfort Colors Garment-Dyed Heavyweight T-Shirt",
+      "garment_group": "tshirt",
+      "size": "S",
+      "sku": "CN18494-TEE-CC-SAPPHIRE-S",
+      "retail_price": 32.99,
+      "source": "live_staged_test"
+    },
+    {
+      "product_title": "Embrace Change",
+      "art_code": "CN18494",
+      "phase1_color": "SAPPHIRE",
+      "garment_code": "TEE",
+      "brand_code": "CC",
+      "style": "Comfort Colors Garment-Dyed Heavyweight T-Shirt",
+      "garment_group": "tshirt",
+      "size": "M",
+      "sku": "CN18494-TEE-CC-SAPPHIRE-M",
+      "retail_price": 32.99,
+      "source": "live_staged_test"
+    },
+    {
+      "product_title": "Embrace Change",
+      "art_code": "CN18494",
+      "phase1_color": "SAPPHIRE",
+      "garment_code": "TEE",
+      "brand_code": "CC",
+      "style": "Comfort Colors Garment-Dyed Heavyweight T-Shirt",
+      "garment_group": "tshirt",
+      "size": "L",
+      "sku": "CN18494-TEE-CC-SAPPHIRE-L",
+      "retail_price": 32.99,
+      "source": "live_staged_test"
+    },
+    {
+      "product_title": "Embrace Change",
+      "art_code": "CN18494",
+      "phase1_color": "SAPPHIRE",
+      "garment_code": "TEE",
+      "brand_code": "CC",
+      "style": "Comfort Colors Garment-Dyed Heavyweight T-Shirt",
+      "garment_group": "tshirt",
+      "size": "XL",
+      "sku": "CN18494-TEE-CC-SAPPHIRE-XL",
+      "retail_price": 32.99,
+      "source": "live_staged_test"
+    },
+    {
+      "product_title": "Embrace Change",
+      "art_code": "CN18494",
+      "phase1_color": "SAPPHIRE",
+      "garment_code": "TEE",
+      "brand_code": "CC",
+      "style": "Comfort Colors Garment-Dyed Heavyweight T-Shirt",
+      "garment_group": "tshirt",
+      "size": "2X",
+      "sku": "CN18494-TEE-CC-SAPPHIRE-2X",
+      "retail_price": 32.99,
+      "source": "live_staged_test"
+    },
+    {
+      "product_title": "Embrace Change",
+      "art_code": "CN18494",
+      "phase1_color": "SAPPHIRE",
+      "garment_code": "TEE",
+      "brand_code": "CC",
+      "style": "Comfort Colors Garment-Dyed Heavyweight T-Shirt",
+      "garment_group": "tshirt",
+      "size": "3X",
+      "sku": "CN18494-TEE-CC-SAPPHIRE-3X",
+      "retail_price": 32.99,
+      "source": "live_staged_test"
+    },
+    {
+      "product_title": "Embrace Change",
+      "art_code": "CN18494",
+      "phase1_color": "SAPPHIRE",
+      "garment_code": "TEE",
+      "brand_code": "CC",
+      "style": "Comfort Colors Garment-Dyed Heavyweight T-Shirt",
+      "garment_group": "tshirt",
+      "size": "4X",
+      "sku": "CN18494-TEE-CC-SAPPHIRE-4X",
+      "retail_price": 32.99,
+      "source": "live_staged_test"
+    }
+  ]
+}

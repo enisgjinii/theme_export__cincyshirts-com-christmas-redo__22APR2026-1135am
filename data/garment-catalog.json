@@ -1,18 +1,640 @@
 [
   {
-    "garment_code": "TEE",
+    "garment_code": "CREW",
+    "brand_code": "BELLA",
+    "colors_available": [
+      "BLACK",
+      "FOREST",
+      "GOLD",
+      "HEATHERCHARCOAL",
+      "HEATHERGREY",
+      "HEATHERNAVY",
+      "HEATHERSAPPHIRE",
+      "NATURAL",
+      "NAVY",
+      "PURPLE",
+      "RED",
+      "ROYAL",
+      "WHITE"
+    ],
+    "sizes_available": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2X"
+    ],
+    "price_by_size": {
+      "XS": 49.99,
+      "S": 49.99,
+      "M": 49.99,
+      "L": 49.99,
+      "XL": 49.99,
+      "2X": 49.99
+    },
+    "base_price": 15,
+    "retail_price": 49.99
+  },
+  {
+    "garment_code": "CREW",
     "brand_code": "CC",
-    "colors_available": ["BLACK", "WHITE"],
-    "sizes_available": ["S", "M", "L", "XL"],
-    "base_price": 12.5,
-    "retail_price": 28
+    "colors_available": [
+      "BLUEJEAN",
+      "BUTTER",
+      "CRIMSON",
+      "FLOBLUE",
+      "GREY",
+      "PEPPER",
+      "TERRACOTTA",
+      "TRUENAVY",
+      "WHITE"
+    ],
+    "sizes_available": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2X"
+    ],
+    "price_by_size": {
+      "S": 59.99,
+      "M": 59.99,
+      "L": 59.99,
+      "XL": 59.99,
+      "2X": 59.99
+    },
+    "base_price": 15,
+    "retail_price": 59.99
+  },
+  {
+    "garment_code": "CREW",
+    "brand_code": "GILDAN",
+    "colors_available": [
+      "BLACK",
+      "BROWN",
+      "HEATHERGREY",
+      "HEATHERNAVY",
+      "HEATHERRED",
+      "HEATHERSPORTROYAL",
+      "HELCICONIA",
+      "IRISHGREEN",
+      "NAVY",
+      "ORANGE",
+      "PINK",
+      "PURPLE",
+      "RED",
+      "WHITE"
+    ],
+    "sizes_available": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2X",
+      "3X",
+      "4X",
+      "5X"
+    ],
+    "price_by_size": {
+      "S": 34.99,
+      "M": 34.99,
+      "L": 34.99,
+      "XL": 34.99,
+      "2X": 36.99,
+      "3X": 36.99,
+      "4X": 37.99,
+      "5X": 37.99
+    },
+    "base_price": 15,
+    "retail_price": 34.99
   },
   {
     "garment_code": "HOOD",
     "brand_code": "BELLA",
-    "colors_available": ["BLACK", "NAVY"],
-    "sizes_available": ["S", "M", "L", "XL", "2XL"],
-    "base_price": 20,
-    "retail_price": 48
+    "colors_available": [
+      "BLACK",
+      "FOREST",
+      "HEATHERCHARCOAL",
+      "HEATHERGREY",
+      "HEATHERNAVY",
+      "HEATHERPURPLE",
+      "HEATHERRED",
+      "HEATHERROYAL",
+      "NATURAL",
+      "NAVY",
+      "ORANGE",
+      "PINK",
+      "RED",
+      "ROYAL",
+      "WHITE"
+    ],
+    "sizes_available": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2X",
+      "3X"
+    ],
+    "price_by_size": {
+      "S": 55.99,
+      "M": 55.99,
+      "L": 55.99,
+      "XL": 55.99,
+      "2X": 55.99,
+      "3X": 55.99
+    },
+    "base_price": 15,
+    "retail_price": 55.99
+  },
+  {
+    "garment_code": "HOOD",
+    "brand_code": "IND",
+    "colors_available": [
+      "BLACK",
+      "CHARCOAL",
+      "FORESTGREEN",
+      "HEATHERGREY",
+      "HEATHERROYAL",
+      "KELLY",
+      "MILITARYGREEN",
+      "NATURAL",
+      "ORANGE",
+      "RED",
+      "ROYAL",
+      "WHITE"
+    ],
+    "sizes_available": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2X",
+      "3X",
+      "4X",
+      "5X"
+    ],
+    "price_by_size": {
+      "S": 45.99,
+      "M": 45.99,
+      "L": 45.99,
+      "XL": 45.99,
+      "2X": 45.99,
+      "3X": 47.99,
+      "4X": 48.99,
+      "5X": 48.99
+    },
+    "base_price": 15,
+    "retail_price": 45.99
+  },
+  {
+    "garment_code": "LSL",
+    "brand_code": "GILDAN",
+    "colors_available": [
+      "ORANGE"
+    ],
+    "sizes_available": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2X",
+      "3X"
+    ],
+    "price_by_size": {
+      "S": 32.99,
+      "M": 32.99,
+      "L": 32.99,
+      "XL": 32.99,
+      "2X": 34.99,
+      "3X": 34.99
+    },
+    "base_price": 15,
+    "retail_price": 32.99
+  },
+  {
+    "garment_code": "LSL",
+    "brand_code": "NEXT",
+    "colors_available": [
+      "BLACK",
+      "HEATHERGREY",
+      "NATURAL",
+      "NAVY",
+      "RED",
+      "ROYAL",
+      "WHITE"
+    ],
+    "sizes_available": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2X",
+      "3X"
+    ],
+    "price_by_size": {
+      "S": 32.99,
+      "M": 32.99,
+      "L": 32.99,
+      "XL": 32.99,
+      "2X": 34.99,
+      "3X": 34.99
+    },
+    "base_price": 15,
+    "retail_price": 32.99
+  },
+  {
+    "garment_code": "LTEE",
+    "brand_code": "BELLA",
+    "colors_available": [
+      "BLACK",
+      "CHARCOAL",
+      "DUSTYBLUE",
+      "GOLD",
+      "HEATHERGREY",
+      "HEATHERINDIGO",
+      "HELICONIA",
+      "LIGHTBLUE",
+      "MAROON",
+      "MAUVE",
+      "MILITARYGREEN",
+      "MUSTARD",
+      "NATURAL",
+      "NAVY",
+      "PINK",
+      "PURPLE",
+      "RED",
+      "ROYAL",
+      "WHITE"
+    ],
+    "sizes_available": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2X",
+      "3X"
+    ],
+    "price_by_size": {
+      "XS": 27.99,
+      "S": 27.99,
+      "M": 27.99,
+      "L": 27.99,
+      "XL": 27.99,
+      "2X": 29.99,
+      "3X": 29.99
+    },
+    "base_price": 15,
+    "retail_price": 27.99
+  },
+  {
+    "garment_code": "LTEE",
+    "brand_code": "NEXT",
+    "colors_available": [
+      "BLACK",
+      "HEATHERGREY",
+      "NAVY",
+      "RED",
+      "ROYAL",
+      "WHITE"
+    ],
+    "sizes_available": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2X",
+      "3X"
+    ],
+    "price_by_size": {
+      "XS": 27.99,
+      "S": 27.99,
+      "M": 27.99,
+      "L": 27.99,
+      "XL": 27.99,
+      "2X": 29.99,
+      "3X": 29.99
+    },
+    "base_price": 15,
+    "retail_price": 27.99
+  },
+  {
+    "garment_code": "TANK",
+    "brand_code": "BELLA",
+    "colors_available": [
+      "BLACK",
+      "NAVY",
+      "PINK",
+      "RED",
+      "ROYAL",
+      "SAPPHIRE",
+      "WHITE"
+    ],
+    "sizes_available": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2X"
+    ],
+    "price_by_size": {
+      "XS": 29.99,
+      "S": 29.99,
+      "M": 29.99,
+      "L": 29.99,
+      "XL": 29.99,
+      "2X": 29.99
+    },
+    "base_price": 15,
+    "retail_price": 29.99
+  },
+  {
+    "garment_code": "TEE",
+    "brand_code": "BELLA",
+    "colors_available": [
+      "HEATHERORANGE"
+    ],
+    "sizes_available": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2X",
+      "3X",
+      "4X"
+    ],
+    "price_by_size": {
+      "S": 27.99,
+      "M": 27.99,
+      "L": 27.99,
+      "XL": 27.99,
+      "2X": 29.99,
+      "3X": 29.99,
+      "4X": 31.99
+    },
+    "base_price": 15,
+    "retail_price": 27.99
+  },
+  {
+    "garment_code": "TEE",
+    "brand_code": "CC",
+    "colors_available": [
+      "BANANA",
+      "BAY",
+      "BERRY",
+      "BLACK",
+      "BLOSSOM",
+      "BLUEJEAN",
+      "BLUESPRUCE",
+      "BRICK",
+      "BURTORANGE",
+      "BUTTER",
+      "CHALKYMINT",
+      "CHAMBRAY",
+      "CHINABLUE",
+      "CHOCOLATE",
+      "CITRIUS",
+      "CRIMSON",
+      "CRUNCHBERRY",
+      "ESPRESSO",
+      "FLOBLUE",
+      "GRANITE",
+      "GRAPHITE",
+      "HYDRANGEA",
+      "ICEBLUE",
+      "IVORY",
+      "LAGOON",
+      "MELON",
+      "MIDNIGHT",
+      "MOSS",
+      "MUSTARD",
+      "NAVY",
+      "ORCHID",
+      "PAPRIKA",
+      "PEACHY",
+      "PERIWINKLE",
+      "RED",
+      "ROYALCARIBE",
+      "SAGE",
+      "SANDSTONE",
+      "SAPPHIRE",
+      "SEAFOAM",
+      "TERRACOTTA",
+      "VIOLET",
+      "WASHDENIM",
+      "WHITE",
+      "WINE"
+    ],
+    "sizes_available": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2X",
+      "3X",
+      "4X"
+    ],
+    "price_by_size": {
+      "S": 32.99,
+      "M": 32.99,
+      "L": 32.99,
+      "XL": 32.99,
+      "2X": 34.99,
+      "3X": 35.99,
+      "4X": 35.99
+    },
+    "base_price": 15,
+    "retail_price": 32.99
+  },
+  {
+    "garment_code": "TEE",
+    "brand_code": "GILDAN",
+    "colors_available": [
+      "BLACK",
+      "BROWN",
+      "CARDINAL",
+      "CARRIBEANBLUE",
+      "CHARCOAL",
+      "DARKHEATHER",
+      "FOREST",
+      "HEATHERCHARCOAL",
+      "HEATHERGREY",
+      "HEATHERIRISHGREEN",
+      "HEATHERMAROON",
+      "HEATHERNAVY",
+      "HEATHERRED",
+      "HEATHERROYAL",
+      "HELICONIA",
+      "ICEGREY",
+      "KELLYGREEN",
+      "LIGHTBLUE",
+      "LIGHTPINK",
+      "MAROON",
+      "MILITARYGREEN",
+      "NATURAL",
+      "NAVY",
+      "ORANGE",
+      "PINK",
+      "PISTACHIO",
+      "PURPLE",
+      "RED",
+      "ROYAL",
+      "SAGE",
+      "SAND",
+      "WHITE",
+      "YELLOW"
+    ],
+    "sizes_available": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2X",
+      "3X",
+      "4X",
+      "5X"
+    ],
+    "price_by_size": {
+      "S": 24.99,
+      "M": 24.99,
+      "L": 24.99,
+      "XL": 24.99,
+      "2X": 26.99,
+      "3X": 27.99,
+      "4X": 27.99,
+      "5X": 27.99
+    },
+    "base_price": 15,
+    "retail_price": 24.99
+  },
+  {
+    "garment_code": "TEE",
+    "brand_code": "NEXT",
+    "colors_available": [
+      "BLACK",
+      "BROWN",
+      "CARDINAL",
+      "HEATHERCHARCOAL",
+      "HEATHERGREY",
+      "HEATHERKELLY",
+      "HEATHERNAVY",
+      "HEATHERROYAL",
+      "MILITARYGREEN",
+      "NATURAL",
+      "WHITE",
+      "YELLOW"
+    ],
+    "sizes_available": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2X",
+      "3X",
+      "4X",
+      "5X"
+    ],
+    "price_by_size": {
+      "S": 27.99,
+      "M": 27.99,
+      "L": 27.99,
+      "XL": 27.99,
+      "2X": 29.99,
+      "3X": 29.99,
+      "4X": 31.99,
+      "5X": 31.99
+    },
+    "base_price": 15,
+    "retail_price": 27.99
+  },
+  {
+    "garment_code": "YTEE",
+    "brand_code": "BELLA",
+    "colors_available": [
+      "HEATHERCHARCOAL",
+      "HEATHERGREY",
+      "HEATHERNAVY",
+      "HEATHERRED",
+      "HEATHERROYAL",
+      "NATURAL"
+    ],
+    "sizes_available": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "price_by_size": {
+      "S": 24.99,
+      "M": 24.99,
+      "L": 24.99,
+      "XL": 24.99
+    },
+    "base_price": 15,
+    "retail_price": 24.99
+  },
+  {
+    "garment_code": "YTEE",
+    "brand_code": "GILDAN",
+    "colors_available": [
+      "GOLD",
+      "GREEN",
+      "ORANGE",
+      "PINK",
+      "RED",
+      "YELLOW"
+    ],
+    "sizes_available": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "price_by_size": {
+      "S": 24.99,
+      "M": 24.99,
+      "L": 24.99,
+      "XL": 24.99
+    },
+    "base_price": 15,
+    "retail_price": 24.99
+  },
+  {
+    "garment_code": "YTEE",
+    "brand_code": "RS",
+    "colors_available": [
+      "BLACK",
+      "GOLD",
+      "GREEN",
+      "HEATHERGREY",
+      "HEATHERRED",
+      "HEATHERROYAL",
+      "LIGHTBLUE",
+      "NAVY",
+      "ORANGE",
+      "PINK",
+      "RED",
+      "ROYAL",
+      "WHITE",
+      "YELLOW"
+    ],
+    "sizes_available": [
+      "20260506000000",
+      "2T",
+      "3T",
+      "4T"
+    ],
+    "price_by_size": {
+      "20260506000000": 24.99,
+      "2T": 24.99,
+      "3T": 24.99,
+      "4T": 24.99
+    },
+    "base_price": 15,
+    "retail_price": 24.99
   }
 ]

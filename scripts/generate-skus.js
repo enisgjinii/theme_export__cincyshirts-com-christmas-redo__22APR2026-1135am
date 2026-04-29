@@ -7,11 +7,12 @@ const path = require('node:path');
 const ROOT = path.resolve(__dirname, '..');
 const DATA_DIR = path.join(ROOT, 'data');
 const PRODUCTS_PATH = path.join(DATA_DIR, 'products.json');
+const OVERRIDES_PATH = path.join(DATA_DIR, 'phase1-overrides.json');
 const CATALOG_PATH = path.join(DATA_DIR, 'garment-catalog.json');
 const CURRENT_SKUS_PATH = path.join(DATA_DIR, 'current-skus.json');
 const OUTPUT_PATH = path.join(DATA_DIR, 'sku-map.json');
 
-const ART_CODE_RE = /^(CN)\d{4}$/;
+const ART_CODE_RE = /^(CN)\d{4,5}$/;
 const TSHIRT_GROUP = new Set(['TEE', 'LTEE', 'LSL', 'YTEE', 'TANK']);
 const FLEECE_GROUP = new Set(['HOOD', 'CREW']);
 
@@ -43,9 +44,32 @@ function garmentGroup(garmentCode) {
   return 'unknown';
 }
 
+function applyOverrides(products, overrides) {
+  const byArtCode = new Map(products.map((product) => [String(product.art_code || '').toUpperCase(), product]));
+
+  for (const override of overrides) {
+    const artCode = String(override.art_code || '').toUpperCase();
+    if (!artCode) continue;
+
+    const existing = byArtCode.get(artCode) || {};
+    byArtCode.set(artCode, {
+      ...existing,
+      ...override,
+      art_code: artCode,
+      product_title: override.product_title || existing.product_title || artCode,
+      color_phase1: String(override.color_phase1 || existing.color_phase1 || '').toUpperCase(),
+      active: override.active !== false
+    });
+  }
+
+  return [...byArtCode.values()];
+}
+
 function main() {
   console.log('[generate] Starting SKU generation...');
-  const products = loadJson(PRODUCTS_PATH, []);
+  const sourceProducts = loadJson(PRODUCTS_PATH, []);
+  const overrides = loadJson(OVERRIDES_PATH, []);
+  const products = applyOverrides(sourceProducts, overrides);
   const catalog = loadJson(CATALOG_PATH, []);
   const currentSkus = new Set(loadJson(CURRENT_SKUS_PATH, []));
 
@@ -58,14 +82,25 @@ function main() {
   const summary = {
     products_total: products.length,
     products_active: 0,
+    products_skipped_invalid: 0,
     variants_generated: 0,
     skipped_combinations: 0,
     duplicate_in_run: 0,
-    collision_with_current: 0
+    collision_with_current: 0,
+    products_with_no_variants: 0
   };
+
+  if (overrides.length > 0) {
+    summary.phase1_overrides = overrides.length;
+  }
 
   const seenInRun = new Set();
   const variants = [];
+  const skipped = {
+    invalid_products: [],
+    collisions: [],
+    duplicate_in_run: []
+  };
 
   for (const product of products) {
     if (!product.active) continue;
@@ -76,8 +111,27 @@ function main() {
 
     if (!ART_CODE_RE.test(artCode)) {
       console.warn(`[generate] Skip product '${product.product_title}': invalid art_code '${artCode}'`);
+      summary.products_skipped_invalid += 1;
+      skipped.invalid_products.push({
+        product_title: product.product_title,
+        art_code: product.art_code,
+        reason: 'invalid_art_code'
+      });
       continue;
     }
+
+    if (!color) {
+      console.warn(`[generate] Skip product '${product.product_title}': missing color_phase1`);
+      summary.products_skipped_invalid += 1;
+      skipped.invalid_products.push({
+        product_title: product.product_title,
+        art_code: product.art_code,
+        reason: 'missing_color_phase1'
+      });
+      continue;
+    }
+
+    let productVariantCount = 0;
 
     for (const row of sortedCatalog) {
       const rowColors = new Set((row.colors_available || []).map((x) => String(x).toUpperCase()));
@@ -92,15 +146,18 @@ function main() {
 
         if (seenInRun.has(sku)) {
           summary.duplicate_in_run += 1;
+          skipped.duplicate_in_run.push(sku);
           continue;
         }
 
         if (currentSkus.has(sku)) {
           summary.collision_with_current += 1;
+          skipped.collisions.push(sku);
           continue;
         }
 
         seenInRun.add(sku);
+        productVariantCount += 1;
         variants.push({
           product_title: product.product_title,
           art_code: artCode,
@@ -112,9 +169,14 @@ function main() {
           size,
           sku,
           base_price: row.base_price,
-          retail_price: row.retail_price
+          retail_price: row.price_by_size?.[size] ?? row.retail_price
         });
       }
+    }
+
+    if (productVariantCount === 0) {
+      summary.products_with_no_variants += 1;
+      console.warn(`[generate] Product '${product.product_title}' generated 0 variants for color '${color}'`);
     }
   }
 
@@ -124,6 +186,7 @@ function main() {
     generated_at: new Date().toISOString(),
     dry_run: String(process.env.DRY_RUN).toLowerCase() !== 'false',
     summary,
+    skipped,
     variants
   };
 

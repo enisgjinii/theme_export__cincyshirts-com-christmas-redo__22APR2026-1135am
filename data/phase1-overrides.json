@@ -1,0 +1,10 @@
+[
+  {
+    "art_code": "CN18494",
+    "product_title": "Embrace Change",
+    "color_phase1": "SAPPHIRE",
+    "active": true,
+    "source": "manual_phase1_test_override",
+    "note": "One-product staged test override because Embrace Change is missing a usable Phase 1 color in CS HIT DETAIL."
+  }
+]

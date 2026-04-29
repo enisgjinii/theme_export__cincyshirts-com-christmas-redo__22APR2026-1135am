@@ -5,8 +5,17 @@
   "description": "Phase 1 Cincy Shirts SKU + Shopify variant pipeline",
   "type": "commonjs",
   "scripts": {
+    "ingest": "node scripts/ingest-catalog.js",
+    "import:local": "python3 scripts/import-local-workbooks.py",
+    "audit": "node scripts/audit-source-data.js",
     "validate": "node scripts/validate-catalog.js",
     "generate": "node scripts/generate-skus.js",
+    "stage": "node scripts/create-staged-sku-map.js",
+    "stage:dry-run": "npm run stage && SKU_MAP_INPUT=data/staged-sku-map.json node scripts/push-variants.js",
+    "report": "node scripts/local-report.js",
+    "local": "npm run validate && npm run generate && npm run push && npm run rollback && npm run report",
+    "refresh": "npm run import:local && npm run local",
+    "preview": "node scripts/preview-admin.js",
     "push": "node scripts/push-variants.js",
     "rollback": "node scripts/rollback.js"
   },

@@ -1,0 +1,52 @@
+{
+  "checked_at": "2026-04-29T14:13:38.765Z",
+  "title": "Embrace Change",
+  "handle": "embrace-change",
+  "variants": 13,
+  "firstSku": "CN18494-TEE-SOFT-SAPPHIRE-S",
+  "skus": [
+    "CN18494-TEE-SOFT-SAPPHIRE-S",
+    "CN18494-TEE-SOFT-SAPPHIRE-M",
+    "CN18494-TEE-SOFT-SAPPHIRE-L",
+    "CN18494-TEE-SOFT-SAPPHIRE-XL",
+    "CN18494-TEE-SOFT-SAPPHIRE-2X",
+    "CN18494-TEE-SOFT-SAPPHIRE-3X",
+    "CN18494-TEE-CC-SAPPHIRE-S",
+    "CN18494-TEE-CC-SAPPHIRE-M",
+    "CN18494-TEE-CC-SAPPHIRE-L",
+    "CN18494-TEE-CC-SAPPHIRE-XL",
+    "CN18494-TEE-CC-SAPPHIRE-2X",
+    "CN18494-TEE-CC-SAPPHIRE-3X",
+    "CN18494-TEE-CC-SAPPHIRE-4X"
+  ],
+  "options": [
+    {
+      "name": "Style",
+      "position": 1,
+      "values": [
+        "Softstyle T-Shirt",
+        "Comfort Colors Garment-Dyed Heavyweight T-Shirt"
+      ]
+    },
+    {
+      "name": "Color",
+      "position": 2,
+      "values": [
+        "Sapphire"
+      ]
+    },
+    {
+      "name": "Size",
+      "position": 3,
+      "values": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL",
+        "4XL"
+      ]
+    }
+  ]
+}

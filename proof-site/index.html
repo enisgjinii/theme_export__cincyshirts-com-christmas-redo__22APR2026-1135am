@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cincy Shirts Phase 1 Progress Proof</title>
+    <meta
+      name="description"
+      content="Client proof for the Cincy Shirts Phase 1 Shopify variant and SKU system."
+    />
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <style>
+      :root {
+        --bg: #f4f6fa;
+        --ink: #101827;
+        --muted: #657184;
+        --line: #dbe1ea;
+        --panel: #ffffff;
+        --navy: #0f172a;
+        --red: #c92332;
+        --green: #0f766e;
+        --blue: #2563eb;
+        --amber: #b45309;
+        --soft-green: #ecfdf5;
+        --soft-red: #fff1f2;
+        --shadow: 0 16px 50px rgba(15, 23, 42, 0.12);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family:
+          Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+          "Segoe UI", sans-serif;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: rgba(15, 23, 42, 0.95);
+        color: white;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(14px);
+      }
+
+      .nav {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 14px 22px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+      }
+
+      .brand {
+        font-weight: 800;
+        letter-spacing: 0;
+      }
+
+      .navlinks {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .navlinks a,
+      .button {
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 7px;
+        padding: 9px 12px;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 750;
+        background: rgba(255, 255, 255, 0.06);
+      }
+
+      .button.primary {
+        background: var(--red);
+        border-color: var(--red);
+        color: white;
+      }
+
+      .hero {
+        background:
+          linear-gradient(110deg, rgba(15, 23, 42, 0.96), rgba(15, 23, 42, 0.78)),
+          url("./assets/shopify-theme-embrace.png") center / cover;
+        color: white;
+      }
+
+      .hero-inner {
+        max-width: 1180px;
+        margin: 0 auto;
+        min-height: 620px;
+        padding: 78px 22px 58px;
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) 420px;
+        gap: 42px;
+        align-items: center;
+      }
+
+      h1 {
+        margin: 0;
+        max-width: 760px;
+        font-size: clamp(42px, 7vw, 78px);
+        line-height: 0.98;
+        letter-spacing: 0;
+      }
+
+      .hero-copy {
+        margin: 22px 0 0;
+        max-width: 690px;
+        color: #dbe4f0;
+        font-size: 18px;
+        line-height: 1.55;
+      }
+
+      .hero-actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 28px;
+      }
+
+      .proof-card {
+        background: white;
+        color: var(--ink);
+        border-radius: 8px;
+        padding: 26px;
+        box-shadow: var(--shadow);
+      }
+
+      .proof-card h2 {
+        margin-top: 0;
+        font-size: 24px;
+      }
+
+      .proof-row {
+        padding: 14px 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .proof-row:last-child {
+        border-bottom: 0;
+      }
+
+      .label {
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 800;
+        text-transform: uppercase;
+      }
+
+      .value {
+        margin-top: 4px;
+        font-weight: 850;
+        overflow-wrap: anywhere;
+      }
+
+      section {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 58px 22px;
+      }
+
+      .section-head {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 18px;
+        margin-bottom: 22px;
+      }
+
+      h2 {
+        margin: 0;
+        font-size: 32px;
+        letter-spacing: 0;
+      }
+
+      .section-note {
+        max-width: 640px;
+        color: var(--muted);
+        line-height: 1.55;
+      }
+
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .metric {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 16px;
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+      }
+
+      .metric strong {
+        display: block;
+        margin-top: 8px;
+        font-size: 27px;
+        line-height: 1;
+      }
+
+      .metric::before {
+        content: "";
+        display: block;
+        height: 4px;
+        border-radius: 999px;
+        background: var(--red);
+      }
+
+      .metric.green::before {
+        background: var(--green);
+      }
+
+      .metric.blue::before {
+        background: var(--blue);
+      }
+
+      .metric.amber::before {
+        background: var(--amber);
+      }
+
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .panel {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 22px;
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+      }
+
+      .panel h3 {
+        margin: 0 0 12px;
+        font-size: 20px;
+      }
+
+      .panel p,
+      li {
+        color: #39475a;
+        line-height: 1.55;
+      }
+
+      .success {
+        border-color: #a7f3d0;
+        background: var(--soft-green);
+      }
+
+      .warning {
+        border-color: #fecdd3;
+        background: var(--soft-red);
+      }
+
+      .shots {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      figure {
+        margin: 0;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: white;
+        box-shadow: var(--shadow);
+      }
+
+      figure img {
+        display: block;
+        width: 100%;
+        height: 280px;
+        object-fit: cover;
+        object-position: top left;
+      }
+
+      figcaption {
+        padding: 13px 15px;
+        color: #39475a;
+        border-top: 1px solid var(--line);
+        font-size: 13px;
+      }
+
+      .sku-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      code {
+        display: block;
+        padding: 10px 11px;
+        border: 1px solid var(--line);
+        border-radius: 7px;
+        background: #f8fafc;
+        color: #0f172a;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+          "Liberation Mono", monospace;
+        font-size: 12px;
+        overflow-wrap: anywhere;
+      }
+
+      .timeline {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .step {
+        position: relative;
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 16px;
+      }
+
+      .step span {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: var(--navy);
+        color: white;
+        font-weight: 850;
+        margin-bottom: 12px;
+      }
+
+      .step strong {
+        display: block;
+        margin-bottom: 6px;
+      }
+
+      .step p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.45;
+      }
+
+      footer {
+        background: var(--navy);
+        color: #dbe4f0;
+        padding: 34px 22px;
+      }
+
+      footer .inner {
+        max-width: 1180px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        flex-wrap: wrap;
+      }
+
+      @media (max-width: 980px) {
+        .hero-inner,
+        .grid-2,
+        .shots {
+          grid-template-columns: 1fr;
+        }
+
+        .metrics,
+        .timeline {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .sku-list {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 620px) {
+        .nav {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+
+        .hero-inner {
+          min-height: auto;
+          padding-top: 48px;
+        }
+
+        .metrics,
+        .timeline {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="text/babel">
+      const { useEffect, useState } = React;
+      const initialProof = {
+        metrics: {
+          products: 6619,
+          readyProducts: 1656,
+          generatedVariants: 106006,
+          reviewItems: 5130,
+          skuCollisions: 0,
+          liveTestSkus: 13
+        },
+        live: {
+          firstSku: "CN18494-TEE-SOFT-SAPPHIRE-S",
+          skus: []
+        }
+      };
+
+      function format(value) {
+        return Number(value || 0).toLocaleString();
+      }
+
+      function App() {
+        const [proof, setProof] = useState(initialProof);
+
+        useEffect(() => {
+          fetch("./assets/proof.json")
+            .then((response) => response.json())
+            .then(setProof)
+            .catch(() => setProof(initialProof));
+        }, []);
+
+        const metrics = proof.metrics || initialProof.metrics;
+        const live = proof.live || initialProof.live;
+        const skus = live.skus?.length ? live.skus : [
+          "CN18494-TEE-SOFT-SAPPHIRE-S",
+          "CN18494-TEE-SOFT-SAPPHIRE-M",
+          "CN18494-TEE-SOFT-SAPPHIRE-L",
+          "CN18494-TEE-SOFT-SAPPHIRE-XL",
+          "CN18494-TEE-SOFT-SAPPHIRE-2X",
+          "CN18494-TEE-SOFT-SAPPHIRE-3X",
+          "CN18494-TEE-CC-SAPPHIRE-S",
+          "CN18494-TEE-CC-SAPPHIRE-M",
+          "CN18494-TEE-CC-SAPPHIRE-L",
+          "CN18494-TEE-CC-SAPPHIRE-XL",
+          "CN18494-TEE-CC-SAPPHIRE-2X",
+          "CN18494-TEE-CC-SAPPHIRE-3X",
+          "CN18494-TEE-CC-SAPPHIRE-4X"
+        ];
+
+        return (
+          <>
+            <header className="topbar">
+              <nav className="nav">
+                <div className="brand">Cincy Shirts Phase 1 Proof</div>
+                <div className="navlinks">
+                  <a href="#summary">Summary</a>
+                  <a href="#proof">Proof</a>
+                  <a href="#skus">SKUs</a>
+                  <a href="#next">Next Steps</a>
+                  <a className="button primary" href="./reports/cincy-shirts-phase1-client-progress-report-v2-2026-04-29.pdf" target="_blank">Open PDF</a>
+                </div>
+              </nav>
+            </header>
+
+            <main>
+              <div className="hero">
+                <div className="hero-inner">
+                  <div>
+                    <h1>Shopify variant system progress proof.</h1>
+                    <p className="hero-copy">
+                      A local-first Phase 1 SKU and variant pipeline was built for Cincy Shirts,
+                      with a verified live staged SKU update for Embrace Change.
+                    </p>
+                    <div className="hero-actions">
+                      <a className="button primary" href="#proof">View Proof</a>
+                      <a className="button" href="./reports/cincy-shirts-phase1-client-progress-report-v2-2026-04-29.pdf" target="_blank">Download PDF</a>
+                    </div>
+                  </div>
+                  <aside className="proof-card">
+                    <h2>Live staged proof</h2>
+                    <div className="proof-row">
+                      <div className="label">Product</div>
+                      <div className="value">Embrace Change</div>
+                    </div>
+                    <div className="proof-row">
+                      <div className="label">Art Code</div>
+                      <div className="value">CN18494</div>
+                    </div>
+                    <div className="proof-row">
+                      <div className="label">Changed Live</div>
+                      <div className="value">13 existing variant SKUs</div>
+                    </div>
+                    <div className="proof-row">
+                      <div className="label">First Verified SKU</div>
+                      <div className="value">{live.firstSku}</div>
+                    </div>
+                  </aside>
+                </div>
+              </div>
+
+              <section id="summary">
+                <div className="section-head">
+                  <div>
+                    <h2>Plain-English Summary</h2>
+                    <p className="section-note">This is the client-facing version of what was completed and what is intentionally still gated.</p>
+                  </div>
+                </div>
+                <div className="metrics">
+                  <div className="metric"><div className="label">Products</div><strong>{format(metrics.products)}</strong></div>
+                  <div className="metric blue"><div className="label">Ready Products</div><strong>{format(metrics.readyProducts)}</strong></div>
+                  <div className="metric"><div className="label">Generated Variants</div><strong>{format(metrics.generatedVariants)}</strong></div>
+                  <div className="metric amber"><div className="label">Review Items</div><strong>{format(metrics.reviewItems)}</strong></div>
+                  <div className="metric green"><div className="label">SKU Collisions</div><strong>{format(metrics.skuCollisions)}</strong></div>
+                  <div className="metric green"><div className="label">Live Test SKUs</div><strong>{format(metrics.liveTestSkus)}</strong></div>
+                </div>
+              </section>
+
+              <section>
+                <div className="grid-2">
+                  <div className="panel warning">
+                    <h3>Before</h3>
+                    <p>Products used existing Shopify/POD variant structures and old SKU patterns. There was no local admin proof screen or staged safety flow for catalog-scale updates.</p>
+                  </div>
+                  <div className="panel success">
+                    <h3>Now</h3>
+                    <p>The project has a local SKU generator, validation output, review queue, staged test file, local proof UI, PDF report, and one verified live SKU update.</p>
+                  </div>
+                </div>
+              </section>
+
+              <section>
+                <div className="section-head">
+                  <div>
+                    <h2>What Was Built</h2>
+                    <p className="section-note">The system is separated into safe steps so Shopify is not touched until the generated output is reviewed.</p>
+                  </div>
+                </div>
+                <div className="timeline">
+                  {[
+                    ["Import", "Excel workbooks become normalized data."],
+                    ["Validate", "Missing colors and SKU issues are flagged."],
+                    ["Generate", "SKU and variant maps are created."],
+                    ["Preview", "Local admin explains the output."],
+                    ["Stage", "A tiny approved subset is isolated."],
+                    ["Verify", "Live SKU proof is checked after approval."]
+                  ].map(([title, text], index) => (
+                    <div className="step" key={title}>
+                      <span>{index + 1}</span>
+                      <strong>{title}</strong>
+                      <p>{text}</p>
+                    </div>
+                  ))}
+                </div>
+              </section>
+
+              <section id="proof">
+                <div className="section-head">
+                  <div>
+                    <h2>Visual Proof</h2>
+                    <p className="section-note">Screenshots captured from the local admin preview and the Shopify product page after the staged SKU update.</p>
+                  </div>
+                </div>
+                <div className="shots">
+                  <figure>
+                    <img src="./assets/local-admin-overview.png" alt="Local admin overview" />
+                    <figcaption>Local admin preview with generated variant counts and workflow.</figcaption>
+                  </figure>
+                  <figure>
+                    <img src="./assets/local-admin-embrace-search.png" alt="Embrace Change in local admin" />
+                    <figcaption>Embrace Change local proof with CN18494 and staged variant output.</figcaption>
+                  </figure>
+                  <figure>
+                    <img src="./assets/local-admin-staged.png" alt="Staged test panel" />
+                    <figcaption>Staged test panel proving only Embrace Change was selected.</figcaption>
+                  </figure>
+                  <figure>
+                    <img src="./assets/shopify-theme-embrace.png" alt="Shopify Embrace Change product proof" />
+                    <figcaption>Live Shopify/theme proof showing the updated SKU value.</figcaption>
+                  </figure>
+                </div>
+              </section>
+
+              <section id="skus">
+                <div className="section-head">
+                  <div>
+                    <h2>Verified Embrace Change SKUs</h2>
+                    <p className="section-note">These are the live SKU values verified after the one-product staged update.</p>
+                  </div>
+                </div>
+                <div className="sku-list">
+                  {skus.map((sku) => <code key={sku}>{sku}</code>)}
+                </div>
+              </section>
+
+              <section>
+                <div className="grid-2">
+                  <div className="panel">
+                    <h3>What Changed Live</h3>
+                    <ul>
+                      <li>Only Embrace Change was touched.</li>
+                      <li>13 existing variant SKUs were updated.</li>
+                      <li>The first verified SKU is {live.firstSku}.</li>
+                    </ul>
+                  </div>
+                  <div className="panel warning">
+                    <h3>What Was Not Pushed</h3>
+                    <ul>
+                      <li>The full catalog was not pushed live.</li>
+                      <li>Other stores were not touched.</li>
+                      <li>Product title, images, description, and broad option structure were not redesigned.</li>
+                    </ul>
+                  </div>
+                </div>
+              </section>
+
+              <section id="next">
+                <div className="section-head">
+                  <div>
+                    <h2>Recommended Next Step</h2>
+                    <p className="section-note">Use this proof to get client approval, then test a slightly larger batch before any wider rollout.</p>
+                  </div>
+                </div>
+                <div className="grid-2">
+                  <div className="panel success">
+                    <h3>Ready to Send</h3>
+                    <p>This page and the attached PDF are concrete progress proof. They show real local development, generated data, screenshots, and live verification.</p>
+                  </div>
+                  <div className="panel">
+                    <h3>Next Batch</h3>
+                    <p>After the client confirms Embrace Change, select 3-5 representative products for the next staged test. The review queue should be resolved before full rollout.</p>
+                  </div>
+                </div>
+              </section>
+            </main>
+
+            <footer>
+              <div className="inner">
+                <div>
+                  <strong>Cincy Shirts Phase 1 Progress Proof</strong>
+                  <div>Full catalog not pushed. Live test limited to Embrace Change SKU update.</div>
+                </div>
+                <a className="button primary" href="./reports/cincy-shirts-phase1-client-progress-report-v2-2026-04-29.pdf" target="_blank">Open PDF Report</a>
+              </div>
+            </footer>
+          </>
+        );
+      }
+
+      ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+    </script>
+  </body>
+</html>
