@@ -1,0 +1,136 @@
+#!/usr/bin/env node
+
+require('dotenv').config();
+const fs = require('node:fs');
+const path = require('node:path');
+
+const ROOT = path.resolve(__dirname, '..');
+const DATA_DIR = path.join(ROOT, 'data');
+const PRODUCTS_PATH = path.join(DATA_DIR, 'products.json');
+const CATALOG_PATH = path.join(DATA_DIR, 'garment-catalog.json');
+const CURRENT_SKUS_PATH = path.join(DATA_DIR, 'current-skus.json');
+const OUTPUT_PATH = path.join(DATA_DIR, 'sku-map.json');
+
+const ART_CODE_RE = /^(CN)\d{4}$/;
+const TSHIRT_GROUP = new Set(['TEE', 'LTEE', 'LSL', 'YTEE', 'TANK']);
+const FLEECE_GROUP = new Set(['HOOD', 'CREW']);
+
+function fail(message) {
+  console.error(`[generate] ERROR: ${message}`);
+  process.exit(1);
+}
+
+function loadJson(filePath, fallback = null) {
+  if (!fs.existsSync(filePath)) {
+    if (fallback !== null) return fallback;
+    fail(`Missing required file: ${path.relative(ROOT, filePath)}`);
+  }
+
+  try {
+    return JSON.parse(fs.readFileSync(filePath, 'utf8'));
+  } catch (error) {
+    fail(`Invalid JSON in ${path.relative(ROOT, filePath)}: ${error.message}`);
+  }
+}
+
+function toStyleLabel(garmentCode, brandCode) {
+  return `${brandCode} ${garmentCode}`;
+}
+
+function garmentGroup(garmentCode) {
+  if (TSHIRT_GROUP.has(garmentCode)) return 'tshirt';
+  if (FLEECE_GROUP.has(garmentCode)) return 'fleece';
+  return 'unknown';
+}
+
+function main() {
+  console.log('[generate] Starting SKU generation...');
+  const products = loadJson(PRODUCTS_PATH, []);
+  const catalog = loadJson(CATALOG_PATH, []);
+  const currentSkus = new Set(loadJson(CURRENT_SKUS_PATH, []));
+
+  const sortedCatalog = [...catalog].sort((a, b) => {
+    const ga = `${a.garment_code}-${a.brand_code}`;
+    const gb = `${b.garment_code}-${b.brand_code}`;
+    return ga.localeCompare(gb);
+  });
+
+  const summary = {
+    products_total: products.length,
+    products_active: 0,
+    variants_generated: 0,
+    skipped_combinations: 0,
+    duplicate_in_run: 0,
+    collision_with_current: 0
+  };
+
+  const seenInRun = new Set();
+  const variants = [];
+
+  for (const product of products) {
+    if (!product.active) continue;
+    summary.products_active += 1;
+
+    const artCode = String(product.art_code || '').toUpperCase();
+    const color = String(product.color_phase1 || '').toUpperCase();
+
+    if (!ART_CODE_RE.test(artCode)) {
+      console.warn(`[generate] Skip product '${product.product_title}': invalid art_code '${artCode}'`);
+      continue;
+    }
+
+    for (const row of sortedCatalog) {
+      const rowColors = new Set((row.colors_available || []).map((x) => String(x).toUpperCase()));
+      if (!rowColors.has(color)) {
+        summary.skipped_combinations += 1;
+        continue;
+      }
+
+      const sizes = (row.sizes_available || []).map((x) => String(x).toUpperCase());
+      for (const size of sizes) {
+        const sku = `${artCode}-${row.garment_code}-${row.brand_code}-${color}-${size}`.toUpperCase();
+
+        if (seenInRun.has(sku)) {
+          summary.duplicate_in_run += 1;
+          continue;
+        }
+
+        if (currentSkus.has(sku)) {
+          summary.collision_with_current += 1;
+          continue;
+        }
+
+        seenInRun.add(sku);
+        variants.push({
+          product_title: product.product_title,
+          art_code: artCode,
+          phase1_color: color,
+          garment_code: row.garment_code,
+          brand_code: row.brand_code,
+          style: toStyleLabel(row.garment_code, row.brand_code),
+          garment_group: garmentGroup(row.garment_code),
+          size,
+          sku,
+          base_price: row.base_price,
+          retail_price: row.retail_price
+        });
+      }
+    }
+  }
+
+  summary.variants_generated = variants.length;
+
+  const output = {
+    generated_at: new Date().toISOString(),
+    dry_run: String(process.env.DRY_RUN).toLowerCase() !== 'false',
+    summary,
+    variants
+  };
+
+  fs.writeFileSync(OUTPUT_PATH, `${JSON.stringify(output, null, 2)}\n`, 'utf8');
+
+  console.log(`[generate] Wrote ${variants.length} variants -> ${path.relative(ROOT, OUTPUT_PATH)}`);
+  console.log(`[generate] Summary: ${JSON.stringify(summary)}`);
+}
+
+main();
