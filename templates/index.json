@@ -12,12 +12,12 @@
     "slideshow_BNbmwt": {
       "type": "slideshow",
       "blocks": {
-        "image_wLBNGL": {
+        "image_iRjMni": {
           "type": "image",
           "disabled": true,
           "settings": {
-            "image": "shopify://shop_images/Artboard_2_47715407-9c4c-4403-b048-1909c6627e63.png",
-            "mobile_image": "shopify://shop_images/Artboard_11.png",
+            "image": "shopify://shop_images/MODEL_BANNER_WIDE_2.png",
+            "mobile_image": "shopify://shop_images/MODEL_BANNER_SMALL_b2caf149-f08d-4624-b501-fadee879a327.png",
             "content_max_width": 780,
             "mobile_text_position": "place-self-center text-center",
             "desktop_text_position": "sm:place-self-center sm:text-center",
@@ -25,7 +25,30 @@
             "title": "",
             "heading_tag": "h0",
             "button_text": "",
-            "button_link": "shopify://pages/this-weeks-sales",
+            "button_link": "shopify://pages/cincy-shirts-model-search-2026",
+            "text_color": "#ffffff",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "overlay_color": "#000000",
+            "overlay_opacity": 0,
+            "background": "",
+            "background_gradient": ""
+          }
+        },
+        "image_wLBNGL": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/LOTTERY_BANNER.png",
+            "mobile_image": "shopify://shop_images/lottery_social_SQUARE.png",
+            "content_max_width": 780,
+            "mobile_text_position": "place-self-center text-center",
+            "desktop_text_position": "sm:place-self-center sm:text-center",
+            "subheading": "",
+            "title": "",
+            "heading_tag": "h0",
+            "button_text": "",
+            "button_link": "",
             "text_color": "#ffffff",
             "button_background": "#ffffff",
             "button_text_color": "#000000",
@@ -102,29 +125,6 @@
             "background_gradient": ""
           }
         },
-        "image_iRjMni": {
-          "type": "image",
-          "disabled": true,
-          "settings": {
-            "image": "shopify://shop_images/MODEL_BANNER_WIDE_2.png",
-            "mobile_image": "shopify://shop_images/MODEL_BANNER_SMALL_b2caf149-f08d-4624-b501-fadee879a327.png",
-            "content_max_width": 780,
-            "mobile_text_position": "place-self-center text-center",
-            "desktop_text_position": "sm:place-self-center sm:text-center",
-            "subheading": "",
-            "title": "",
-            "heading_tag": "h0",
-            "button_text": "",
-            "button_link": "shopify://pages/cincy-shirts-model-search-2026",
-            "text_color": "#ffffff",
-            "button_background": "#ffffff",
-            "button_text_color": "#000000",
-            "overlay_color": "#000000",
-            "overlay_opacity": 0,
-            "background": "",
-            "background_gradient": ""
-          }
-        },
         "image_mANKFL": {
           "type": "image",
           "settings": {
@@ -149,11 +149,11 @@
         }
       },
       "block_order": [
+        "image_iRjMni",
         "image_wLBNGL",
         "image_kNhH6x",
         "image_jnL6q7",
         "image_GUphzX",
-        "image_iRjMni",
         "image_mANKFL"
       ],
       "name": "Slideshow",
