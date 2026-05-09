@@ -35,15 +35,8 @@ Supported variables
       {% liquid
         assign option_downcase = option.name | downcase
         assign resolved_option_selector_style = block.settings.selector_style
-        assign rendered_option_value_count = 0
 
         assign swatch_count = option.values | map: 'swatch' | compact | size
-
-        for option_value in option.values
-          if hide_sold_out_variants == false or option_value.available or option_value.selected
-            assign rendered_option_value_count = rendered_option_value_count | plus: 1
-          endif
-        endfor
 
         if swatch_count > 0 and block.settings.swatch_selector_style != 'none'
           # Use the swatch selector type only if we have at least one swatch and a supported swatch selector type
@@ -68,10 +61,7 @@ Supported variables
 
       {%- assign option_input_name = form_id | append: '-option' | append: option.position -%}
 
-      {%- if rendered_option_value_count == 1 and option.selected_value != blank -%}
-        <input class="sr-only" type="radio" id="{{ option_input_name }}-{{ option.selected_value.id }}" form="{{ form_id }}" name="{{ option_input_name }}" data-option-position="{{ option.position }}" value="{{ option.selected_value.id }}" checked>
-      {%- else -%}
-        <fieldset class="variant-picker__option">
+      <fieldset class="variant-picker__option">
           <div class="variant-picker__option-info">
             <div class="h-stack gap-2">
               <legend class="text-subdued">{{ option.name }}:</legend>
@@ -151,7 +141,6 @@ Supported variables
             </div>
           {%- endif -%}
         </fieldset>
-      {%- endif -%}
     {%- endfor -%}
   </variant-picker>
 {%- endunless -%}

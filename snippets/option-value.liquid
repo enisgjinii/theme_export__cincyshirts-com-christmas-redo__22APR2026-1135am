@@ -78,15 +78,6 @@ Color swatch specific parameters:
 
 {%- capture id -%}option-value-{{ id_prefix }}-{{ section.id }}-{{ param_name }}-{{ value | handle }}{%- endcapture -%}
 
-{%- liquid
-  assign should_hide_option = false
-
-  if hide_if_disabled and disabled and selected == false
-    assign should_hide_option = true
-  endif
--%}
-
-{%- unless should_hide_option -%}
   {%- liquid
     if type == 'swatch' or type == 'block' and show_swatch
       if swatch.image != blank
@@ -187,4 +178,3 @@ Color swatch specific parameters:
         <span class="image-filter__label">{{ filter_value.label }} {% if section.settings.show_filter_values_count %}({{ filter_value.count }}){% endif %}</span>
       </{{ option_value_tag }}>
   {%- endcase -%}
-{%- endunless -%}

@@ -18,6 +18,8 @@
     "refresh": "npm run import:local && npm run local",
     "preview": "node scripts/preview-admin.js",
     "push": "node scripts/push-variants.js",
+    "push:sku-only": "node scripts/push-skus-only.js",
+    "push:sku-only:live": "DRY_RUN=false node scripts/push-skus-only.js",
     "rollback": "node scripts/rollback.js"
   },
   "engines": {
