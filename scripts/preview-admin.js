@@ -673,13 +673,19 @@ function renderApp() {
 
     function renderVariants(variants) {
       const query = $('variantSearch').value.trim().toLowerCase();
-      const filtered = variants.filter(v => !query || [v.sku, v.style, v.size, v.garment_code, v.brand_code].join(' ').toLowerCase().includes(query));
+      const filtered = variants.filter(v => !query || [v.sku, v.style, v.size, v.garment_code, v.brand_code, v.actual_color, v.phase1_color].join(' ').toLowerCase().includes(query));
       if (!filtered.length) {
         $('variants').innerHTML = '<div class="empty">No generated variants for this product/filter.</div>';
         return;
       }
-      $('variants').innerHTML = '<div class="table-wrap"><table><thead><tr><th>SKU</th><th>Style</th><th>Color</th><th>Size</th><th>Price</th><th>Group</th></tr></thead><tbody>' +
-        filtered.map(v => '<tr><td><code>' + esc(v.sku) + '</code></td><td>' + esc(v.style) + '</td><td>' + esc(v.phase1_color) + '</td><td>' + esc(v.size) + '</td><td>' + money(v.retail_price) + '</td><td>' + esc(v.garment_group) + '</td></tr>').join('') +
+      $('variants').innerHTML = '<div class="table-wrap"><table><thead><tr><th>SKU</th><th>Style</th><th>Resolved Color</th><th>Size</th><th>Price</th><th>Group</th></tr></thead><tbody>' +
+        filtered.map(v => {
+          const actualColor = v.actual_color || v.phase1_color || '';
+          const colorLabel = actualColor && v.phase1_color && actualColor !== v.phase1_color
+            ? actualColor + ' (fallback)'
+            : actualColor;
+          return '<tr><td><code>' + esc(v.sku) + '</code></td><td>' + esc(v.style) + '</td><td>' + esc(colorLabel) + '</td><td>' + esc(v.size) + '</td><td>' + money(v.retail_price) + '</td><td>' + esc(v.garment_group) + '</td></tr>';
+        }).join('') +
         '</tbody></table></div>';
     }
 

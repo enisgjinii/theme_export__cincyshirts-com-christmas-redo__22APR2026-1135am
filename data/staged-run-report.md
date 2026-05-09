@@ -1,16 +1,16 @@
 # Staged Shopify Test Report
 
-Generated: 2026-04-29T13:55:04.110Z
-Source variants: 106006
+Generated: 2026-05-09T08:39:35.571Z
+Source variants: 104757
 Staged products: 1
-Staged variants: 13
+Staged variants: 80
 Filter mode: STAGED_ART_CODES
 
 ## Selected Products
 
 | Art Code | Product | Phase 1 Color | Variants |
 |---|---|---:|---:|
-| CN18494 | Embrace Change | SAPPHIRE | 13 |
+| CN10124 | Bengal Tiger Cincy Unisex | BLACK | 80 |
 
 ## Dry-Run Command
 

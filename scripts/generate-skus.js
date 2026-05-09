@@ -38,6 +38,14 @@ function toStyleLabel(garmentCode, brandCode) {
   return `${brandCode} ${garmentCode}`;
 }
 
+function resolvedStyleLabel(garmentCode, brandCode, actualColor, phase1Color) {
+  const baseLabel = toStyleLabel(garmentCode, brandCode);
+  if (actualColor && phase1Color && actualColor !== phase1Color) {
+    return `${baseLabel} (${actualColor})`;
+  }
+  return baseLabel;
+}
+
 function garmentGroup(garmentCode) {
   if (TSHIRT_GROUP.has(garmentCode)) return 'tshirt';
   if (FLEECE_GROUP.has(garmentCode)) return 'fleece';
@@ -58,11 +66,32 @@ function applyOverrides(products, overrides) {
       art_code: artCode,
       product_title: override.product_title || existing.product_title || artCode,
       color_phase1: String(override.color_phase1 || existing.color_phase1 || '').toUpperCase(),
+      fallback_color: String(override.fallback_color || existing.fallback_color || '').toUpperCase(),
       active: override.active !== false
     });
   }
 
   return [...byArtCode.values()];
+}
+
+function resolveVariantColor(product, rowColors) {
+  const phase1Color = String(product.color_phase1 || '').toUpperCase();
+  if (rowColors.has(phase1Color)) {
+    return {
+      actual_color: phase1Color,
+      used_fallback: false
+    };
+  }
+
+  const fallbackColor = String(product.fallback_color || '').toUpperCase();
+  if (fallbackColor && rowColors.has(fallbackColor)) {
+    return {
+      actual_color: fallbackColor,
+      used_fallback: fallbackColor !== phase1Color
+    };
+  }
+
+  return null;
 }
 
 function main() {
@@ -84,6 +113,8 @@ function main() {
     products_active: 0,
     products_skipped_invalid: 0,
     variants_generated: 0,
+    fallback_rows_used: 0,
+    fallback_variants_generated: 0,
     skipped_combinations: 0,
     duplicate_in_run: 0,
     collision_with_current: 0,
@@ -99,7 +130,8 @@ function main() {
   const skipped = {
     invalid_products: [],
     collisions: [],
-    duplicate_in_run: []
+    duplicate_in_run: [],
+    fallback_substitutions: []
   };
 
   for (const product of products) {
@@ -135,14 +167,33 @@ function main() {
 
     for (const row of sortedCatalog) {
       const rowColors = new Set((row.colors_available || []).map((x) => String(x).toUpperCase()));
-      if (!rowColors.has(color)) {
+      const colorResolution = resolveVariantColor(product, rowColors);
+      if (!colorResolution) {
         summary.skipped_combinations += 1;
         continue;
       }
 
+      const actualColor = colorResolution.actual_color;
       const sizes = (row.sizes_available || []).map((x) => String(x).toUpperCase());
+
+      if (colorResolution.used_fallback) {
+        summary.fallback_rows_used += 1;
+        skipped.fallback_substitutions.push({
+          product_title: product.product_title,
+          art_code: artCode,
+          garment_code: row.garment_code,
+          brand_code: row.brand_code,
+          phase1_color: color,
+          fallback_color: actualColor,
+          sizes_available: sizes.length
+        });
+        console.log(
+          `[generate] Fallback color applied for '${product.product_title}' (${artCode}) -> ${row.brand_code} ${row.garment_code}: ${color} => ${actualColor}`
+        );
+      }
+
       for (const size of sizes) {
-        const sku = `${artCode}-${row.garment_code}-${row.brand_code}-${color}-${size}`.toUpperCase();
+        const sku = `${artCode}-${row.garment_code}-${row.brand_code}-${actualColor}-${size}`.toUpperCase();
 
         if (seenInRun.has(sku)) {
           summary.duplicate_in_run += 1;
@@ -158,13 +209,17 @@ function main() {
 
         seenInRun.add(sku);
         productVariantCount += 1;
+        if (colorResolution.used_fallback) {
+          summary.fallback_variants_generated += 1;
+        }
         variants.push({
           product_title: product.product_title,
           art_code: artCode,
           phase1_color: color,
+          actual_color: actualColor,
           garment_code: row.garment_code,
           brand_code: row.brand_code,
-          style: toStyleLabel(row.garment_code, row.brand_code),
+          style: resolvedStyleLabel(row.garment_code, row.brand_code, actualColor, color),
           garment_group: garmentGroup(row.garment_code),
           size,
           sku,

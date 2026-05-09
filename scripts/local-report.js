@@ -72,6 +72,7 @@ function main() {
     `- Products total: ${skuMap.summary?.products_total ?? 0}`,
     `- Products active: ${skuMap.summary?.products_active ?? 0}`,
     `- Variants generated: ${skuMap.summary?.variants_generated ?? 0}`,
+    `- Fallback variants generated: ${skuMap.summary?.fallback_variants_generated ?? 0}`,
     `- Current SKU collisions skipped: ${skuMap.summary?.collision_with_current ?? 0}`,
     `- Duplicate SKUs skipped in run: ${skuMap.summary?.duplicate_in_run ?? 0}`,
     `- Invalid products skipped: ${skuMap.summary?.products_skipped_invalid ?? 0}`,

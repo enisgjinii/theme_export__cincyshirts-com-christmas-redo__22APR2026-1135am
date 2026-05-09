@@ -8,6 +8,7 @@
     "ingest": "node scripts/ingest-catalog.js",
     "import:local": "python3 scripts/import-local-workbooks.py",
     "audit": "node scripts/audit-source-data.js",
+    "audit:pricing": "node scripts/audit-staged-product-pricing.js",
     "validate": "node scripts/validate-catalog.js",
     "generate": "node scripts/generate-skus.js",
     "stage": "node scripts/create-staged-sku-map.js",

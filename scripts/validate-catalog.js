@@ -9,6 +9,7 @@ const DATA_DIR = path.join(ROOT, 'data');
 const CATALOG_PATH = path.join(DATA_DIR, 'garment-catalog.json');
 const PRODUCTS_PATH = path.join(DATA_DIR, 'products.json');
 const CURRENT_SKUS_PATH = path.join(DATA_DIR, 'current-skus.json');
+const OVERRIDES_PATH = path.join(DATA_DIR, 'phase1-overrides.json');
 
 const REQUIRED_ENV = [
   'SHOPIFY_STORE_DOMAIN',
@@ -21,6 +22,7 @@ const REQUIRED_ENV = [
 const ALLOWED_GARMENTS = new Set(['TEE', 'HOOD', 'CREW', 'LTEE', 'LSL', 'YTEE', 'TANK']);
 const ALLOWED_BRANDS = new Set(['CC', 'BELLA', 'GILDAN', 'NEXT', 'RS', 'IND']);
 const UPPER_TOKEN = /^[A-Z0-9/]+$/;
+const SIZE_TOKEN_RE = /^(XS|S|M|L|XL|[2-9]X|[2-9]XL|[2-6]T)$/;
 const ART_CODE_RE = /^CN\d{4,5}$/;
 
 function fail(message) {
@@ -28,8 +30,9 @@ function fail(message) {
   process.exit(1);
 }
 
-function loadJson(filePath) {
+function loadJson(filePath, fallback = null) {
   if (!fs.existsSync(filePath)) {
+    if (fallback !== null) return fallback;
     fail(`Missing required file: ${path.relative(ROOT, filePath)}`);
   }
 
@@ -104,8 +107,8 @@ function validateCatalog(catalog) {
     }
 
     for (const size of row.sizes_available || []) {
-      if (!UPPER_TOKEN.test(size)) {
-        console.error(`[validate] ${label}: size '${size}' must be uppercase`);
+      if (!SIZE_TOKEN_RE.test(size)) {
+        console.error(`[validate] ${label}: size '${size}' is not a supported apparel size token`);
         errors += 1;
       }
 
@@ -211,14 +214,79 @@ function validateCurrentSkus(currentSkus) {
   console.log(`[validate] Current SKU reference looks good (${currentSkus.length} entries).`);
 }
 
+function validateOverrides(overrides, catalog) {
+  if (!Array.isArray(overrides)) {
+    fail('phase1-overrides.json must contain a top-level array');
+  }
+
+  let errors = 0;
+  const seenArtCodes = new Set();
+  const catalogColors = new Set(
+    catalog.flatMap((row) => (row.colors_available || []).map((color) => String(color).toUpperCase()))
+  );
+
+  for (let i = 0; i < overrides.length; i += 1) {
+    const row = overrides[i];
+    const label = `override row ${i + 1}`;
+    const artCode = String(row.art_code || '').toUpperCase();
+
+    if (!ART_CODE_RE.test(artCode)) {
+      console.error(`[validate] ${label}: art_code must match CN0000 or CN00000 Phase 1 format`);
+      errors += 1;
+    } else if (seenArtCodes.has(artCode)) {
+      console.error(`[validate] ${label}: duplicate override art_code '${artCode}'`);
+      errors += 1;
+    } else {
+      seenArtCodes.add(artCode);
+    }
+
+    if (row.product_title !== undefined && typeof row.product_title !== 'string') {
+      console.error(`[validate] ${label}: product_title must be a string when present`);
+      errors += 1;
+    }
+
+    if (row.color_phase1 !== undefined) {
+      const color = String(row.color_phase1 || '').toUpperCase();
+      if (!UPPER_TOKEN.test(color)) {
+        console.error(`[validate] ${label}: color_phase1 must be uppercase alphanumeric when present`);
+        errors += 1;
+      }
+    }
+
+    if (row.fallback_color !== undefined) {
+      const fallbackColor = String(row.fallback_color || '').toUpperCase();
+      if (!UPPER_TOKEN.test(fallbackColor)) {
+        console.error(`[validate] ${label}: fallback_color must be uppercase alphanumeric when present`);
+        errors += 1;
+      } else if (!catalogColors.has(fallbackColor)) {
+        console.error(`[validate] ${label}: fallback_color '${fallbackColor}' does not exist in the garment catalog`);
+        errors += 1;
+      }
+    }
+
+    if (row.active !== undefined && typeof row.active !== 'boolean') {
+      console.error(`[validate] ${label}: active must be true or false when present`);
+      errors += 1;
+    }
+  }
+
+  if (errors > 0) {
+    fail(`Override validation failed with ${errors} issue(s)`);
+  }
+
+  console.log(`[validate] Phase 1 overrides look good (${overrides.length} entries).`);
+}
+
 function main() {
   console.log('[validate] Starting Phase 1 catalog validation...');
   validateEnv();
   const catalog = loadJson(CATALOG_PATH);
   const products = loadJson(PRODUCTS_PATH);
   const currentSkus = loadJson(CURRENT_SKUS_PATH);
+  const overrides = loadJson(OVERRIDES_PATH, []);
   validateCatalog(catalog);
   validateProducts(products);
+  validateOverrides(overrides, catalog);
   validateCurrentSkus(currentSkus);
   console.log('[validate] Completed successfully.');
 }

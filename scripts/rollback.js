@@ -3,6 +3,7 @@
 require('dotenv').config();
 const fs = require('node:fs');
 const path = require('node:path');
+const { resolveShopifyProduct } = require('./lib/shopify-product-resolver');
 
 const ROOT = path.resolve(__dirname, '..');
 const DATA_DIR = path.join(ROOT, 'data');
@@ -87,31 +88,66 @@ async function shopifyGraphQL(query, variables = {}) {
   }
 }
 
-async function getProductByTitle(title) {
+async function bulkUpdateVariants(productId, variantInputs) {
+  if (variantInputs.length === 0) return;
+
   const query = `
-    query getProduct($query: String!) {
-      products(first: 1, query: $query) {
-        edges {
-          node {
-            id
-            title
-            variants(first: 250) {
-              edges {
-                node {
-                  id
-                  sku
-                }
-              }
-            }
-          }
+    mutation productVariantsBulkUpdate($productId: ID!, $variants: [ProductVariantsBulkInput!]!) {
+      productVariantsBulkUpdate(productId: $productId, variants: $variants) {
+        userErrors {
+          field
+          message
         }
       }
     }
   `;
-  const data = await shopifyGraphQL(query, { query: `title:"${title.replace(/"/g, '\\"')}"` });
-  const nodes = data.products?.edges || [];
-  if (nodes.length === 0) return null;
-  return nodes[0].node;
+
+  const BATCH_SIZE = 250;
+  for (let i = 0; i < variantInputs.length; i += BATCH_SIZE) {
+    const batch = variantInputs.slice(i, i + BATCH_SIZE);
+    console.log(`[rollback] Updating ${batch.length} variants for product ${productId}...`);
+
+    const data = await shopifyGraphQL(query, {
+      productId,
+      variants: batch,
+    });
+
+    const errors = data.productVariantsBulkUpdate?.userErrors;
+    if (errors && errors.length > 0) {
+      fail(`Failed to update variants for ${productId}: ${JSON.stringify(errors)}`);
+    }
+  }
+}
+
+async function bulkCreateVariants(productId, variantInputs) {
+  if (variantInputs.length === 0) return;
+
+  const query = `
+    mutation productVariantsBulkCreate($productId: ID!, $variants: [ProductVariantsBulkInput!]!) {
+      productVariantsBulkCreate(productId: $productId, variants: $variants) {
+        userErrors {
+          field
+          message
+        }
+      }
+    }
+  `;
+
+  const BATCH_SIZE = 250;
+  for (let i = 0; i < variantInputs.length; i += BATCH_SIZE) {
+    const batch = variantInputs.slice(i, i + BATCH_SIZE);
+    console.log(`[rollback] Creating ${batch.length} variants for product ${productId}...`);
+
+    const data = await shopifyGraphQL(query, {
+      productId,
+      variants: batch,
+    });
+
+    const errors = data.productVariantsBulkCreate?.userErrors;
+    if (errors && errors.length > 0) {
+      fail(`Failed to create variants for ${productId}: ${JSON.stringify(errors)}`);
+    }
+  }
 }
 
 async function bulkDeleteVariants(productId, variantIds) {
@@ -156,7 +192,7 @@ function main() {
 
   if (dryRun) {
     console.log('[rollback] DRY_RUN=true -> rollback is a simulation only.');
-    console.log('[rollback] Dry run simulation: would group variants by product_title, fetch Product IDs, and delete the created variants based on the snapshot SKUs.');
+    console.log('[rollback] Dry run simulation: would restore the pre-push live variants captured in the snapshot and remove variants that are not part of that snapshot.');
     return;
   }
 
@@ -165,6 +201,83 @@ function main() {
   // Live execution logic
   (async () => {
     try {
+      if (Array.isArray(payload.live_product_snapshots) && payload.live_product_snapshots.length > 0) {
+        for (const snapshot of payload.live_product_snapshots) {
+          const targetProduct = snapshot.product || {};
+          const targetVariants = Array.isArray(targetProduct.variants) ? targetProduct.variants : [];
+          const optionNames = Array.isArray(targetProduct.option_names) && targetProduct.option_names.length > 0
+            ? targetProduct.option_names
+            : (targetVariants[0]?.selectedOptions || []).map((option) => option.name).filter(Boolean);
+
+          const resolved = await resolveShopifyProduct({
+            shopifyGraphQL,
+            handle: targetProduct.handle,
+            title: targetProduct.title || snapshot.requested_product_title,
+            artCode: snapshot.art_code,
+            logPrefix: '[rollback]',
+          });
+
+          if (!resolved.product) {
+            console.warn(`[rollback] Warning: Product ${snapshot.requested_product_title || snapshot.art_code} not found in Shopify. Skipping.`);
+            continue;
+          }
+
+          console.log(`[rollback] Restoring product: ${resolved.product.title} (${resolved.resolution})`);
+          const productId = resolved.product.id;
+          const currentVariants = (resolved.product.variants?.edges || []).map((edge) => edge.node);
+          const currentVariantsBySku = Object.fromEntries(currentVariants.map((variant) => [variant.sku || '', variant]));
+          const targetSkuSet = new Set(targetVariants.map((variant) => variant.sku || ''));
+
+          const updateInputs = [];
+          const createInputs = [];
+
+          for (const variant of targetVariants) {
+            const input = {
+              optionValues: (variant.selectedOptions || []).map((option) => ({ optionName: option.name, name: option.value })),
+            };
+
+            if (variant.price !== null && variant.price !== undefined) input.price = String(variant.price);
+            if (variant.compareAtPrice !== null && variant.compareAtPrice !== undefined) input.compareAtPrice = String(variant.compareAtPrice);
+            if (variant.inventoryPolicy) input.inventoryPolicy = variant.inventoryPolicy;
+            if (variant.taxable !== null && variant.taxable !== undefined) input.taxable = variant.taxable;
+            if (variant.inventoryItem) {
+              input.inventoryItem = {
+                tracked: variant.inventoryItem.tracked,
+                requiresShipping: variant.inventoryItem.requiresShipping,
+                sku: variant.inventoryItem.sku || variant.sku,
+              };
+            }
+
+            const existingVariant = currentVariantsBySku[variant.sku || ''];
+            if (existingVariant) {
+              input.id = existingVariant.id;
+              updateInputs.push(input);
+            } else {
+              createInputs.push(input);
+            }
+          }
+
+          let extraCurrentVariants = currentVariants.filter((variant) => !targetSkuSet.has(variant.sku || ''));
+          while (createInputs.length > 0 && extraCurrentVariants.length > 0) {
+            const reusableVariant = extraCurrentVariants.shift();
+            const reusableInput = createInputs.shift();
+            reusableInput.id = reusableVariant.id;
+            updateInputs.push(reusableInput);
+            console.log(`[rollback] Reusing current variant ${reusableVariant.id} for ${reusableInput.sku}.`);
+          }
+
+          if (extraCurrentVariants.length > 0) {
+            await bulkDeleteVariants(productId, extraCurrentVariants.map((variant) => variant.id));
+          }
+
+          await bulkUpdateVariants(productId, updateInputs);
+          await bulkCreateVariants(productId, createInputs);
+        }
+
+        console.log('[rollback] Successfully completed live rollback.');
+        return;
+      }
+
       // Group variants by product title
       const variantsByProduct = {};
       for (const variant of payload.variants || []) {
@@ -177,7 +290,13 @@ function main() {
       for (const [title, variants] of Object.entries(variantsByProduct)) {
         console.log(`[rollback] Processing product: ${title}`);
         
-        const shopifyProduct = await getProductByTitle(title);
+        const shopifyProductResult = await resolveShopifyProduct({
+          shopifyGraphQL,
+          title,
+          artCode: variants[0]?.art_code,
+          logPrefix: '[rollback]',
+        });
+        const shopifyProduct = shopifyProductResult.product;
         if (!shopifyProduct) {
           console.warn(`[rollback] Warning: Product "${title}" not found in Shopify. Skipping.`);
           continue;

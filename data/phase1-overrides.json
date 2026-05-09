@@ -3,8 +3,9 @@
     "art_code": "CN18494",
     "product_title": "Embrace Change",
     "color_phase1": "SAPPHIRE",
+    "fallback_color": "ROYAL",
     "active": true,
     "source": "manual_phase1_test_override",
-    "note": "One-product staged test override because Embrace Change is missing a usable Phase 1 color in CS HIT DETAIL."
+    "note": "Phase 1 test override: keep SAPPHIRE where available, and fall back to ROYAL for garment rows that do not offer SAPPHIRE."
   }
 ]

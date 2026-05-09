@@ -3,6 +3,7 @@
 require('dotenv').config();
 const fs = require('node:fs');
 const path = require('node:path');
+const { resolveShopifyProduct } = require('./lib/shopify-product-resolver');
 
 const ROOT = path.resolve(__dirname, '..');
 const DATA_DIR = path.join(ROOT, 'data');
@@ -10,6 +11,7 @@ const DEFAULT_SKU_MAP_PATH = path.join(DATA_DIR, 'sku-map.json');
 const SKU_MAP_PATH = process.env.SKU_MAP_INPUT
   ? path.resolve(ROOT, process.env.SKU_MAP_INPUT)
   : DEFAULT_SKU_MAP_PATH;
+const PHASE1_OPTION_NAMES = ['Style', 'Size'];
 
 function fail(message) {
   console.error(`[push] ERROR: ${message}`);
@@ -89,63 +91,6 @@ async function shopifyGraphQL(query, variables = {}) {
       }
       await new Promise((resolve) => setTimeout(resolve, 1000 * Math.pow(2, retries)));
     }
-  }
-}
-
-async function getProductByTitle(title) {
-  const query = `
-    query getProduct($query: String!) {
-      products(first: 1, query: $query) {
-        edges {
-          node {
-            id
-            title
-            variants(first: 250) {
-              edges {
-                node {
-                  id
-                  sku
-                }
-              }
-            }
-          }
-        }
-      }
-    }
-  `;
-  const data = await shopifyGraphQL(query, { query: `title:"${title.replace(/"/g, '\\"')}"` });
-  const nodes = data.products?.edges || [];
-  if (nodes.length === 0) return null;
-  return nodes[0].node;
-}
-
-async function updateProductOptions(productId) {
-  const query = `
-    mutation productUpdate($input: ProductInput!) {
-      productUpdate(input: $input) {
-        product {
-          id
-        }
-        userErrors {
-          field
-          message
-        }
-      }
-    }
-  `;
-  
-  const input = {
-    id: productId,
-    productOptions: [
-      { name: "Style", position: 1 },
-      { name: "Size", position: 2 }
-    ]
-  };
-
-  const data = await shopifyGraphQL(query, { input });
-  const errors = data.productUpdate?.userErrors;
-  if (errors && errors.length > 0) {
-    fail(`Failed to update product options for ${productId}: ${JSON.stringify(errors)}`);
   }
 }
 
@@ -243,32 +188,205 @@ async function bulkCreateVariants(productId, variantInputs) {
   }
 }
 
-function writeSnapshot(skuMap) {
+async function bulkDeleteVariants(productId, variantIds) {
+  if (variantIds.length === 0) return;
+
+  const query = `
+    mutation productVariantsBulkDelete($productId: ID!, $variantsIds: [ID!]!) {
+      productVariantsBulkDelete(productId: $productId, variantsIds: $variantsIds) {
+        userErrors {
+          field
+          message
+        }
+      }
+    }
+  `;
+
+  const BATCH_SIZE = 250;
+  for (let i = 0; i < variantIds.length; i += BATCH_SIZE) {
+    const batch = variantIds.slice(i, i + BATCH_SIZE);
+    console.log(`[push] Deleting ${batch.length} legacy variants for product ${productId}...`);
+
+    const data = await shopifyGraphQL(query, {
+      productId,
+      variantsIds: batch,
+    });
+
+    const errors = data.productVariantsBulkDelete?.userErrors;
+    if (errors && errors.length > 0) {
+      fail(`Failed to delete legacy variants for ${productId}: ${JSON.stringify(errors)}`);
+    }
+  }
+}
+
+function groupVariantsByArtCode(variants) {
+  return variants.reduce((acc, variant) => {
+    const key = variant.art_code || variant.product_title;
+    if (!acc[key]) acc[key] = [];
+    acc[key].push(variant);
+    return acc;
+  }, {});
+}
+
+function getExistingOptionNames(product) {
+  const selectedOptions = product?.variants?.edges?.[0]?.node?.selectedOptions || [];
+  const names = selectedOptions.map((option) => option.name).filter(Boolean);
+  return names.length > 0 ? names : PHASE1_OPTION_NAMES;
+}
+
+function buildVariantOptionValues(variant, optionNames) {
+  const normalized = optionNames.map((name) => String(name || '').toLowerCase());
+  const styleValue = variant.style;
+  const colorValue = variant.actual_color || variant.phase1_color;
+  const sizeValue = variant.size;
+
+  if (optionNames.length === 3) {
+    const first = optionNames[0];
+    const second = optionNames[1];
+    const third = optionNames[2];
+    return [
+      { optionName: first, name: styleValue },
+      { optionName: second, name: normalized[1].includes('color') ? colorValue : sizeValue },
+      { optionName: third, name: normalized[1].includes('color') ? sizeValue : colorValue },
+    ];
+  }
+
+  if (optionNames.length === 2) {
+    return [
+      { optionName: optionNames[0], name: styleValue },
+      { optionName: optionNames[1], name: sizeValue },
+    ];
+  }
+
+  return [
+    { optionName: optionNames[0] || 'Style', name: styleValue },
+  ];
+}
+
+function buildPhase1VariantInput(variant, optionNames, existingId = null) {
+  const input = {
+    price: String(variant.retail_price),
+    inventoryPolicy: 'CONTINUE',
+    taxable: true,
+    inventoryItem: {
+      tracked: false,
+      requiresShipping: true,
+      sku: variant.sku,
+    },
+    optionValues: buildVariantOptionValues(variant, optionNames),
+  };
+
+  if (existingId) input.id = existingId;
+  return input;
+}
+
+function buildLiveSnapshotRecord(sampleVariant, resolution, product) {
+  const variants = (product.variants?.edges || []).map((edge) => ({
+    id: edge.node.id,
+    sku: edge.node.sku || '',
+    price: edge.node.price === null || edge.node.price === undefined ? null : Number(edge.node.price),
+    compareAtPrice: edge.node.compareAtPrice === null || edge.node.compareAtPrice === undefined ? null : Number(edge.node.compareAtPrice),
+    inventoryPolicy: edge.node.inventoryPolicy || null,
+    taxable: edge.node.taxable === undefined ? null : edge.node.taxable,
+    inventoryItem: edge.node.inventoryItem
+      ? {
+          tracked: edge.node.inventoryItem.tracked,
+          requiresShipping: edge.node.inventoryItem.requiresShipping,
+          sku: edge.node.inventoryItem.sku || edge.node.sku || '',
+        }
+      : null,
+    selectedOptions: edge.node.selectedOptions || [],
+  }));
+
+  return {
+    art_code: sampleVariant.art_code,
+    requested_product_title: sampleVariant.product_title,
+    resolved_by: resolution,
+    product: {
+      id: product.id,
+      title: product.title,
+      handle: product.handle,
+      option_names: variants[0]?.selectedOptions?.map((option) => option.name).filter(Boolean) || [],
+      variants,
+    },
+  };
+}
+
+function writeSnapshot(skuMap, liveProductSnapshots = []) {
   const stamp = new Date().toISOString().replaceAll(':', '-');
   const filePath = path.join(DATA_DIR, `snapshot-${stamp}.json`);
   fs.writeFileSync(
     filePath,
-    `${JSON.stringify({ created_at: new Date().toISOString(), sku_map_summary: skuMap.summary, variants: skuMap.variants }, null, 2)}\n`,
+    `${JSON.stringify({
+      created_at: new Date().toISOString(),
+      sku_map_summary: skuMap.summary,
+      variants: skuMap.variants,
+      live_product_snapshots: liveProductSnapshots,
+    }, null, 2)}\n`,
     'utf8'
   );
   return filePath;
 }
 
-function main() {
+async function main() {
   const dryRun = String(process.env.DRY_RUN).toLowerCase() !== 'false';
+  const exactSync = String(process.env.SYNC_EXACT_VARIANTS).toLowerCase() !== 'false';
   const skuMap = loadSkuMap();
-  const snapshotPath = writeSnapshot(skuMap);
   const preparedVariants = skuMap?.variants?.length || 0;
   const uniqueProducts = new Set((skuMap.variants || []).map((variant) => variant.art_code || variant.product_title)).size;
+  const variantsByProduct = groupVariantsByArtCode(skuMap.variants || []);
+  const productPlans = [];
+  const liveSnapshots = [];
+
+  for (const variants of Object.values(variantsByProduct)) {
+    const sampleVariant = variants[0];
+    const resolved = await resolveShopifyProduct({
+      shopifyGraphQL,
+      title: sampleVariant.product_title,
+      artCode: sampleVariant.art_code,
+      logPrefix: '[push]',
+    });
+
+    if (resolved.product) {
+      liveSnapshots.push(buildLiveSnapshotRecord(sampleVariant, resolved.resolution, resolved.product));
+    }
+
+    productPlans.push({
+      sampleVariant,
+      variants,
+      resolved,
+    });
+  }
+
+  const snapshotPath = writeSnapshot(skuMap, liveSnapshots);
 
   console.log(`[push] SKU map input: ${path.relative(ROOT, SKU_MAP_PATH)}`);
   console.log(`[push] Snapshot saved: ${path.relative(ROOT, snapshotPath)}`);
   console.log(`[push] Prepared products: ${uniqueProducts}`);
   console.log(`[push] Prepared variants: ${preparedVariants}`);
+  console.log(`[push] Exact sync mode: ${exactSync}`);
 
   if (dryRun) {
     console.log('[push] DRY_RUN=true -> no Shopify mutations executed.');
-    console.log('[push] Dry run simulation: would group variants by product_title, fetch Product IDs, run productUpdate for options (Style, Size), and execute productVariantsBulkUpdate/Create batches <= 250.');
+    for (const plan of productPlans) {
+      if (!plan.resolved.product) {
+        console.log(`[push] Dry run resolution: ${plan.sampleVariant.art_code} (${plan.sampleVariant.product_title}) -> not found in Shopify.`);
+        continue;
+      }
+
+      const existingVariants = (plan.resolved.product.variants?.edges || []).map((edge) => edge.node);
+      const stagedSkuSet = new Set(plan.variants.map((variant) => variant.sku));
+      const matching = existingVariants.filter((variant) => stagedSkuSet.has(variant.sku || '')).length;
+      const extras = exactSync
+        ? existingVariants.filter((variant) => !stagedSkuSet.has(variant.sku || '')).length
+        : 0;
+      const creates = plan.variants.length - matching;
+      const repurposed = exactSync ? Math.min(creates, extras) : 0;
+      const residualCreates = creates - repurposed;
+      const deletes = exactSync ? Math.max(extras - repurposed, 0) : 0;
+
+      console.log(`[push] Dry run resolution: ${plan.sampleVariant.art_code} -> ${plan.resolved.product.title} (${plan.resolved.resolution}) | existing=${existingVariants.length}, matching=${matching}, repurpose=${repurposed}, create=${residualCreates}, delete_legacy=${deletes}`);
+    }
     return;
   }
 
@@ -278,79 +396,67 @@ function main() {
     fail(`Refusing live mutation for ${preparedVariants} variants without ALLOW_LARGE_PUSH=true. Use npm run stage for a small Shopify test first.`);
   }
 
-  // Live execution logic
-  (async () => {
-    try {
-      // Group variants by product title
-      const variantsByProduct = {};
-      for (const variant of skuMap.variants) {
-        if (!variantsByProduct[variant.product_title]) {
-          variantsByProduct[variant.product_title] = [];
-        }
-        variantsByProduct[variant.product_title].push(variant);
+  try {
+    for (const plan of productPlans) {
+      const { sampleVariant, variants, resolved } = plan;
+      console.log(`[push] Processing product: ${sampleVariant.product_title} (${sampleVariant.art_code})`);
+
+      const shopifyProduct = resolved.product;
+      if (!shopifyProduct) {
+        console.warn(`[push] Warning: Product "${sampleVariant.product_title}" (${sampleVariant.art_code}) not found in Shopify. Skipping.`);
+        continue;
       }
 
-      for (const [title, variants] of Object.entries(variantsByProduct)) {
-        console.log(`[push] Processing product: ${title}`);
-        
-        const shopifyProduct = await getProductByTitle(title);
-        if (!shopifyProduct) {
-          console.warn(`[push] Warning: Product "${title}" not found in Shopify. Skipping.`);
-          continue;
-        }
+      console.log(`[push] Resolved live product: ${shopifyProduct.title} (${resolved.resolution})`);
 
-        const productId = shopifyProduct.id;
-        
-        // Ensure options are standardized
-        await updateProductOptions(productId);
+      const productId = shopifyProduct.id;
+      const optionNames = getExistingOptionNames(shopifyProduct);
+      const existingVariants = (shopifyProduct.variants?.edges || []).map((edge) => edge.node);
+      const existingVariantsBySku = Object.fromEntries(existingVariants.map((variant) => [variant.sku || '', variant]));
+      const stagedSkuSet = new Set(variants.map((variant) => variant.sku));
 
-        // Update metafields
-        const sampleVariant = variants[0];
-        await updateProductMetafields(
-          productId,
-          sampleVariant.art_code,
-          sampleVariant.garment_group,
-          sampleVariant.phase1_color
-        );
+      const updateInputs = [];
+      const createInputs = [];
 
-        // Map existing variants to match by SKU
-        const existingVariantsBySku = {};
-        for (const edge of shopifyProduct.variants.edges) {
-          if (edge.node.sku) {
-            existingVariantsBySku[edge.node.sku] = edge.node.id;
-          }
-        }
-
-        const updateInputs = [];
-        const createInputs = [];
-
-        for (const v of variants) {
-          const inputData = {
-            sku: v.sku,
-            price: v.retail_price.toString(),
-            optionValues: [
-              { name: "Style", value: v.style },
-              { name: "Size", value: v.size }
-            ]
-          };
-
-          if (existingVariantsBySku[v.sku]) {
-            inputData.id = existingVariantsBySku[v.sku];
-            updateInputs.push(inputData);
-          } else {
-            createInputs.push(inputData);
-          }
-        }
-
-        await bulkUpdateVariants(productId, updateInputs);
-        await bulkCreateVariants(productId, createInputs);
+      for (const variant of variants) {
+        const existingVariant = existingVariantsBySku[variant.sku];
+        if (existingVariant) updateInputs.push(buildPhase1VariantInput(variant, optionNames, existingVariant.id));
+        else createInputs.push(buildPhase1VariantInput(variant, optionNames));
       }
 
-      console.log('[push] Successfully completed live push.');
-    } catch (err) {
-      fail(`Unexpected error during push: ${err.message}`);
+      let extraLiveVariants = exactSync
+        ? existingVariants.filter((variant) => !stagedSkuSet.has(variant.sku || ''))
+        : [];
+
+      while (exactSync && createInputs.length > 0 && extraLiveVariants.length > 0) {
+        const reusableVariant = extraLiveVariants.shift();
+        const reusableInput = createInputs.shift();
+        reusableInput.id = reusableVariant.id;
+        updateInputs.push(reusableInput);
+        console.log(`[push] Reusing legacy variant ${reusableVariant.id} for ${reusableInput.sku}.`);
+      }
+
+      console.log(`[push] Sync plan -> update ${updateInputs.length}, create ${createInputs.length}, delete legacy ${extraLiveVariants.length}`);
+
+      if (exactSync && extraLiveVariants.length > 0) {
+        await bulkDeleteVariants(productId, extraLiveVariants.map((variant) => variant.id));
+      }
+
+      await updateProductMetafields(
+        productId,
+        sampleVariant.art_code,
+        sampleVariant.garment_group,
+        sampleVariant.phase1_color
+      );
+
+      await bulkUpdateVariants(productId, updateInputs);
+      await bulkCreateVariants(productId, createInputs);
     }
-  })();
+
+    console.log('[push] Successfully completed live push.');
+  } catch (err) {
+    fail(`Unexpected error during push: ${err.message}`);
+  }
 }
 
-main();
+main().catch((error) => fail(`Unexpected error during push setup: ${error.message}`));
