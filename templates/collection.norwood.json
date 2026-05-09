@@ -1,0 +1,246 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "slideshow_6NMGUe": {
+      "type": "slideshow",
+      "blocks": {
+        "image_qQbYcN": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/norwoodbanner_2.png",
+            "content_max_width": 780,
+            "mobile_text_position": "place-self-center text-center",
+            "desktop_text_position": "sm:place-self-center sm:text-center",
+            "subheading": "",
+            "title": "THE NORWOOD COLLECTION",
+            "heading_tag": "h0",
+            "button_text": "",
+            "button_link": "",
+            "text_color": "#ffffff",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "overlay_color": "#000000",
+            "overlay_opacity": 0,
+            "background": "",
+            "background_gradient": ""
+          }
+        }
+      },
+      "block_order": [
+        "image_qQbYcN"
+      ],
+      "name": "Slideshow",
+      "settings": {
+        "full_width": true,
+        "allow_transparent_header": true,
+        "show_initial_transition": false,
+        "image_size": "auto",
+        "controls_type": "dots",
+        "transition_type": "fade_with_text",
+        "autoplay": false,
+        "cycle_speed": 6,
+        "background": "#F2F2F2",
+        "background_gradient": ""
+      }
+    },
+    "multiple_images_with_text_gNQEfT": {
+      "type": "multiple-images-with-text",
+      "blocks": {
+        "item_LwBBBC": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Screenshot_2026-05-07_154807.png",
+            "image_rotation_degrees": -2,
+            "subheading": "",
+            "title": "",
+            "content": "<p><br/>Welcome to the Norwood Collection, a tribute to the independent spirit and deep-rooted history of the \"Gem of the Highlands.\" Whether you grew up walking the Montgomery Road strip, spent your summers at Waterworks Park, or just love the unique \"city within a city\" vibe that defines 45212, this collection is for you.From vintage-inspired designs that nod to Norwood’s industrial legacy to modern gear celebrating the neighborhood’s recent revival, we’ve captured the grit and pride of one of the tri-state’s most resilient communities.<br/><br/></p>",
+            "button_url": "",
+            "button_text": ""
+          }
+        },
+        "item_ywYRjN": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Xavier-Musketeers-logo2.png",
+            "image_rotation_degrees": 0,
+            "subheading": "",
+            "title": "Xavier Gear",
+            "content": "<p>Rep the Musketeers with officially licensed Xavier University apparel. No knockoffs—just the authentic \"X,\" the Blue Blob, and the classic \"All For One\" spirit.<br/><br/></p>",
+            "button_url": "shopify://collections/xavier-university",
+            "button_text": "SHOP XAVIER GEAR"
+          }
+        }
+      },
+      "block_order": [
+        "item_LwBBBC",
+        "item_ywYRjN"
+      ],
+      "name": "Multiple images with text",
+      "settings": {
+        "full_width": true,
+        "images_layout": "stacked",
+        "collage_images_alignment": "middle",
+        "background": "#1c2c59",
+        "background_gradient": "",
+        "text_color": "#ffffff",
+        "button_background": "",
+        "button_text_color": ""
+      }
+    },
+    "175510794157bbb896": {
+      "type": "_blocks",
+      "blocks": {
+        "ai_gen_block_f7e52d2_VhChYT": {
+          "type": "ai_gen_block_f7e52d2",
+          "disabled": true,
+          "settings": {
+            "collection": "{{ closest.collection }}",
+            "fallback_title": "Collection",
+            "font_size": 24,
+            "font_size_mobile": 32,
+            "font_weight": "300",
+            "text_transform": "none",
+            "letter_spacing": 0,
+            "line_height": 2,
+            "text_alignment": "center",
+            "margin_top": 100,
+            "margin_bottom": 0,
+            "text_color": "#30316e"
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "ai_gen_block_f7e52d2_VhChYT"
+      ],
+      "settings": {}
+    },
+    "banner": {
+      "type": "collection-banner",
+      "disabled": true,
+      "settings": {
+        "full_width": true,
+        "allow_transparent_header": true,
+        "enable_parallax": true,
+        "show_collection_title": true,
+        "show_collection_description": true,
+        "show_collection_image": true,
+        "collection_title_size": "h1",
+        "image_size": "sm",
+        "mobile_text_position": "place-self-center text-center",
+        "desktop_text_position": "sm:place-self-center sm:text-center",
+        "featured_product": "",
+        "featured_product_heading": "Featured product",
+        "text_color": "#30316e",
+        "overlay_color": "#cbd0e0",
+        "overlay_opacity": 86
+      }
+    },
+    "main": {
+      "type": "main-collection",
+      "blocks": {
+        "promotion_image_tdhwVN": {
+          "type": "promotion_image",
+          "disabled": true,
+          "settings": {
+            "position": 6,
+            "column_span": "2",
+            "image": "shopify://shop_images/Artboard_1_3439f727-264f-4b0b-9798-bd00814d2614.png",
+            "title": "JOE BURROW FOUNDATION   GIVING SEASON 2025",
+            "content": "<h5><strong><br/>Donate to the Joe Burrow Foundation for exclusive gifts from Cincy Shirts</strong><br/><br/></h5>",
+            "link_url": "shopify://pages/joeburrowfoundationfundraiser",
+            "link_text": "Tell Me More",
+            "heading_tag": "h3",
+            "text_position": "place-self-end text-end",
+            "text_color": "#ffffff",
+            "overlay_color": "#ff591d",
+            "overlay_opacity": 37
+          }
+        }
+      },
+      "block_order": [
+        "promotion_image_tdhwVN"
+      ],
+      "disabled": true,
+      "custom_css": [
+        "price-list {display: none;"
+      ],
+      "settings": {
+        "products_per_page": 50,
+        "products_per_row_mobile": "2",
+        "products_per_row_desktop": 3,
+        "filter_layout": "sidebar",
+        "show_sort_by": true,
+        "show_filters": false,
+        "show_filter_group_name": true,
+        "show_filter_values_count": true,
+        "open_first_filter_group": true
+      }
+    },
+    "recently_viewed_products_yikAi6": {
+      "type": "recently-viewed-products",
+      "disabled": true,
+      "settings": {
+        "full_width": true,
+        "products_count": 14,
+        "stack_products": true,
+        "show_progress_bar": true,
+        "products_per_row_mobile": "2",
+        "products_per_row_desktop": 5,
+        "subheading": "",
+        "title": "Recently viewed products",
+        "content": "",
+        "background": "rgba(0,0,0,0)",
+        "background_gradient": "",
+        "text_color": "",
+        "heading_color": "",
+        "heading_gradient": "",
+        "product_card_background": "",
+        "product_card_text_color": ""
+      }
+    },
+    "featured_collection_7pVK8z": {
+      "type": "featured-collection",
+      "name": "Featured collection",
+      "settings": {
+        "collection": "norwood-ohio",
+        "products": [],
+        "full_width": true,
+        "stack_products": true,
+        "show_progress_bar": false,
+        "products_count": 50,
+        "products_per_row_mobile": "2",
+        "products_per_row_desktop": 3,
+        "subheading": "",
+        "title": "",
+        "content": "",
+        "link_url": "shopify://collections/norwood-ohio",
+        "link_text": "View all",
+        "background": "",
+        "background_gradient": "",
+        "text_color": "",
+        "heading_color": "",
+        "heading_gradient": "",
+        "product_card_background": "",
+        "product_card_text_color": ""
+      }
+    }
+  },
+  "order": [
+    "slideshow_6NMGUe",
+    "multiple_images_with_text_gNQEfT",
+    "175510794157bbb896",
+    "banner",
+    "main",
+    "recently_viewed_products_yikAi6",
+    "featured_collection_7pVK8z"
+  ]
+}
