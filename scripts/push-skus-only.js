@@ -42,6 +42,10 @@ function keyForStyleSize(style, size) {
   return `${String(style || '').trim()}||${String(size || '').trim()}`;
 }
 
+function keyForGarmentSize(garmentCode, size) {
+  return `${String(garmentCode || '').trim()}||${String(size || '').trim().toUpperCase()}`;
+}
+
 function extractStyleAndSize(selectedOptions = []) {
   const options = Array.isArray(selectedOptions) ? selectedOptions : [];
   const normalized = options.map((option) => ({
@@ -57,6 +61,75 @@ function extractStyleAndSize(selectedOptions = []) {
   const size = sizeOption?.value || normalized[normalized.length - 1]?.value || '';
 
   return { style, size };
+}
+
+function normalizeLiveGarmentCode(styleLabel) {
+  const value = String(styleLabel || '').toLowerCase();
+
+  if (value.includes('hood')) return 'HOOD';
+  if (value.includes('crew')) return 'CREW';
+  if (value.includes('youth')) return 'YTEE';
+  if (value.includes('long sleeve')) return 'LSL';
+  if (value.includes('ladies')) return 'LTEE';
+  if (value.includes('tank')) return 'TANK';
+  if (value.includes('t-shirt') || value.includes('tee')) return 'TEE';
+
+  return '';
+}
+
+function parseNumber(value) {
+  const number = Number.parseFloat(String(value ?? ''));
+  return Number.isFinite(number) ? number : null;
+}
+
+function chooseBestBrandForGarment(liveRows, stagedRowsForGarment) {
+  const byBrand = new Map();
+
+  for (const row of stagedRowsForGarment) {
+    const brand = String(row.brand_code || '').trim();
+    if (!brand) continue;
+    if (!byBrand.has(brand)) byBrand.set(brand, []);
+    byBrand.get(brand).push(row);
+  }
+
+  let best = null;
+
+  for (const [brand, rows] of byBrand.entries()) {
+    const stagedBySize = new Map(rows.map((row) => [String(row.size || '').toUpperCase(), row]));
+    let coverage = 0;
+    let missing = 0;
+    let totalDelta = 0;
+
+    for (const liveRow of liveRows) {
+      const size = String(liveRow.size || '').toUpperCase();
+      const staged = stagedBySize.get(size);
+
+      if (!staged) {
+        missing += 1;
+        continue;
+      }
+
+      coverage += 1;
+      const livePrice = parseNumber(liveRow.price);
+      const stagedPrice = parseNumber(staged.retail_price);
+      if (livePrice !== null && stagedPrice !== null) {
+        totalDelta += Math.abs(livePrice - stagedPrice);
+      }
+    }
+
+    const candidate = { brand, coverage, missing, totalDelta };
+
+    if (
+      !best ||
+      candidate.coverage > best.coverage ||
+      (candidate.coverage === best.coverage && candidate.missing < best.missing) ||
+      (candidate.coverage === best.coverage && candidate.missing === best.missing && candidate.totalDelta < best.totalDelta)
+    ) {
+      best = candidate;
+    }
+  }
+
+  return best;
 }
 
 async function shopifyGraphQL(query, variables = {}) {
@@ -185,32 +258,81 @@ async function main() {
     }
 
     const liveVariants = (resolved.product.variants?.edges || []).map((edge) => edge.node);
-    const liveByStyleSize = new Map();
+    const stagedByStyleSize = new Map();
+    for (const staged of stagedVariants) {
+      stagedByStyleSize.set(keyForStyleSize(staged.style, staged.size), staged);
+    }
 
-    for (const liveVariant of liveVariants) {
+    const stagedByGarment = new Map();
+    for (const staged of stagedVariants) {
+      const garment = String(staged.garment_code || '').trim();
+      if (!garment) continue;
+      if (!stagedByGarment.has(garment)) stagedByGarment.set(garment, []);
+      stagedByGarment.get(garment).push(staged);
+    }
+
+    const liveRows = liveVariants.map((liveVariant) => {
       const { style, size } = extractStyleAndSize(liveVariant.selectedOptions);
-      liveByStyleSize.set(keyForStyleSize(style, size), liveVariant);
+      return {
+        liveVariant,
+        style,
+        size,
+        garmentCode: normalizeLiveGarmentCode(style),
+        price: liveVariant.price,
+      };
+    });
+
+    const brandChoiceByGarment = new Map();
+    const liveByGarment = new Map();
+    for (const row of liveRows) {
+      if (!row.garmentCode) continue;
+      if (!liveByGarment.has(row.garmentCode)) liveByGarment.set(row.garmentCode, []);
+      liveByGarment.get(row.garmentCode).push(row);
+    }
+
+    for (const [garmentCode, rows] of liveByGarment.entries()) {
+      const stagedRowsForGarment = stagedByGarment.get(garmentCode) || [];
+      if (stagedRowsForGarment.length === 0) continue;
+
+      const best = chooseBestBrandForGarment(rows, stagedRowsForGarment);
+      if (best) {
+        brandChoiceByGarment.set(garmentCode, best.brand);
+      }
+    }
+
+    const stagedByGarmentBrandSize = new Map();
+    for (const staged of stagedVariants) {
+      const garment = String(staged.garment_code || '').trim();
+      const brand = String(staged.brand_code || '').trim();
+      const size = String(staged.size || '').toUpperCase();
+      stagedByGarmentBrandSize.set(`${garment}||${brand}||${size}`, staged);
     }
 
     const updates = [];
     let missingMatches = 0;
 
-    for (const staged of stagedVariants) {
-      const key = keyForStyleSize(staged.style, staged.size);
-      const liveVariant = liveByStyleSize.get(key);
+    for (const row of liveRows) {
+      let staged = stagedByStyleSize.get(keyForStyleSize(row.style, row.size));
 
-      if (!liveVariant) {
+      if (!staged && row.garmentCode) {
+        const chosenBrand = brandChoiceByGarment.get(row.garmentCode);
+        if (chosenBrand) {
+          const fallbackKey = `${row.garmentCode}||${chosenBrand}||${String(row.size || '').toUpperCase()}`;
+          staged = stagedByGarmentBrandSize.get(fallbackKey);
+        }
+      }
+
+      if (!staged) {
         missingMatches += 1;
         continue;
       }
 
-      const currentSku = String(liveVariant.sku || '').trim();
+      const currentSku = String(row.liveVariant.sku || '').trim();
       const desiredSku = String(staged.sku || '').trim();
 
       if (currentSku !== desiredSku) {
         updates.push({
-          id: liveVariant.id,
-          sku: desiredSku,
+          id: row.liveVariant.id,
           inventoryItem: {
             sku: desiredSku,
           },
@@ -221,7 +343,7 @@ async function main() {
     totalWouldUpdate += updates.length;
     totalMissingMatches += missingMatches;
 
-    console.log(`[push:sku-only] ${sample.art_code} -> ${resolved.product.title} (${resolved.resolution}) | staged=${stagedVariants.length}, live=${liveVariants.length}, sku_updates=${updates.length}, unmatched_style_size=${missingMatches}`);
+    console.log(`[push:sku-only] ${sample.art_code} -> ${resolved.product.title} (${resolved.resolution}) | staged=${stagedVariants.length}, live=${liveVariants.length}, sku_updates=${updates.length}, unmatched_live_variants=${missingMatches}`);
 
     if (!dryRun && updates.length > 0) {
       assertLiveApproved();

@@ -1,6 +1,6 @@
 # Staged Pricing Audit
 
-Generated: 2026-05-09T12:39:39.630Z
+Generated: 2026-05-09T12:54:25.501Z
 SKU map input: data/staged-sku-map.json
 Dry run flag in staged file: true
 
@@ -10,7 +10,7 @@ Dry run flag in staged file: true
 
 | Product | Art Code | Staged | Live | Matching SKU | Price Changes | Would Create | Extra Live |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Bengal Tiger Cincy Unisex | CN10124 | 80 | 24 | 0 | 0 | 80 | 24 |
+| Bengal Tiger Cincy Unisex | CN10124 | 80 | 24 | 20 | 20 | 60 | 4 |
 
 ## Safety Notes
 
@@ -25,11 +25,11 @@ Dry run flag in staged file: true
 - Resolved live product: Bengal Tiger Cincy Black (bengal-tiger-cincy) via art_code:CN10124
 - Staged variants: 80
 - Current live variants on product: 24
-- Matching staged/live SKUs: 0
-- Matching SKUs with price changes: 0
+- Matching staged/live SKUs: 20
+- Matching SKUs with price changes: 20
 - Matching SKUs with unchanged price: 0
-- Staged SKUs that would be created: 80
-- Existing live SKUs not in staged file: 24
+- Staged SKUs that would be created: 60
+- Existing live SKUs not in staged file: 4
 - Live variants with compare-at price currently set: 0
 
 ### Planned Variant Pricing
@@ -51,7 +51,28 @@ Dry run flag in staged file: true
 
 ### Price Changes If Pushed Live
 
-_None._
+| SKU | Style | Size | Live Price | Staged Price | Delta |
+| --- | --- | --- | --- | --- | --- |
+| CN10124-CREW-GILDAN-BLACK-2X | GILDAN CREW | 2X | $40.00 | $36.99 | -$3.01 |
+| CN10124-CREW-GILDAN-BLACK-3X | GILDAN CREW | 3X | $43.00 | $36.99 | -$6.01 |
+| CN10124-CREW-GILDAN-BLACK-L | GILDAN CREW | L | $40.00 | $34.99 | -$5.01 |
+| CN10124-CREW-GILDAN-BLACK-M | GILDAN CREW | M | $40.00 | $34.99 | -$5.01 |
+| CN10124-CREW-GILDAN-BLACK-S | GILDAN CREW | S | $40.00 | $34.99 | -$5.01 |
+| CN10124-CREW-GILDAN-BLACK-XL | GILDAN CREW | XL | $40.00 | $34.99 | -$5.01 |
+| CN10124-HOOD-IND-BLACK-2X | IND HOOD | 2X | $45.00 | $45.99 | +$0.99 |
+| CN10124-HOOD-IND-BLACK-3X | IND HOOD | 3X | $48.00 | $47.99 | -$0.01 |
+| CN10124-HOOD-IND-BLACK-L | IND HOOD | L | $45.00 | $45.99 | +$0.99 |
+| CN10124-HOOD-IND-BLACK-M | IND HOOD | M | $45.00 | $45.99 | +$0.99 |
+| CN10124-HOOD-IND-BLACK-S | IND HOOD | S | $45.00 | $45.99 | +$0.99 |
+| CN10124-HOOD-IND-BLACK-XL | IND HOOD | XL | $45.00 | $45.99 | +$0.99 |
+| CN10124-TEE-NEXT-BLACK-2X | NEXT TEE | 2X | $30.00 | $29.99 | -$0.01 |
+| CN10124-TEE-NEXT-BLACK-3X | NEXT TEE | 3X | $33.00 | $29.99 | -$3.01 |
+| CN10124-TEE-NEXT-BLACK-4X | NEXT TEE | 4X | $34.00 | $31.99 | -$2.01 |
+| CN10124-TEE-NEXT-BLACK-5X | NEXT TEE | 5X | $35.00 | $31.99 | -$3.01 |
+| CN10124-TEE-NEXT-BLACK-L | NEXT TEE | L | $30.00 | $27.99 | -$2.01 |
+| CN10124-TEE-NEXT-BLACK-M | NEXT TEE | M | $30.00 | $27.99 | -$2.01 |
+| CN10124-TEE-NEXT-BLACK-S | NEXT TEE | S | $30.00 | $27.99 | -$2.01 |
+| CN10124-TEE-NEXT-BLACK-XL | NEXT TEE | XL | $30.00 | $27.99 | -$2.01 |
 
 ### New Variants That Would Be Created
 
@@ -63,28 +84,16 @@ _None._
 | CN10124-CREW-BELLA-BLACK-S | BELLA CREW | S | $49.99 |
 | CN10124-CREW-BELLA-BLACK-XL | BELLA CREW | XL | $49.99 |
 | CN10124-CREW-BELLA-BLACK-XS | BELLA CREW | XS | $49.99 |
-| CN10124-CREW-GILDAN-BLACK-2X | GILDAN CREW | 2X | $36.99 |
-| CN10124-CREW-GILDAN-BLACK-3X | GILDAN CREW | 3X | $36.99 |
 | CN10124-CREW-GILDAN-BLACK-4X | GILDAN CREW | 4X | $37.99 |
 | CN10124-CREW-GILDAN-BLACK-5X | GILDAN CREW | 5X | $37.99 |
-| CN10124-CREW-GILDAN-BLACK-L | GILDAN CREW | L | $34.99 |
-| CN10124-CREW-GILDAN-BLACK-M | GILDAN CREW | M | $34.99 |
-| CN10124-CREW-GILDAN-BLACK-S | GILDAN CREW | S | $34.99 |
-| CN10124-CREW-GILDAN-BLACK-XL | GILDAN CREW | XL | $34.99 |
 | CN10124-HOOD-BELLA-BLACK-2X | BELLA HOOD | 2X | $55.99 |
 | CN10124-HOOD-BELLA-BLACK-3X | BELLA HOOD | 3X | $55.99 |
 | CN10124-HOOD-BELLA-BLACK-L | BELLA HOOD | L | $55.99 |
 | CN10124-HOOD-BELLA-BLACK-M | BELLA HOOD | M | $55.99 |
 | CN10124-HOOD-BELLA-BLACK-S | BELLA HOOD | S | $55.99 |
 | CN10124-HOOD-BELLA-BLACK-XL | BELLA HOOD | XL | $55.99 |
-| CN10124-HOOD-IND-BLACK-2X | IND HOOD | 2X | $45.99 |
-| CN10124-HOOD-IND-BLACK-3X | IND HOOD | 3X | $47.99 |
 | CN10124-HOOD-IND-BLACK-4X | IND HOOD | 4X | $48.99 |
 | CN10124-HOOD-IND-BLACK-5X | IND HOOD | 5X | $48.99 |
-| CN10124-HOOD-IND-BLACK-L | IND HOOD | L | $45.99 |
-| CN10124-HOOD-IND-BLACK-M | IND HOOD | M | $45.99 |
-| CN10124-HOOD-IND-BLACK-S | IND HOOD | S | $45.99 |
-| CN10124-HOOD-IND-BLACK-XL | IND HOOD | XL | $45.99 |
 | CN10124-LSL-NEXT-BLACK-2X | NEXT LSL | 2X | $34.99 |
 | CN10124-LSL-NEXT-BLACK-3X | NEXT LSL | 3X | $34.99 |
 | CN10124-LSL-NEXT-BLACK-L | NEXT LSL | L | $32.99 |
@@ -97,33 +106,25 @@ _None._
 | CN10124-LTEE-BELLA-BLACK-M | BELLA LTEE | M | $27.99 |
 | CN10124-LTEE-BELLA-BLACK-S | BELLA LTEE | S | $27.99 |
 | CN10124-LTEE-BELLA-BLACK-XL | BELLA LTEE | XL | $27.99 |
+| CN10124-LTEE-BELLA-BLACK-XS | BELLA LTEE | XS | $27.99 |
+| CN10124-LTEE-NEXT-BLACK-2X | NEXT LTEE | 2X | $29.99 |
+| CN10124-LTEE-NEXT-BLACK-3X | NEXT LTEE | 3X | $29.99 |
+| CN10124-LTEE-NEXT-BLACK-L | NEXT LTEE | L | $27.99 |
+| CN10124-LTEE-NEXT-BLACK-M | NEXT LTEE | M | $27.99 |
+| CN10124-LTEE-NEXT-BLACK-S | NEXT LTEE | S | $27.99 |
+| CN10124-LTEE-NEXT-BLACK-XL | NEXT LTEE | XL | $27.99 |
+| CN10124-LTEE-NEXT-BLACK-XS | NEXT LTEE | XS | $27.99 |
+| CN10124-TANK-BELLA-BLACK-2X | BELLA TANK | 2X | $29.99 |
+| CN10124-TANK-BELLA-BLACK-L | BELLA TANK | L | $29.99 |
+| CN10124-TANK-BELLA-BLACK-M | BELLA TANK | M | $29.99 |
+| CN10124-TANK-BELLA-BLACK-S | BELLA TANK | S | $29.99 |
 
-_Showing first 40 of 80 new variants._
+_Showing first 40 of 60 new variants._
 
 ### Existing Live Variants Not In Staged File
 
 | SKU | Live Price | Compare At Price |
 | --- | --- | --- |
-| CINC-19005-2X | $30.00 |  |
-| CINC-19005-3X | $33.00 |  |
-| CINC-19005-4X | $34.00 |  |
-| CINC-19005-5X | $35.00 |  |
-| CINC-19005-L | $30.00 |  |
-| CINC-19005-M | $30.00 |  |
-| CINC-19005-S | $30.00 |  |
-| CINC-19005-XL | $30.00 |  |
-| CINC-19008-2X | $40.00 |  |
-| CINC-19008-3X | $43.00 |  |
-| CINC-19008-L | $40.00 |  |
-| CINC-19008-M | $40.00 |  |
-| CINC-19008-S | $40.00 |  |
-| CINC-19008-XL | $40.00 |  |
-| CINC-19009-2X | $45.00 |  |
-| CINC-19009-3X | $48.00 |  |
-| CINC-19009-L | $45.00 |  |
-| CINC-19009-M | $45.00 |  |
-| CINC-19009-S | $45.00 |  |
-| CINC-19009-XL | $45.00 |  |
 | CINC-19010-L | $25.00 |  |
 | CINC-19010-M | $25.00 |  |
 | CINC-19010-S | $25.00 |  |
