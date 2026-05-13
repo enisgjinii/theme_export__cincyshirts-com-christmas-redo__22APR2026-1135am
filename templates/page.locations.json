@@ -96,7 +96,7 @@
         "richtext_W7bxRq": {
           "type": "richtext",
           "settings": {
-            "content": "<p><br/>Whether you’re in <strong>Loveland</strong> or <strong>Ft. Mitchell</strong>, stop by our retail shops to snag our fan-favorite designs or watch your own custom gear come to life with <strong>in-store printing while you wait!</strong> Looking for a steal? Don’t miss our <strong>Erlanger Outlet</strong>, where you can score incredible deals on our most popular items. From the latest hits in Loveland and Ft. Mitchell to the best bargains in Erlanger, we’ve got exactly what you’re looking for.</p>"
+            "content": "<p><br/>Snag our fan-favorite designs or watch your own custom gear come to life with in-store printing while you wait at our Ft. Mitchell Store!</p>"
           }
         }
       },
@@ -135,12 +135,11 @@
         "item_EPgENz": {
           "type": "item",
           "settings": {
-            "image": "shopify://shop_images/ll.png",
             "show_controls": false,
             "column_size": "3",
-            "title": "Cincy Shirts Loveland",
+            "title": "Cincy Shirts also Sold at",
             "heading_tag": "h3",
-            "content": "<p>295 W Loveland Ave<br/>Loveland, OH 45140.<br/>(513)583-0067<br/><strong>Hours:<br/></strong>Wed-Fri: 11AM-6PM<br/>Sat: 10AM - 6PM<br/>Sun: 10AM - 4PM<br/><br/></p>",
+            "content": "<p><strong>Select Kroger Marketplace Locations<br/><br/>Great American Ballpark <br/><br/>Rally House<br/><br/>Card Stocks Loveland </strong><br/>295 W Loveland Ave<br/>Loveland, OH 45140.<br/>(513)583-0067<br/><br/><br/><br/></p>",
             "link_url": "",
             "link_text": "",
             "link_style": "link"
