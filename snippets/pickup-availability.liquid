@@ -64,7 +64,7 @@ Supported variables
             <p class="h6">{{ product_variant.product.title }}</p>
 
             {%- unless product_variant.product.has_only_default_variant -%}
-              <p class="text-sm text-subdued">{{ product_variant.title }}</p>
+              <p class="text-sm text-subdued">{%- render 'friendly-variant-title', product: product_variant.product, variant: product_variant -%}</p>
             {%- endunless -%}
           </div>
         </div>

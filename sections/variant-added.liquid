@@ -36,7 +36,7 @@ by the theme and is not meant to be included directly into a page.
       {%- endif -%}
 
       {%- unless product_variant.product.has_only_default_variant -%}
-        <p class="text-sm text-subdued">{{ product_variant.title }}</p>
+        <p class="text-sm text-subdued">{%- render 'friendly-variant-title', product: product_variant.product, variant: product_variant -%}</p>
       {%- endunless -%}
     </div>
   </div>

@@ -142,12 +142,12 @@ Color swatch specific parameters:
 
       {%- if image != blank -%}
         <{{ option_value_tag }} class="thumbnail-swatch {% if size == 'sm' %}thumbnail-swatch--sm{% endif %} {% if disabled %}is-disabled{% endif %} {% if selected and option_value_tag == 'a' %}is-selected{% endif %} {% if bordered %}border{% endif %}" {{ attributes }}>
-          <span class="sr-only">{{ label | default: value }}</span>
+          <span class="sr-only">{%- render 'friendly-style-label', value: label -%}</span>
           {{- image | image_url: width: image.width | image_tag: sizes: '60px', widths: '60,120', class: 'object-cover' -}}
         </{{ option_value_tag }}>
       {%- else -%}
         <{{ option_value_tag }} class="block-swatch {% if disabled %}is-disabled{% endif %} {% if selected and option_value_tag == 'a' %}is-selected{% endif %}" for="{{ id | escape }}" {{ attributes }}>
-          {{ label | default: value }}
+          {%- render 'friendly-style-label', value: label -%}
         </{{ option_value_tag }}>
       {%- endif -%}
 
@@ -159,7 +159,7 @@ Color swatch specific parameters:
           <span class="block-swatch__color {% if white_label_list contains downcase_label %}ring-inset{% endif %}" style="{{ swatch_style }}"></span>
         {%- endif -%}
 
-        <span>{{ label | default: value }}</span>
+        <span>{%- render 'friendly-style-label', value: label -%}</span>
       </{{ option_value_tag }}>
       
     {%- when 'swatch' -%}

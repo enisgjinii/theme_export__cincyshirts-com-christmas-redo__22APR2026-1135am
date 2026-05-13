@@ -1,0 +1,15 @@
+{%- liquid
+  if product == blank or variant == blank
+    echo variant.title
+  elsif variant.options == blank
+    echo variant.title
+  else
+    for option_value in variant.options
+      render 'friendly-style-label', value: option_value
+
+      unless forloop.last
+        echo ' / '
+      endunless
+    endfor
+  endif
+-%}

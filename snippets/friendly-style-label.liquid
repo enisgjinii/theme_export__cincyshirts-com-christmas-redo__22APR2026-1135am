@@ -1,0 +1,55 @@
+{%- liquid
+  assign raw_value = value | default: label | default: ''
+  assign raw_value = raw_value | strip
+  assign base_value = raw_value
+  assign note_value = ''
+
+  if raw_value contains ' (' and raw_value contains ')'
+    assign base_value = raw_value | split: ' (' | first | strip
+    assign note_value = raw_value | split: ' (' | last | split: ')' | first | strip
+  endif
+
+  assign display_value = raw_value
+
+  case base_value
+    when 'GILDAN TEE'
+      assign display_value = 'Basic Cotton'
+    when 'NEXT TEE'
+      assign display_value = 'Premium Poly Blend'
+    when 'CC TEE'
+      assign display_value = 'Comfort Colors'
+    when 'BELLA TEE'
+      assign display_value = 'Premium Tee'
+    when 'BELLA HOOD'
+      assign display_value = 'Premium Hoodie'
+    when 'IND HOOD'
+      assign display_value = 'Heavyweight Hoodie'
+    when 'BELLA CREW'
+      assign display_value = 'Premium Crewneck'
+    when 'CC CREW'
+      assign display_value = 'Comfort Colors Crewneck'
+    when 'GILDAN CREW'
+      assign display_value = 'Basic Crewneck'
+    when 'BELLA LTEE'
+      assign display_value = 'Ladies Tee'
+    when 'NEXT LTEE'
+      assign display_value = 'Premium Ladies Tee'
+    when 'BELLA TANK'
+      assign display_value = 'Tank Top'
+    when 'GILDAN LSL'
+      assign display_value = 'Basic Long Sleeve'
+    when 'NEXT LSL'
+      assign display_value = 'Premium Long Sleeve'
+    when 'BELLA YTEE'
+      assign display_value = 'Youth Tee'
+    when 'GILDAN YTEE'
+      assign display_value = 'Youth Tee'
+    when 'RS YTEE'
+      assign display_value = 'Toddler Tee'
+  endcase
+
+  if note_value != blank
+    assign display_value = display_value | append: ' (' | append: note_value | downcase | capitalize | append: ')'
+  endif
+-%}
+{{- display_value -}}

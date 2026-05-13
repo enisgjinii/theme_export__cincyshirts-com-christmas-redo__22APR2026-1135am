@@ -64,8 +64,8 @@ Supported variables
       <fieldset class="variant-picker__option">
           <div class="variant-picker__option-info">
             <div class="h-stack gap-2">
-              <legend class="text-subdued">{{ option.name }}:</legend>
-              <span>{{ option.selected_value }}</span>
+              <legend class="text-subdued">{%- render 'friendly-option-name', option: option -%}:</legend>
+              <span>{%- render 'friendly-style-label', value: option.selected_value -%}</span>
             </div>
 
             {%- if hide_size_chart != true and block.settings.size_chart_page != blank and size_label_list contains option_downcase -%}
@@ -90,12 +90,12 @@ Supported variables
 
             <div class="relative">
               <button type="button" class="select" aria-controls="{{ popover_id }}" aria-expanded="false">
-                <span id="{{ popover_id }}-selected-value">{{- option.selected_value -}}</span>
+                <span id="{{ popover_id }}-selected-value">{%- render 'friendly-style-label', value: option.selected_value -%}</span>
                 {%- render 'icon' with 'chevron-bottom', class: 'select-chevron' -%}
               </button>
 
               <x-popover id="{{ popover_id }}" class="popover" initial-focus="[aria-selected='true']" close-on-listbox-select anchor-horizontal="start" anchor-vertical="end">
-                <p class="h5" slot="title">{{ option.name }}</p>
+                <p class="h5" slot="title">{%- render 'friendly-option-name', option: option -%}</p>
 
                 <div data-option-selector class="popover-listbox">
                   {%- for option_value in option.values -%}
@@ -106,13 +106,13 @@ Supported variables
                         {%- endif -%}
 
                         <a href="{{ option_value.variant.url | default: option_value.product_url }}" class="popover-listbox__option {% unless option_value.available %}is-disabled{% endunless %}">
-                          {{- option_value.name -}}
+                          {%- render 'friendly-style-label', value: option_value.name -%}
                         </a>
                       {%- else -%}
                         <label class="popover-listbox__option {% unless option_value.available %}is-disabled{% endunless %}" for="{{ option_input_name }}-{{ option_value.id }}">
                           <input class="sr-only" form="{{ form_id }}" type="radio" id="{{ option_input_name }}-{{ option_value.id }}" name="{{ option_input_name }}" {% if option_value.product_url != blank %}data-product-url="{{ option_value.product_url | escape }}"{% endif %} data-option-position="{{ option.position }}" value="{{ option_value.id }}" {% if option_value.selected %}checked{% endif %}>
 
-                          {{- option_value.name -}}
+                          {%- render 'friendly-style-label', value: option_value.name -%}
                         </label>
                       {%- endif -%}
                     {%- endif -%}
