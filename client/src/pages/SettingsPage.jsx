@@ -153,7 +153,7 @@ export default function SettingsPage() {
               value={item.value}
               note={item.note}
               icon={index === 0 ? ShieldIcon : index === 1 ? TuneIcon : NotificationsIcon}
-              color={index === 0 ? '#d62839' : index === 1 ? '#1d4ed8' : '#15803d'}
+              color={index === 0 ? '#111111' : index === 1 ? '#4a4a4a' : '#767676'}
             />
           </Grid>
         ))}

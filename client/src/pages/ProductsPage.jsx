@@ -15,6 +15,7 @@ import {
   TableCell,
   TableContainer,
   TableHead,
+  TablePagination,
   TableRow,
   TextField,
   Typography,
@@ -56,6 +57,8 @@ export default function ProductsPage() {
   const [statusFilter, setStatusFilter] = useState('all')
   const [editingProduct, setEditingProduct] = useState(null)
   const [editingData, setEditingData] = useState({ product_title: '', color_phase1: '', active: true })
+  const [page, setPage] = useState(0)
+  const [rowsPerPage, setRowsPerPage] = useState(25)
 
   const loadData = useCallback(async (notify = false) => {
     try {
@@ -100,6 +103,18 @@ export default function ProductsPage() {
       return matchesSearch && matchesStatus
     })
   }, [products, search, statusFilter])
+
+  useEffect(() => {
+    setPage(0)
+  }, [search, statusFilter])
+
+  const paginatedProducts = useMemo(() => {
+    const start = page * rowsPerPage
+    return filteredProducts.slice(start, start + rowsPerPage)
+  }, [filteredProducts, page, rowsPerPage])
+
+  const visibleStart = filteredProducts.length === 0 ? 0 : page * rowsPerPage + 1
+  const visibleEnd = Math.min(filteredProducts.length, page * rowsPerPage + rowsPerPage)
 
   const activeProducts = products.filter((product) => product.active).length
   const inactiveProducts = products.length - activeProducts
@@ -199,6 +214,15 @@ export default function ProductsPage() {
     }
   }
 
+  const handleChangePage = (_event, newPage) => {
+    setPage(newPage)
+  }
+
+  const handleChangeRowsPerPage = (event) => {
+    setRowsPerPage(Number(event.target.value))
+    setPage(0)
+  }
+
   if (loading) {
     return <LoadingState label="Loading product workspace..." />
   }
@@ -216,7 +240,7 @@ export default function ProductsPage() {
           { label: 'Colors', value: uniqueColors },
         ]}
         actions={
-          <Button variant="contained" color="secondary" startIcon={<RefreshIcon />} onClick={() => loadData(true)}>
+          <Button variant="contained" startIcon={<RefreshIcon />} onClick={() => loadData(true)}>
             Refresh catalog
           </Button>
         }
@@ -226,16 +250,16 @@ export default function ProductsPage() {
 
       <Grid container spacing={2.5}>
         <Grid item xs={12} sm={6} lg={3}>
-          <StatCard label="Catalog size" value={products.length} note="Total rows currently loaded" icon={InventoryIcon} color="#d62839" />
+          <StatCard label="Catalog size" value={products.length} note="Total rows currently loaded" icon={InventoryIcon} color="#111111" />
         </Grid>
         <Grid item xs={12} sm={6} lg={3}>
-          <StatCard label="Active products" value={activeProducts} note="Included in pipeline actions" icon={ToggleOnIcon} color="#15803d" />
+          <StatCard label="Active products" value={activeProducts} note="Included in pipeline actions" icon={ToggleOnIcon} color="#2f2f2f" />
         </Grid>
         <Grid item xs={12} sm={6} lg={3}>
-          <StatCard label="Inactive products" value={inactiveProducts} note="Excluded until re-enabled" icon={ToggleOffIcon} color="#d97706" />
+          <StatCard label="Inactive products" value={inactiveProducts} note="Excluded until re-enabled" icon={ToggleOffIcon} color="#5a5a5a" />
         </Grid>
         <Grid item xs={12} sm={6} lg={3}>
-          <StatCard label="Unique colors" value={uniqueColors} note="Phase 1 color coverage" icon={PaletteIcon} color="#1d4ed8" />
+          <StatCard label="Unique colors" value={uniqueColors} note="Phase 1 color coverage" icon={PaletteIcon} color="#767676" />
         </Grid>
       </Grid>
 
@@ -318,12 +342,14 @@ export default function ProductsPage() {
             </Grid>
 
             <Stack direction="row" spacing={1} useFlexGap flexWrap="wrap" sx={{ mb: 2 }}>
-              <Chip label={`${filteredProducts.length} visible`} color="primary" variant="outlined" />
-              <Chip label={`${colors.length} available colors`} color="secondary" variant="outlined" />
+              <Chip label={`${filteredProducts.length} visible`} variant="outlined" />
+              <Chip label={`${colors.length} available colors`} variant="outlined" />
+              <Chip label={`Showing ${visibleStart}-${visibleEnd} of ${filteredProducts.length}`} variant="outlined" />
+              <Chip label={`Rows per page ${rowsPerPage}`} variant="outlined" />
             </Stack>
 
-            <TableContainer>
-              <Table>
+            <TableContainer sx={{ maxHeight: 720 }}>
+              <Table stickyHeader>
                 <TableHead>
                   <TableRow>
                     <TableCell>Art code</TableCell>
@@ -335,7 +361,7 @@ export default function ProductsPage() {
                   </TableRow>
                 </TableHead>
                 <TableBody>
-                  {filteredProducts.map((product) => (
+                  {paginatedProducts.map((product) => (
                     <TableRow key={product.art_code} hover>
                       <TableCell sx={{ fontWeight: 800 }}>{product.art_code}</TableCell>
                       <TableCell>
@@ -380,6 +406,19 @@ export default function ProductsPage() {
                 </TableBody>
               </Table>
             </TableContainer>
+
+            <TablePagination
+              component="div"
+              count={filteredProducts.length}
+              page={page}
+              onPageChange={handleChangePage}
+              rowsPerPage={rowsPerPage}
+              onRowsPerPageChange={handleChangeRowsPerPage}
+              rowsPerPageOptions={[10, 25, 50, 100]}
+              labelRowsPerPage="Length"
+              labelDisplayedRows={({ from, to, count }) => `${from}-${to} of ${count}`}
+              sx={{ mt: 1 }}
+            />
           </SectionCard>
         </Grid>
       </Grid>

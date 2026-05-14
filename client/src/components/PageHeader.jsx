@@ -6,7 +6,7 @@ export default function PageHeader({ icon: Icon, eyebrow, title, subtitle, chips
       sx={{
         p: { xs: 2.5, md: 3.5 },
         borderRadius: '18px',
-        background: 'linear-gradient(135deg, rgba(214,40,57,0.95) 0%, rgba(159,31,43,0.92) 45%, rgba(15,23,42,0.95) 100%)',
+        background: 'linear-gradient(135deg, rgba(17,17,17,0.97) 0%, rgba(56,56,56,0.94) 100%)',
         color: 'white',
         boxShadow: '0 22px 50px rgba(15, 23, 42, 0.18)',
       }}

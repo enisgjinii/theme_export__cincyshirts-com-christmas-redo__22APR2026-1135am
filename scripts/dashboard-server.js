@@ -4,7 +4,7 @@
  * CincyShirts Admin Dashboard Server
  * 
  * Local web UI for managing products, previewing SKUs, and orchestrating Shopify pushes.
- * Runs on http://localhost:3000
+ * Runs on http://localhost:3010
  * 
  * Routes:
  *   GET /                          → Dashboard HTML
@@ -25,7 +25,7 @@ const path = require('path');
 const { spawn } = require('child_process');
 
 const app = express();
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 3010;
 
 app.use(bodyParser.json({ limit: '50mb' }));
 app.use(bodyParser.urlencoded({ limit: '50mb', extended: true }));

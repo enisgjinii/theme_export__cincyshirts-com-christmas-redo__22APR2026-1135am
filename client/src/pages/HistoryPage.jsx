@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import {
   Box,
   Chip,
@@ -10,6 +10,7 @@ import {
   TableCell,
   TableContainer,
   TableHead,
+  TablePagination,
   TableRow,
   TextField,
   Typography,
@@ -65,6 +66,8 @@ const MOCK_HISTORY = [
 export default function HistoryPage() {
   const [history] = useState(MOCK_HISTORY)
   const [filter, setFilter] = useState('all')
+  const [page, setPage] = useState(0)
+  const [rowsPerPage, setRowsPerPage] = useState(10)
 
   const formatDate = (dateString) => {
     const date = new Date(dateString)
@@ -79,15 +82,36 @@ export default function HistoryPage() {
 
   const getStatusIcon = (status) => {
     if (status === 'success') {
-      return <CheckCircleIcon sx={{ color: '#27ae60', mr: 1 }} />
+      return <CheckCircleIcon sx={{ color: '#111111', mr: 1 }} />
     }
-    return <ErrorIcon sx={{ color: '#e74c3c', mr: 1 }} />
+    return <ErrorIcon sx={{ color: '#666666', mr: 1 }} />
   }
 
   const filteredHistory = useMemo(() => {
     if (filter === 'all') return history
     return history.filter((entry) => entry.status === filter)
   }, [filter, history])
+
+  useEffect(() => {
+    setPage(0)
+  }, [filter])
+
+  const paginatedHistory = useMemo(() => {
+    const start = page * rowsPerPage
+    return filteredHistory.slice(start, start + rowsPerPage)
+  }, [filteredHistory, page, rowsPerPage])
+
+  const visibleStart = filteredHistory.length === 0 ? 0 : page * rowsPerPage + 1
+  const visibleEnd = Math.min(filteredHistory.length, page * rowsPerPage + rowsPerPage)
+
+  const handleChangePage = (_event, newPage) => {
+    setPage(newPage)
+  }
+
+  const handleChangeRowsPerPage = (event) => {
+    setRowsPerPage(Number(event.target.value))
+    setPage(0)
+  }
 
   const totalVariants = history.reduce((sum, entry) => sum + entry.variants, 0)
   const successCount = history.filter((entry) => entry.status === 'success').length
@@ -108,13 +132,13 @@ export default function HistoryPage() {
 
       <Grid container spacing={2.5}>
         <Grid item xs={12} sm={6} lg={4}>
-          <StatCard label="Logged actions" value={history.length} note="Items currently available in the activity feed" icon={HistoryIcon} color="#d62839" />
+          <StatCard label="Logged actions" value={history.length} note="Items currently available in the activity feed" icon={HistoryIcon} color="#111111" />
         </Grid>
         <Grid item xs={12} sm={6} lg={4}>
-          <StatCard label="Variants touched" value={totalVariants} note="Total variants referenced in the feed" icon={ShippingIcon} color="#1d4ed8" />
+          <StatCard label="Variants touched" value={totalVariants} note="Total variants referenced in the feed" icon={ShippingIcon} color="#4a4a4a" />
         </Grid>
         <Grid item xs={12} sm={6} lg={4}>
-          <StatCard label="Successful runs" value={successCount} note="Healthy execution count" icon={TaskAltIcon} color="#15803d" />
+          <StatCard label="Successful runs" value={successCount} note="Healthy execution count" icon={TaskAltIcon} color="#767676" />
         </Grid>
       </Grid>
 
@@ -136,11 +160,17 @@ export default function HistoryPage() {
           </TextField>
         }
       >
+        <Stack direction="row" spacing={1} useFlexGap flexWrap="wrap" sx={{ mb: 2 }}>
+          <Chip label={`${filteredHistory.length} visible`} variant="outlined" />
+          <Chip label={`Showing ${visibleStart}-${visibleEnd} of ${filteredHistory.length}`} variant="outlined" />
+          <Chip label={`Length ${rowsPerPage}`} variant="outlined" />
+        </Stack>
+
         {filteredHistory.length === 0 ? (
           <Typography color="text.secondary">No history items match the current filter.</Typography>
         ) : (
-          <TableContainer>
-            <Table>
+          <TableContainer sx={{ maxHeight: 560 }}>
+            <Table stickyHeader>
               <TableHead>
                 <TableRow>
                   <TableCell>Date</TableCell>
@@ -151,7 +181,7 @@ export default function HistoryPage() {
                 </TableRow>
               </TableHead>
               <TableBody>
-                {filteredHistory.map((entry) => (
+                {paginatedHistory.map((entry) => (
                   <TableRow key={entry.id} hover>
                     <TableCell>{formatDate(entry.timestamp)}</TableCell>
                     <TableCell sx={{ fontWeight: 700 }}>{entry.action}</TableCell>
@@ -176,11 +206,24 @@ export default function HistoryPage() {
             </Table>
           </TableContainer>
         )}
+
+        <TablePagination
+          component="div"
+          count={filteredHistory.length}
+          page={page}
+          onPageChange={handleChangePage}
+          rowsPerPage={rowsPerPage}
+          onRowsPerPageChange={handleChangeRowsPerPage}
+          rowsPerPageOptions={[5, 10, 25, 50]}
+          labelRowsPerPage="Length"
+          labelDisplayedRows={({ from, to, count }) => `${from}-${to} of ${count}`}
+          sx={{ mt: 1 }}
+        />
       </SectionCard>
 
       <SectionCard title="Readiness note" subtitle="This section is using mock history today, but the design is now ready for a real backend source.">
         <Stack direction={{ xs: 'column', md: 'row' }} spacing={2} alignItems={{ xs: 'flex-start', md: 'center' }}>
-          <QueryStatsIcon color="secondary" />
+          <QueryStatsIcon sx={{ color: '#444444' }} />
           <Typography color="text.secondary">
             Once you expose a real history endpoint, this page can swap from mock records to live audit entries without another visual rebuild.
           </Typography>

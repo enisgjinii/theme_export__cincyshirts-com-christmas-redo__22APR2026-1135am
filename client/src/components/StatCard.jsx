@@ -1,11 +1,12 @@
 import { Avatar, Box, Card, CardContent, Stack, Typography } from '@mui/material'
+import { alpha } from '@mui/material/styles'
 
-export default function StatCard({ label, value, note, icon: Icon, color = 'primary.main' }) {
+export default function StatCard({ label, value, note, icon: Icon, color = '#111111' }) {
   return (
     <Card>
       <CardContent sx={{ p: 2.5 }}>
         <Stack direction="row" spacing={2} alignItems="center">
-          <Avatar sx={{ width: 52, height: 52, backgroundColor: `${color}15`, color }}>
+          <Avatar sx={{ width: 52, height: 52, backgroundColor: alpha(color, 0.1), color }}>
             {Icon ? <Icon /> : null}
           </Avatar>
           <Box>

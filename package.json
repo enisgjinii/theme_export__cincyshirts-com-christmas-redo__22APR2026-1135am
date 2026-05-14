@@ -21,7 +21,9 @@
     "push:sku-only": "node scripts/push-skus-only.js",
     "push:sku-only:live": "DRY_RUN=false node scripts/push-skus-only.js",
     "rollback": "node scripts/rollback.js",
-    "dev": "cd client && npm run dev",
+    "dev": "concurrently -k -n api,web -c blue,magenta \"npm run dev:api\" \"npm run dev:web\"",
+    "dev:api": "PORT=3010 node scripts/dashboard-server.js",
+    "dev:web": "cd client && npm run dev",
     "build": "cd client && npm run build",
     "start": "node scripts/dashboard-server.js"
   },

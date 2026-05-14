@@ -28,7 +28,28 @@ export async function apiRequest(path, options = {}) {
   })
 
   const raw = await response.text()
-  const payload = raw ? safeJsonParse(raw) ?? { message: raw } : null
+  const contentType = response.headers.get('content-type') || ''
+  const parsed = raw ? safeJsonParse(raw) : null
+
+  if (raw && !parsed) {
+    const looksLikeHtml = /<!doctype html>|<html[\s>]/i.test(raw)
+
+    throw new DashboardApiError(
+      looksLikeHtml
+        ? 'Expected dashboard API JSON but received HTML. The API server is likely not running on the expected port.'
+        : 'Expected JSON from the dashboard API but received an invalid response.',
+      {
+        status: response.status,
+        code: 'INVALID_API_RESPONSE',
+        payload: {
+          contentType,
+        },
+        raw,
+      },
+    )
+  }
+
+  const payload = parsed
 
   if (!response.ok || payload?.success === false) {
     throw new DashboardApiError(

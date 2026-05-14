@@ -1,9 +1,9 @@
 import { alpha, createTheme } from '@mui/material/styles'
 
-const primary = '#d62839'
-const secondary = '#1d4ed8'
-const ink = '#0f172a'
-const cloud = '#f4f7fb'
+const primary = '#111111'
+const secondary = '#444444'
+const ink = '#111111'
+const cloud = '#f5f5f5'
 const radius = 18
 
 const theme = createTheme({
@@ -11,31 +11,31 @@ const theme = createTheme({
     mode: 'light',
     primary: {
       main: primary,
-      light: '#ef6a75',
-      dark: '#9f1f2b',
+      light: '#4b4b4b',
+      dark: '#000000',
       contrastText: '#ffffff',
     },
     secondary: {
       main: secondary,
-      light: '#5b8cff',
-      dark: '#163b9e',
+      light: '#6b6b6b',
+      dark: '#222222',
       contrastText: '#ffffff',
     },
     success: {
-      main: '#15803d',
+      main: '#2f2f2f',
     },
     warning: {
-      main: '#d97706',
+      main: '#5a5a5a',
     },
     error: {
-      main: '#dc2626',
+      main: '#1a1a1a',
     },
     info: {
-      main: '#0284c7',
+      main: '#707070',
     },
     text: {
       primary: ink,
-      secondary: '#475569',
+      secondary: '#5c5c5c',
     },
     background: {
       default: cloud,
@@ -76,7 +76,7 @@ const theme = createTheme({
     MuiCssBaseline: {
       styleOverrides: {
         body: {
-          background: 'radial-gradient(circle at top left, rgba(214,40,57,0.08), transparent 30%), radial-gradient(circle at top right, rgba(29,78,216,0.08), transparent 24%), #f4f7fb',
+          background: '#f5f5f5',
         },
         '#root': {
           minHeight: '100vh',
@@ -155,7 +155,7 @@ const theme = createTheme({
       styleOverrides: {
         paper: {
           borderRight: `1px solid ${alpha(ink, 0.06)}`,
-          background: 'linear-gradient(180deg, #ffffff 0%, #f8fbff 100%)',
+          background: 'linear-gradient(180deg, #ffffff 0%, #f3f3f3 100%)',
         },
       },
     },

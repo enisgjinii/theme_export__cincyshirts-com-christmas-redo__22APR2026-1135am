@@ -88,7 +88,7 @@ export default function Layout({ children }) {
           p: 2,
           borderRadius: '18px',
           color: 'white',
-          background: 'linear-gradient(135deg, #d62839 0%, #0f172a 100%)',
+          background: 'linear-gradient(135deg, #111111 0%, #3a3a3a 100%)',
           boxShadow: '0 18px 35px rgba(15, 23, 42, 0.18)',
         }}
       >
@@ -130,10 +130,10 @@ export default function Layout({ children }) {
                 alignItems: 'flex-start',
                 py: 1.25,
                 '&.Mui-selected': {
-                  backgroundColor: 'rgba(214,40,57,0.09)',
+                  backgroundColor: 'rgba(17,17,17,0.08)',
                   color: 'primary.main',
                   '&:hover': {
-                    backgroundColor: 'rgba(214,40,57,0.14)',
+                    backgroundColor: 'rgba(17,17,17,0.12)',
                   },
                   '& .MuiListItemIcon-root': {
                     color: 'primary.main',
@@ -197,8 +197,8 @@ export default function Layout({ children }) {
           </Box>
 
           <Stack direction="row" spacing={1}>
-            <Chip label="React rebuild" color="primary" variant="outlined" />
-            <Chip label="Advanced errors" color="secondary" variant="outlined" />
+            <Chip label="React rebuild" variant="outlined" />
+            <Chip label="Advanced errors" variant="outlined" />
           </Stack>
         </Toolbar>
       </AppBar>

@@ -131,7 +131,7 @@ export default function DashboardPage() {
           { label: 'Colors', value: uniqueColors },
         ]}
         actions={
-          <Button variant="contained" color="secondary" startIcon={<RefreshIcon />} onClick={() => loadData(true)}>
+          <Button variant="contained" startIcon={<RefreshIcon />} onClick={() => loadData(true)}>
             Refresh data
           </Button>
         }
@@ -141,16 +141,16 @@ export default function DashboardPage() {
 
       <Grid container spacing={2.5}>
         <Grid item xs={12} sm={6} xl={3}>
-          <StatCard label="Active products" value={activeProducts} note="Live records ready for automation" icon={InventoryIcon} color="#d62839" />
+          <StatCard label="Active products" value={activeProducts} note="Live records ready for automation" icon={InventoryIcon} color="#111111" />
         </Grid>
         <Grid item xs={12} sm={6} xl={3}>
-          <StatCard label="Mapped variants" value={totalVariants} note="Generated from the current catalog rules" icon={VariantsIcon} color="#1d4ed8" />
+          <StatCard label="Mapped variants" value={totalVariants} note="Generated from the current catalog rules" icon={VariantsIcon} color="#2f2f2f" />
         </Grid>
         <Grid item xs={12} sm={6} xl={3}>
-          <StatCard label="Garment rows" value={garmentRows} note="Catalog rows powering the matrix" icon={CategoryIcon} color="#7c3aed" />
+          <StatCard label="Garment rows" value={garmentRows} note="Catalog rows powering the matrix" icon={CategoryIcon} color="#565656" />
         </Grid>
         <Grid item xs={12} sm={6} xl={3}>
-          <StatCard label="System health" value={error ? 'Needs review' : 'Healthy'} note="Advanced errors enabled across the app" icon={HealthIcon} color="#15803d" />
+          <StatCard label="System health" value={error ? 'Needs review' : 'Healthy'} note="Advanced errors enabled across the app" icon={HealthIcon} color="#767676" />
         </Grid>
       </Grid>
 

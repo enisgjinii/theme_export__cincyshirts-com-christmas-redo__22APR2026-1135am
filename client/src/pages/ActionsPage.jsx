@@ -38,21 +38,18 @@ const actionCards = [
     title: 'Preview SKUs',
     description: 'Generate a fresh SKU matrix and inspect the result before touching the store.',
     icon: PreviewIcon,
-    color: 'secondary',
   },
   {
     key: 'dry-run',
     title: 'Run dry-run',
     description: 'Validate the full pipeline locally and surface any structural issues without deploying.',
     icon: DryRunIcon,
-    color: 'info',
   },
   {
     key: 'push',
     title: 'Push to Shopify',
     description: 'Release variants to the live store after explicit approval and token confirmation.',
     icon: PushIcon,
-    color: 'error',
   },
 ]
 
@@ -239,7 +236,7 @@ export default function ActionsPage() {
           { label: 'Variants mapped', value: status?.total_variants_mapped ?? 0 },
         ]}
         actions={
-          <Button variant="contained" color="secondary" startIcon={<RefreshIcon />} onClick={() => loadData(true)}>
+          <Button variant="contained" startIcon={<RefreshIcon />} onClick={() => loadData(true)}>
             Refresh action data
           </Button>
         }
@@ -249,16 +246,16 @@ export default function ActionsPage() {
 
       <Grid container spacing={2.5}>
         <Grid item xs={12} sm={6} lg={3}>
-          <StatCard label="Active products" value={activeProducts.length} note="Records ready for action" icon={PreviewIcon} color="#1d4ed8" />
+          <StatCard label="Active products" value={activeProducts.length} note="Records ready for action" icon={PreviewIcon} color="#111111" />
         </Grid>
         <Grid item xs={12} sm={6} lg={3}>
-          <StatCard label="Mapped variants" value={status?.total_variants_mapped ?? 0} note="Current output from the SKU map" icon={DryRunIcon} color="#7c3aed" />
+          <StatCard label="Mapped variants" value={status?.total_variants_mapped ?? 0} note="Current output from the SKU map" icon={DryRunIcon} color="#333333" />
         </Grid>
         <Grid item xs={12} sm={6} lg={3}>
-          <StatCard label="Safety gates" value="Enabled" note="Approval tokens and dry-run flow available" icon={ShieldIcon} color="#15803d" />
+          <StatCard label="Safety gates" value="Enabled" note="Approval tokens and dry-run flow available" icon={ShieldIcon} color="#5a5a5a" />
         </Grid>
         <Grid item xs={12} sm={6} lg={3}>
-          <StatCard label="Error reporting" value="Advanced" note="Detailed payloads shown inline" icon={WarningIcon} color="#d97706" />
+          <StatCard label="Error reporting" value="Advanced" note="Detailed payloads shown inline" icon={WarningIcon} color="#767676" />
         </Grid>
       </Grid>
 
@@ -284,11 +281,11 @@ export default function ActionsPage() {
                         gap: 1.5,
                       }}
                     >
-                      <Chip icon={<Icon />} label={item.title} color={item.color} variant="outlined" sx={{ width: 'fit-content' }} />
+                      <Chip icon={<Icon />} label={item.title} variant="outlined" sx={{ width: 'fit-content' }} />
                       <Typography variant="body2" color="text.secondary">
                         {item.description}
                       </Typography>
-                      <Button variant="contained" color={item.color} onClick={onClick} disabled={Boolean(activeAction && !busy)}>
+                      <Button variant="contained" onClick={onClick} disabled={Boolean(activeAction && !busy)}>
                         {busy ? 'Working...' : item.title}
                       </Button>
                     </Box>
@@ -403,7 +400,6 @@ export default function ActionsPage() {
           <Button onClick={() => setApprovalOpen(false)}>Cancel</Button>
           <Button
             variant="contained"
-            color="error"
             onClick={confirmPush}
             disabled={activeAction === 'push' || approvalCode !== 'APPROVE'}
           >
