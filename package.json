@@ -20,12 +20,18 @@
     "push": "node scripts/push-variants.js",
     "push:sku-only": "node scripts/push-skus-only.js",
     "push:sku-only:live": "DRY_RUN=false node scripts/push-skus-only.js",
-    "rollback": "node scripts/rollback.js"
+    "rollback": "node scripts/rollback.js",
+    "dev": "cd client && npm run dev",
+    "build": "cd client && npm run build",
+    "start": "node scripts/dashboard-server.js"
   },
   "engines": {
     "node": ">=20"
   },
   "dependencies": {
-    "dotenv": "^16.4.5"
+    "body-parser": "^1.20.5",
+    "concurrently": "^8.2.2",
+    "dotenv": "^16.4.5",
+    "express": "^4.22.2"
   }
 }
