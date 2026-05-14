@@ -1,1 +1,82 @@
-{"sections":{"1762805207f5038914":{"type":"_blocks","settings":{}},"slideshow_r7B7cM":{"type":"slideshow","blocks":{"image_YP4tnz":{"type":"image","settings":{"image":"shopify:\/\/shop_images\/gen_collection_ban.png","content_max_width":780,"mobile_text_position":"place-self-center text-center","desktop_text_position":"sm:place-self-center sm:text-center","subheading":"","title":"","heading_tag":"h0","button_text":"","button_link":"","text_color":"#ffffff","button_background":"#ffffff","button_text_color":"#000000","overlay_color":"#4d4e8e","overlay_opacity":74,"background":"","background_gradient":""}}},"block_order":["image_YP4tnz"],"name":"Slideshow","settings":{"full_width":true,"allow_transparent_header":true,"show_initial_transition":false,"image_size":"sm","controls_type":"dots","transition_type":"fade_with_text","autoplay":false,"cycle_speed":6,"background":"#f2f2f2","background_gradient":""}},"main":{"type":"main-page","settings":{"content_width":"100ch"}},"1745527811a42d44c0":{"type":"apps","settings":{"full_width":true,"remove_vertical_spacing":false,"remove_horizontal_spacing":false,"background":"","background_gradient":"","text_color":""}}},"order":["1762805207f5038914","slideshow_r7B7cM","main","1745527811a42d44c0"]}
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "1762805207f5038914": {
+      "type": "_blocks",
+      "settings": {}
+    },
+    "slideshow_r7B7cM": {
+      "type": "slideshow",
+      "blocks": {
+        "image_YP4tnz": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/b13.png",
+            "content_max_width": 1200,
+            "mobile_text_position": "place-self-center text-center",
+            "desktop_text_position": "sm:place-self-center sm:text-center",
+            "subheading": "",
+            "title": "",
+            "heading_tag": "h4",
+            "button_text": "",
+            "button_link": "",
+            "text_color": "#ffffff",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "overlay_color": "#5153bb",
+            "overlay_opacity": 39,
+            "background": "",
+            "background_gradient": ""
+          }
+        }
+      },
+      "block_order": [
+        "image_YP4tnz"
+      ],
+      "name": "Slideshow",
+      "settings": {
+        "full_width": true,
+        "allow_transparent_header": true,
+        "show_initial_transition": false,
+        "image_size": "auto",
+        "controls_type": "dots",
+        "transition_type": "fade_with_text",
+        "autoplay": false,
+        "cycle_speed": 6,
+        "background": "#5153bb",
+        "background_gradient": ""
+      }
+    },
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "content_width": "100ch"
+      }
+    },
+    "1745527811a42d44c0": {
+      "type": "apps",
+      "settings": {
+        "full_width": true,
+        "remove_vertical_spacing": false,
+        "remove_horizontal_spacing": false,
+        "background": "",
+        "background_gradient": "",
+        "text_color": ""
+      }
+    }
+  },
+  "order": [
+    "1762805207f5038914",
+    "slideshow_r7B7cM",
+    "main",
+    "1745527811a42d44c0"
+  ]
+}
