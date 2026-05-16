@@ -1,7 +1,16 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import dotenv from 'dotenv'
+import path from 'path'
 
-const apiPort = Number(process.env.DASHBOARD_API_PORT || 3010)
+dotenv.config({ path: path.resolve(__dirname, '../.env') })
+
+const apiPort = Number(
+  process.env.DASHBOARD_API_PORT ||
+  process.env.PORT ||
+  process.env.DASHBOARD_PORT ||
+  3010
+)
 
 export default defineConfig({
   plugins: [react()],

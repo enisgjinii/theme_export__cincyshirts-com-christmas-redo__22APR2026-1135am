@@ -23,7 +23,7 @@
     "rollback": "node scripts/rollback.js",
     "dev": "concurrently -k -n api,web -c blue,magenta \"npm run dev:api\" \"npm run dev:web\"",
     "dev:api": "PORT=3010 node scripts/dashboard-server.js",
-    "dev:web": "cd client && npm run dev",
+    "dev:web": "DASHBOARD_API_PORT=3010 cd client && npm run dev",
     "build": "cd client && npm run build",
     "start": "node scripts/dashboard-server.js"
   },
