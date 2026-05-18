@@ -6,14 +6,13 @@
       "use": "@vercel/node"
     },
     {
-      "src": "package.json",
+      "src": "client/package.json",
       "use": "@vercel/static-build",
       "config": {
         "distDir": "dist"
       }
     }
   ],
-  "outputDirectory": "dist",
   "routes": [
     {
       "src": "/api/(.*)",
