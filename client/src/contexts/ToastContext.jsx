@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useMemo, useState } from 'react'
 import { Alert, AlertTitle, Box, Snackbar } from '@mui/material'
+import { toDisplayText } from '../lib/api'
 
 const ToastContext = createContext(null)
 
@@ -50,7 +51,7 @@ export function ToastProvider({ children }) {
               sx={{ minWidth: 320, maxWidth: 420, alignItems: 'flex-start' }}
             >
               {toast.title ? <AlertTitle>{toast.title}</AlertTitle> : null}
-              {toast.message}
+              {toDisplayText(toast.message)}
             </Alert>
           </Snackbar>
         ))}

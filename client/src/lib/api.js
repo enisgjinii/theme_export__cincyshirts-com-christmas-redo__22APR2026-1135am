@@ -1,6 +1,34 @@
+export function toDisplayText(value, fallback = 'An unexpected error occurred.') {
+  if (value == null || value === '') return fallback
+  if (typeof value === 'string') return value
+  if (typeof value === 'number' || typeof value === 'boolean') return String(value)
+
+  if (value instanceof Error) {
+    return value.message ? String(value.message) : fallback
+  }
+
+  if (typeof value === 'object') {
+    if (typeof value.message === 'string' && value.message.trim()) {
+      return value.message
+    }
+
+    if (typeof value.code === 'string' && typeof value.message !== 'undefined') {
+      return `${value.code}: ${toDisplayText(value.message, fallback)}`
+    }
+
+    try {
+      return JSON.stringify(value, null, 2)
+    } catch {
+      return fallback
+    }
+  }
+
+  return String(value)
+}
+
 export class DashboardApiError extends Error {
   constructor(message, options = {}) {
-    super(message)
+    super(toDisplayText(message))
     this.name = 'DashboardApiError'
     this.status = options.status
     this.code = options.code
@@ -56,7 +84,7 @@ export async function apiRequest(path, options = {}) {
       payload?.error || payload?.message || `Request failed with status ${response.status}`,
       {
         status: response.status,
-        code: payload?.code,
+        code: payload?.code || payload?.error?.code,
         payload,
         raw,
       },
@@ -68,11 +96,12 @@ export async function apiRequest(path, options = {}) {
 
 export function getErrorPresentation(error, fallbackTitle = 'Something went wrong') {
   const payload = error?.payload || {}
-  const message =
+  const message = toDisplayText(
     payload?.error ||
     payload?.message ||
-    error?.message ||
-    'An unexpected error occurred.'
+    error?.message,
+    'An unexpected error occurred.',
+  )
 
   const details = []
 

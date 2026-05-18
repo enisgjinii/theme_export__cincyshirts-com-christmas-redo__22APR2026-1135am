@@ -1,6 +1,7 @@
 import React from 'react'
 import { Alert, AlertTitle, Box, Button, Card, CardContent, Container, Typography } from '@mui/material'
 import ErrorDetails from './ErrorDetails'
+import { toDisplayText } from '../lib/api'
 
 export default class ErrorBoundary extends React.Component {
   constructor(props) {
@@ -40,7 +41,7 @@ export default class ErrorBoundary extends React.Component {
 
             <Alert severity="error">
               <AlertTitle>Rendering error</AlertTitle>
-              {this.state.error.message}
+              {toDisplayText(this.state.error?.message || this.state.error)}
             </Alert>
 
             <ErrorDetails error={this.state.error} title="React render failure" />
