@@ -35,9 +35,12 @@ const PRODUCTS_FILE = path.join(__dirname, '../data/products.json');
 const SKU_MAP_FILE = path.join(__dirname, '../data/sku-map.json');
 const GARMENT_CATALOG_FILE = path.join(__dirname, '../data/garment-catalog.json');
 const SNAPSHOT_DIR = path.join(__dirname, '../data');
-const PUBLIC_DIR = path.join(__dirname, '../dist');
 
-// Serve static files from root dist directory (React build)
+const ROOT_DIST_DIR = path.join(__dirname, '../dist');
+const CLIENT_DIST_DIR = path.join(__dirname, '../client/dist');
+const PUBLIC_DIR = fs.existsSync(ROOT_DIST_DIR) ? ROOT_DIST_DIR : CLIENT_DIST_DIR;
+
+// Serve static files from whichever dist directory exists for the current deployment mode
 app.use(express.static(PUBLIC_DIR));
 
 // ============================================
