@@ -4,6 +4,9 @@
   "private": true,
   "description": "Phase 1 Cincy Shirts SKU + Shopify variant pipeline",
   "type": "commonjs",
+  "workspaces": [
+    "client"
+  ],
   "scripts": {
     "ingest": "node scripts/ingest-catalog.js",
     "import:local": "python3 scripts/import-local-workbooks.py",
@@ -23,8 +26,8 @@
     "rollback": "node scripts/rollback.js",
     "dev": "concurrently -k -n api,web -c blue,magenta \"npm run dev:api\" \"npm run dev:web\"",
     "dev:api": "PORT=3010 node scripts/dashboard-server.js",
-    "dev:web": "DASHBOARD_API_PORT=3010 cd client && npm run dev",
-    "build": "cd client && npm run build",
+    "dev:web": "DASHBOARD_API_PORT=3010 npm run dev --workspace client",
+    "build": "npm run build --workspace client",
     "start": "node scripts/dashboard-server.js"
   },
   "engines": {
