@@ -386,9 +386,13 @@ app.get('*', (req, res) => {
 // START SERVER
 // ============================================
 
-app.listen(PORT, () => {
-  console.log(`\nCincyShirts Admin Dashboard running at http://localhost:${PORT}\n`);
-  console.log('   - Manage products');
-  console.log('   - Preview SKUs');
-  console.log('   - Push to Shopify\n');
-});
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`\nCincyShirts Admin Dashboard running at http://localhost:${PORT}\n`);
+    console.log('   - Manage products');
+    console.log('   - Preview SKUs');
+    console.log('   - Push to Shopify\n');
+  });
+}
+
+module.exports = app;
