@@ -24,7 +24,7 @@ export default defineConfig({
     }
   },
   build: {
-    outDir: '../public',
+    outDir: '../dist',
     emptyOutDir: true,
     sourcemap: false
   }

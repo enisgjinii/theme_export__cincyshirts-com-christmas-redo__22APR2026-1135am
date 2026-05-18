@@ -35,9 +35,9 @@ const PRODUCTS_FILE = path.join(__dirname, '../data/products.json');
 const SKU_MAP_FILE = path.join(__dirname, '../data/sku-map.json');
 const GARMENT_CATALOG_FILE = path.join(__dirname, '../data/garment-catalog.json');
 const SNAPSHOT_DIR = path.join(__dirname, '../data');
-const PUBLIC_DIR = path.join(__dirname, '../public');
+const PUBLIC_DIR = path.join(__dirname, '../dist');
 
-// Serve static files from public directory (React build)
+// Serve static files from dist directory (React build)
 app.use(express.static(PUBLIC_DIR));
 
 // ============================================
