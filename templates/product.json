@@ -15,7 +15,7 @@
         "image_3kqbT3": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/b4.png",
+            "image": "shopify://shop_images/b13.png",
             "content_max_width": 780,
             "mobile_text_position": "place-self-center text-center",
             "desktop_text_position": "sm:place-self-center sm:text-center",
@@ -27,8 +27,8 @@
             "text_color": "#ffffff",
             "button_background": "#ffffff",
             "button_text_color": "#000000",
-            "overlay_color": "#000000",
-            "overlay_opacity": 0,
+            "overlay_color": "#4244bb",
+            "overlay_opacity": 65,
             "background": "",
             "background_gradient": ""
           }
@@ -47,7 +47,7 @@
         "transition_type": "fade_with_text",
         "autoplay": false,
         "cycle_speed": 6,
-        "background": "#F2F2F2",
+        "background": "#f2f2f2",
         "background_gradient": ""
       }
     },
@@ -57,7 +57,7 @@
         "title": {
           "type": "title",
           "settings": {
-            "heading_tag": "h1"
+            "heading_tag": "h3"
           }
         },
         "vendor": {
@@ -83,33 +83,21 @@
         "description": {
           "type": "description",
           "settings": {
-            "icon": "none",
-            "icon_width": 20,
+            "icon": "picto-document",
+            "icon_width": 30,
             "collapse_content": false
           }
         },
-        "price": {
-          "type": "price",
+        "variant_picker": {
+          "type": "variant_picker",
           "settings": {
-            "show_taxes_notice": true
+            "hide_sold_out_variants": true,
+            "stack_blocks": true,
+            "selector_style": "block",
+            "swatch_selector_style": "none",
+            "variant_image_options": "",
+            "size_chart_page": "cincy-shirts-size-chart-cincinnati-t-shirt-sizes-cincy-tees-sizes"
           }
-        },
-        "offer_FWcbVi": {
-          "type": "offer",
-          "settings": {
-            "text_alignment": "start",
-            "icon_position": "aligned",
-            "icon": "picto-coupon",
-            "icon_width": 20,
-            "title": "Happy 513 Day! Save 20% Today!",
-            "content": "<p>Use code \"513DAY20\" at checkout ends 5/14</p>",
-            "background": "#eaf2ed",
-            "text_color": "#00a341"
-          }
-        },
-        "sku_Lr9Jdh": {
-          "type": "sku",
-          "settings": {}
         },
         "collapsible_text_PWhDRd": {
           "type": "collapsible_text",
@@ -122,32 +110,15 @@
             "page": ""
           }
         },
-        "formful_app_block_form_htAJTi": {
-          "type": "shopify://apps/formful/blocks/app-block-form/be9de36b-78a1-4ce9-8de3-f1044fb2ee2e",
-          "settings": {
-            "form_id": "form_ZBTW6E8zhW",
-            "max_width": 78,
-            "column_gap": 3,
-            "row_gap": 1,
-            "padding_top": 36,
-            "padding_bottom": 36,
-            "color_scheme": ""
-          }
-        },
-        "variant_picker": {
-          "type": "variant_picker",
-          "settings": {
-            "hide_sold_out_variants": true,
-            "stack_blocks": true,
-            "selector_style": "dropdown",
-            "swatch_selector_style": "none",
-            "variant_image_options": "",
-            "size_chart_page": "cincy-shirts-size-chart-cincinnati-t-shirt-sizes-cincy-tees-sizes"
-          }
-        },
         "quantity_selector": {
           "type": "quantity_selector",
           "settings": {}
+        },
+        "price": {
+          "type": "price",
+          "settings": {
+            "show_taxes_notice": true
+          }
         },
         "buy_buttons": {
           "type": "buy_buttons",
@@ -163,6 +134,28 @@
         "payment_terms": {
           "type": "payment_terms",
           "settings": {}
+        },
+        "sku_Lr9Jdh": {
+          "type": "sku",
+          "settings": {}
+        },
+        "formful_app_block_form_htAJTi": {
+          "type": "shopify://apps/formful/blocks/app-block-form/be9de36b-78a1-4ce9-8de3-f1044fb2ee2e",
+          "settings": {
+            "form_id": "form_ZBTW6E8zhW",
+            "max_width": 78,
+            "column_gap": 3,
+            "row_gap": 1,
+            "padding_top": 36,
+            "padding_bottom": 36,
+            "color_scheme": ""
+          }
+        },
+        "share_buttons_nidQYf": {
+          "type": "share_buttons",
+          "settings": {
+            "alignment": "start"
+          }
         },
         "product_variations_yg8Wth": {
           "type": "product_variations",
@@ -192,15 +185,15 @@
         "rating",
         "separator",
         "description",
-        "price",
-        "offer_FWcbVi",
-        "sku_Lr9Jdh",
-        "collapsible_text_PWhDRd",
-        "formful_app_block_form_htAJTi",
         "variant_picker",
+        "collapsible_text_PWhDRd",
         "quantity_selector",
+        "price",
         "buy_buttons",
         "payment_terms",
+        "sku_Lr9Jdh",
+        "formful_app_block_form_htAJTi",
+        "share_buttons_nidQYf",
         "product_variations_yg8Wth",
         "associated_products_hkKRQH"
       ],
@@ -221,7 +214,7 @@
         "background": "#ffffff",
         "background_gradient": "",
         "text_color": "#30316e",
-        "input_background": "#cbd0e0",
+        "input_background": "#ffffff",
         "input_text_color": "#30316e"
       }
     },
@@ -233,7 +226,7 @@
           "settings": {
             "data_source": "sample",
             "theme": "expanded",
-            "button_theme_color": "#FFFFFF",
+            "button_theme_color": "#ffffff",
             "button_theme_text_color": "#000000",
             "show_keywords": true,
             "keywords_visibility": "shown",
@@ -247,7 +240,7 @@
             "text_color": "#30316e",
             "lighter_text_color": "#30316e",
             "button_color": "#108474",
-            "button_text_color": "#FFFFFF",
+            "button_text_color": "#ffffff",
             "show_sentiment_colors": false,
             "max_width": 1100,
             "heading_text": "Customers rate this store",

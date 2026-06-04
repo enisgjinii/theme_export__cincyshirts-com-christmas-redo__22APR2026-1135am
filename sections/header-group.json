@@ -71,9 +71,9 @@
       "settings": {
         "enable_sticky": true,
         "hide_on_scroll": false,
-        "logo": "shopify://shop_images/Cincy_shirts_logo_white_ab922657-099a-4454-bf13-b25679a5c409.png",
-        "logo_max_width": 115,
-        "logo_mobile_max_width": 75,
+        "logo": "shopify://shop_images/Layer_1_6f6debac-0258-422a-80aa-403cfc05d4a3.png",
+        "logo_max_width": 160,
+        "logo_mobile_max_width": 170,
         "menu": "1",
         "sidebar_menu": "",
         "secondary_menu": "",
@@ -88,7 +88,7 @@
         "transparent_header_text_color": "#ffffff",
         "reduce_padding": true,
         "background_opacity": 100,
-        "background_blur_radius": 0
+        "background_blur_radius": 20
       }
     },
     "1753215351903a02c8": {

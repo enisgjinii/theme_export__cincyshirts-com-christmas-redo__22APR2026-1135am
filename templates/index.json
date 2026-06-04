@@ -12,11 +12,11 @@
     "slideshow_Cq8Ebn": {
       "type": "slideshow",
       "blocks": {
-        "image_WMgyTr": {
+        "image_646Ba7": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/norwood_big_2.png",
-            "mobile_image": "shopify://shop_images/norwood_big_2_22.png",
+            "image": "shopify://shop_images/BANNER_BASEBALL.png",
+            "mobile_image": "shopify://shop_images/BANNER_BASEBALL_MO.png",
             "content_max_width": 780,
             "mobile_text_position": "place-self-center text-center",
             "desktop_text_position": "sm:place-self-center sm:text-center",
@@ -24,7 +24,7 @@
             "title": "",
             "heading_tag": "h0",
             "button_text": "",
-            "button_link": "shopify://collections/norwood-ohio",
+            "button_link": "shopify://collections/cincinnati_baseball_shirts",
             "text_color": "#ffffff",
             "button_background": "#ffffff",
             "button_text_color": "#000000",
@@ -55,11 +55,34 @@
             "background": "",
             "background_gradient": ""
           }
+        },
+        "image_WMgyTr": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/norwood_big_2.png",
+            "mobile_image": "shopify://shop_images/norwood_big_2_22.png",
+            "content_max_width": 780,
+            "mobile_text_position": "place-self-center text-center",
+            "desktop_text_position": "sm:place-self-center sm:text-center",
+            "subheading": "",
+            "title": "",
+            "heading_tag": "h0",
+            "button_text": "",
+            "button_link": "shopify://collections/norwood-ohio",
+            "text_color": "#ffffff",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "overlay_color": "#000000",
+            "overlay_opacity": 0,
+            "background": "",
+            "background_gradient": ""
+          }
         }
       },
       "block_order": [
-        "image_WMgyTr",
-        "image_ayj7jX"
+        "image_646Ba7",
+        "image_ayj7jX",
+        "image_WMgyTr"
       ],
       "custom_css": [],
       "name": "Slideshow",
@@ -664,56 +687,6 @@
         "heading_gradient": "linear-gradient(320deg, rgba(56, 78, 197, 1) 16%, rgba(203, 68, 194, 1) 52%, rgba(255, 201, 104, 1) 87%)"
       }
     },
-    "rich_text_WtFmMQ": {
-      "type": "rich-text",
-      "blocks": {
-        "heading_yE97Et": {
-          "type": "heading",
-          "settings": {
-            "text": "We ❤️ You, Cincinnati. Thank You.",
-            "heading_tag": "h1",
-            "text_color": "",
-            "gradient": ""
-          }
-        },
-        "subheading_ezgYkz": {
-          "type": "subheading",
-          "settings": {
-            "text": ""
-          }
-        },
-        "image_ebCEHy": {
-          "type": "image",
-          "settings": {
-            "image": "shopify://shop_images/CHAR.png",
-            "width_mode": "custom",
-            "max_width": 570,
-            "mobile_max_width": 250
-          }
-        },
-        "richtext_eXPWMw": {
-          "type": "richtext",
-          "settings": {
-            "content": "<p>At Cincy Shirts, giving back is stitched into everything we do. From local fundraisers to ongoing partnerships with Cincinnati schools, nonprofits, and causes that matter most to our city—we're proud to use our platform to uplift the community that built us. Every shirt tells a story, and some help write a better one for others.</p>"
-          }
-        }
-      },
-      "block_order": [
-        "heading_yE97Et",
-        "subheading_ezgYkz",
-        "image_ebCEHy",
-        "richtext_eXPWMw"
-      ],
-      "custom_css": [],
-      "settings": {
-        "full_width": true,
-        "content_width": "medium",
-        "text_position": "center",
-        "background": "#f7cd9f",
-        "background_gradient": "",
-        "text_color": ""
-      }
-    },
     "featured_collection_AdpwLe": {
       "type": "featured-collection",
       "name": "Featured collection",
@@ -1092,6 +1065,89 @@
     "17733372047bcdd66c": {
       "type": "_blocks",
       "settings": {}
+    },
+    "17787857866bd71840": {
+      "type": "apps",
+      "blocks": {
+        "simple_breadcrumb_breadcrumb_QJgwVp": {
+          "type": "shopify://apps/simple-breadcrumb/blocks/breadcrumb/72abe039-63af-4862-822d-d042976a1a4f",
+          "settings": {
+            "color_scheme": "accent-1",
+            "seperator": "gt",
+            "custom_seperator": "",
+            "home_label": "Home",
+            "products_label": "Products",
+            "products_url": "shopify://collections/all",
+            "padding": 16,
+            "font_size": 100,
+            "align_center": false,
+            "uppercase": false,
+            "disable_wrap": false,
+            "page_width": true
+          }
+        }
+      },
+      "block_order": [
+        "simple_breadcrumb_breadcrumb_QJgwVp"
+      ],
+      "settings": {
+        "full_width": true,
+        "remove_vertical_spacing": false,
+        "remove_horizontal_spacing": false,
+        "background": "",
+        "background_gradient": "",
+        "text_color": ""
+      }
+    },
+    "rich_text_WtFmMQ": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_yE97Et": {
+          "type": "heading",
+          "settings": {
+            "text": "We ❤️ You, Cincinnati. Thank You.",
+            "heading_tag": "h1",
+            "text_color": "",
+            "gradient": ""
+          }
+        },
+        "subheading_ezgYkz": {
+          "type": "subheading",
+          "settings": {
+            "text": ""
+          }
+        },
+        "image_ebCEHy": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/CHAR.png",
+            "width_mode": "custom",
+            "max_width": 570,
+            "mobile_max_width": 250
+          }
+        },
+        "richtext_eXPWMw": {
+          "type": "richtext",
+          "settings": {
+            "content": "<p>At Cincy Shirts, giving back is stitched into everything we do. From local fundraisers to ongoing partnerships with Cincinnati schools, nonprofits, and causes that matter most to our city—we're proud to use our platform to uplift the community that built us. Every shirt tells a story, and some help write a better one for others.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_yE97Et",
+        "subheading_ezgYkz",
+        "image_ebCEHy",
+        "richtext_eXPWMw"
+      ],
+      "custom_css": [],
+      "settings": {
+        "full_width": true,
+        "content_width": "medium",
+        "text_position": "center",
+        "background": "#f7cd9f",
+        "background_gradient": "",
+        "text_color": ""
+      }
     }
   },
   "order": [
@@ -1104,7 +1160,6 @@
     "rich_text_xwBM96",
     "slideshow_6N4pAc",
     "collection_list_Gkbpqk",
-    "rich_text_WtFmMQ",
     "featured_collection_AdpwLe",
     "blog_posts_za3REB",
     "rich_text_yhHqAE",
@@ -1114,6 +1169,8 @@
     "17470634425f898533",
     "image_with_text_overlay_jUcDTY",
     "multi_column_R4DEdw",
-    "17733372047bcdd66c"
+    "17733372047bcdd66c",
+    "17787857866bd71840",
+    "rich_text_WtFmMQ"
   ]
 }

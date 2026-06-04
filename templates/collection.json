@@ -89,15 +89,14 @@
         "show_collection_description": true,
         "show_collection_image": true,
         "collection_title_size": "h1",
-        "image_size": "auto",
-        "image": "shopify://shop_images/b4.png",
+        "image_size": "sm",
         "mobile_text_position": "place-self-center text-center",
         "desktop_text_position": "sm:place-self-center sm:text-center",
         "featured_product": "",
         "featured_product_heading": "Featured product",
         "text_color": "#ffffff",
         "overlay_color": "#30316e",
-        "overlay_opacity": 100
+        "overlay_opacity": 82
       }
     },
     "main": {
