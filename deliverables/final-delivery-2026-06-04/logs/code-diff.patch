@@ -1,0 +1,68 @@
+diff --git a/blocks/ai_gen_block_89b7343.liquid b/blocks/ai_gen_block_89b7343.liquid
+index 28db7bd..0bae233 100644
+--- a/blocks/ai_gen_block_89b7343.liquid
++++ b/blocks/ai_gen_block_89b7343.liquid
+@@ -279,6 +279,8 @@
+                     src="{{ overlay_image | image_url: width: 1200 }}"
+                     alt="{{ overlay_image.alt | escape }}"
+                     loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
++                    width="{{ overlay_image.width }}"
++                    height="{{ overlay_image.height }}"
+                     class="ai-slideshow-overlay-image-{{ ai_gen_id }} {% if overlay_full_width %}full-width{% endif %}"
+                     style="
+                       max-height: {{ overlay_height_desktop }}px;
+@@ -291,6 +293,8 @@
+                 src="{{ overlay_image | image_url: width: 1200 }}"
+                 alt="{{ overlay_image.alt | escape }}"
+                 loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
++                width="{{ overlay_image.width }}"
++                height="{{ overlay_image.height }}"
+                 class="ai-slideshow-overlay-image-{{ ai_gen_id }} {% if overlay_full_width %}full-width{% endif %}"
+                 style="
+                   max-height: {{ overlay_height_desktop }}px;
+diff --git a/layout/theme.liquid b/layout/theme.liquid
+index 328a28d..ac9eaee 100644
+--- a/layout/theme.liquid
++++ b/layout/theme.liquid
+@@ -66,7 +66,7 @@ NOTE TO DEVELOPERS: welcome to Impact theme! We hope that you will enjoy editing
+ 
+     <link href="https://trustspot.io/index.php/api/pub/product_widget_css/7137/widget.css" rel="stylesheet" type="text/css"/>
+     <script>trustspot_key='a3ecbdec427207c852d5eaeafcfac8a17e0f4fb93d1a7ba486227ef0e8114aee47e939a3af72bb29e02e49e1ac7524700c56c6bc02892d4736c87b874a8d3c56';</script>
+-    <script src="https://trustspot.io/assets/js/trustspot_product_reviews.js"></script>
++    <script src="https://trustspot.io/assets/js/trustspot_product_reviews.js" defer></script>
+   </head>
+ 
+   <body class="{% if settings.zoom_image_on_hover %}zoom-image--enabled{% endif %}">
+@@ -102,4 +102,4 @@ NOTE TO DEVELOPERS: welcome to Impact theme! We hope that you will enjoy editing
+ 
+ 
+   </body>
+-</html>
+\ No newline at end of file
++</html>
+diff --git a/snippets/css-variables.liquid b/snippets/css-variables.liquid
+index 173eefd..16b236a 100644
+--- a/snippets/css-variables.liquid
++++ b/snippets/css-variables.liquid
+@@ -218,10 +218,10 @@ note that this may have impact on different places.
+      */
+ 
+     --stagger-products-reveal-opacity: {% if settings.stagger_products_apparition %}0{% else %}1{% endif %};
+-    --cursor-close-svg-url: url({{ 'cursor-close.svg' | asset_url }});
+-    --cursor-zoom-in-svg-url: url({{ 'cursor-zoom-in.svg' | asset_url }});
+-    --cursor-zoom-out-svg-url: url({{ 'cursor-zoom-out.svg' | asset_url }});
+-    --checkmark-svg-url: url({{ 'checkmark.svg' | asset_url }});
++    --cursor-close-svg-url: url({{ 'cursor-close.svg.liquid' | asset_url }});
++    --cursor-zoom-in-svg-url: url({{ 'cursor-zoom-in.svg.liquid' | asset_url }});
++    --cursor-zoom-out-svg-url: url({{ 'cursor-zoom-out.svg.liquid' | asset_url }});
++    --checkmark-svg-url: url({{ 'checkmark.svg.liquid' | asset_url }});
+   }
+ 
+   [dir="rtl"]:root {
+@@ -352,4 +352,4 @@ note that this may have impact on different places.
+       }
+ 
+   {%- endcase -%}
+-</style>
+\ No newline at end of file
++</style>

@@ -1,0 +1,10 @@
+
+> cincyshirts-variant-pipeline@0.1.0 validate
+> node scripts/validate-catalog.js
+
+[validate] Starting Phase 1 catalog validation...
+[validate] Catalog looks good (17 entries).
+[validate] Products look good (1944 entries).
+[validate] Phase 1 overrides look good (1 entries).
+[validate] Current SKU reference looks good (5647 entries).
+[validate] Completed successfully.

@@ -1,0 +1,220 @@
+╭─ info ───────────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│  blocks/ai_gen_block_66bcd09.liquid                                          │
+│                                                                              │
+│                                                                              │
+│  [warning]: UndefinedObject                                                  │
+│  Unknown object 'paginate' used.                                             │
+│                                                                              │
+│  102  href="{{ paginate.previous.url }}"                                     │
+│                                                                              │
+│                                                                              │
+│  [warning]: UndefinedObject                                                  │
+│  Unknown object 'paginate' used.                                             │
+│                                                                              │
+│  100  {% if paginate.previous %}                                             │
+│                                                                              │
+│                                                                              │
+│  [warning]: UndefinedObject                                                  │
+│  Unknown object 'paginate' used.                                             │
+│                                                                              │
+│  119  assign current_page = paginate.current_page                            │
+│                                                                              │
+│                                                                              │
+│  [warning]: UndefinedObject                                                  │
+│  Unknown object 'paginate' used.                                             │
+│                                                                              │
+│  120  assign total_pages = paginate.pages                                    │
+│                                                                              │
+│                                                                              │
+│  [warning]: UndefinedObject                                                  │
+│  Unknown object 'paginate' used.                                             │
+│                                                                              │
+│  155  <a href="{{ paginate.parts.first.url }}" class="ai-pagination-item-{{  │
+│   ai_gen_id }}">                                                             │
+│                                                                              │
+│                                                                              │
+│  [warning]: UndefinedObject                                                  │
+│  Unknown object 'paginate' used.                                             │
+│                                                                              │
+│  169  {% assign page_part = paginate.parts | where: 'title', i | first %}    │
+│                                                                              │
+│                                                                              │
+│  [warning]: UndefinedObject                                                  │
+│  Unknown object 'paginate' used.                                             │
+│                                                                              │
+│  181  <a href="{{ paginate.parts.last.url }}" class="ai-pagination-item-{{   │
+│  ai_gen_id }}">                                                              │
+│                                                                              │
+│                                                                              │
+│  [warning]: UndefinedObject                                                  │
+│  Unknown object 'paginate' used.                                             │
+│                                                                              │
+│  188  href="{{ paginate.next.url }}"                                         │
+│                                                                              │
+│                                                                              │
+│  [warning]: UndefinedObject                                                  │
+│  Unknown object 'paginate' used.                                             │
+│                                                                              │
+│  186  {% if paginate.next %}                                                 │
+│                                                                              │
+│                                                                              │
+│  [warning]: UndefinedObject                                                  │
+│  Unknown object 'paginate' used.                                             │
+│                                                                              │
+│  98  {% if paginate %}                                                       │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭─ info ───────────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│  config/settings_schema.json                                                 │
+│                                                                              │
+│                                                                              │
+│  [warning]: DeprecatedFontsOnSettingsSchema                                  │
+│  The font "helvetica_n4" is deprecated                                       │
+│                                                                              │
+│  397  "default": "helvetica_n4"                                              │
+│                                                                              │
+│                                                                              │
+│  [warning]: DeprecatedFontsOnSettingsSchema                                  │
+│  The font "helvetica_n4" is deprecated                                       │
+│                                                                              │
+│  458  "default": "helvetica_n4"                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭─ info ───────────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│  layout/theme.liquid                                                         │
+│                                                                              │
+│                                                                              │
+│  [warning]: AssetPreload                                                     │
+│  For better performance, prefer using the preload_tag filter                 │
+│                                                                              │
+│  37  <link rel="preload" href="{{ settings.heading_font | font_url }}"       │
+│  as="font" type="font/woff2" crossorigin>                                    │
+│                                                                              │
+│                                                                              │
+│  [warning]: AssetPreload                                                     │
+│  For better performance, prefer using the preload_tag filter                 │
+│                                                                              │
+│  41  <link rel="preload" href="{{ settings.text_font | font_url }}"          │
+│  as="font" type="font/woff2" crossorigin>                                    │
+│                                                                              │
+│                                                                              │
+│  [warning]: RemoteAsset                                                      │
+│  Asset should be served by the Shopify CDN for better performance.           │
+│                                                                              │
+│  34  <link rel="dns-prefetch" href="https://productreviews.shopifycdn.com">  │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│  [warning]: RemoteAsset                                                      │
+│  Asset should be served by the Shopify CDN for better performance.           │
+│                                                                              │
+│  67  <link href="https://trustspot.io/index.php/api/pub/product_widget_css/  │
+│  7137/widget.css" rel="stylesheet" type="text/css"/>                         │
+│                                                                              │
+│                                                                              │
+│  [warning]: RemoteAsset                                                      │
+│  Asset should be served by the Shopify CDN for better performance.           │
+│                                                                              │
+│  69  <script                                                                 │
+│  src="https://trustspot.io/assets/js/trustspot_product_reviews.js"           │
+│  defer></script>                                                             │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭─ info ───────────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│  sections/main-cart.liquid                                                   │
+│                                                                              │
+│                                                                              │
+│  [warning]: UnclosedHTMLElement                                              │
+│  Opening tag does not have a matching closing tag for condition              │
+│  `section['blocks'],[next_block_index],['type'] == 'offer'` in LiquidBranch  │
+│   'LiquidBranch'                                                             │
+│                                                                              │
+│  160  <div class="v-stack gap-4">                                            │
+│                                                                              │
+│                                                                              │
+│  [warning]: UnclosedHTMLElement                                              │
+│  Closing tag does not have a matching opening tag for condition              │
+│  `section['blocks'],[previous_block_index],['type'] == 'offer'` in           │
+│  LiquidBranch 'LiquidBranch'                                                 │
+│                                                                              │
+│  166  </div>                                                                 │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭─ info ───────────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│  sections/main-customers-login.liquid                                        │
+│                                                                              │
+│                                                                              │
+│  [warning]: VariableName                                                     │
+│  The variable '_recovery' uses wrong naming format                           │
+│                                                                              │
+│  13  capture _recovery                                                       │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭─ info ───────────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│  sections/newsletter-popup.liquid                                            │
+│                                                                              │
+│                                                                              │
+│  [warning]: VariableName                                                     │
+│  The variable '_temporary' uses wrong naming format                          │
+│                                                                              │
+│  6  {%- capture _temporary -%}                                               │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭─ info ───────────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│  snippets/article-comments.liquid                                            │
+│                                                                              │
+│                                                                              │
+│  [warning]: RemoteAsset                                                      │
+│  Asset should be served by the Shopify CDN for better performance.           │
+│                                                                              │
+│  26  <img class="comment__gravatar rounded-full" loading="lazy" width="32"   │
+│  height="32" src="//www.gravatar.com/avatar/{{ comment.email | md5 }}"       │
+│  alt="{{ comment.author }}">                                                 │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭─ info ───────────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│  snippets/product-info.liquid                                                │
+│                                                                              │
+│                                                                              │
+│  [warning]: UnclosedHTMLElement                                              │
+│  Opening tag does not have a matching closing tag for condition              │
+│  `allow_block_group and inside_block_group_context == false` in              │
+│  LiquidBranch 'LiquidBranch'                                                 │
+│                                                                              │
+│  443  <div class="product-info__block-group {{ block_group_class }}"         │
+│  data-group-type="{{ block_group_name }}">                                   │
+│                                                                              │
+│                                                                              │
+│  [warning]: UnclosedHTMLElement                                              │
+│  Closing tag does not have a matching opening tag for condition              │
+│  `inside_block_group_context and allow_block_group == false` in              │
+│  LiquidBranch 'LiquidBranch'                                                 │
+│                                                                              │
+│  452  </div>                                                                 │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭─ info ───────────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│  Theme Check Summary.                                                        │
+│                                                                              │
+│  296 files inspected with 24 total offenses found across 8 files.            │
+│  24 warnings.                                                                │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+

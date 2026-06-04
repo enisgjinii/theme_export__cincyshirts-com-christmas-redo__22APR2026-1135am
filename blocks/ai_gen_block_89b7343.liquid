@@ -279,6 +279,8 @@
                     src="{{ overlay_image | image_url: width: 1200 }}"
                     alt="{{ overlay_image.alt | escape }}"
                     loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
+                    width="{{ overlay_image.width }}"
+                    height="{{ overlay_image.height }}"
                     class="ai-slideshow-overlay-image-{{ ai_gen_id }} {% if overlay_full_width %}full-width{% endif %}"
                     style="
                       max-height: {{ overlay_height_desktop }}px;
@@ -291,6 +293,8 @@
                 src="{{ overlay_image | image_url: width: 1200 }}"
                 alt="{{ overlay_image.alt | escape }}"
                 loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
+                width="{{ overlay_image.width }}"
+                height="{{ overlay_image.height }}"
                 class="ai-slideshow-overlay-image-{{ ai_gen_id }} {% if overlay_full_width %}full-width{% endif %}"
                 style="
                   max-height: {{ overlay_height_desktop }}px;
