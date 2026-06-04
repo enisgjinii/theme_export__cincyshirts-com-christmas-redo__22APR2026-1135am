@@ -1,0 +1,42 @@
+{%- comment -%}
+----------------------------------------------------------------------------------------------------------------------
+PAGINATION COMPONENT
+----------------------------------------------------------------------------------------------------------------------
+
+Create a pagination from the pagination object. To be use, this snippet must be included between a "paginate"/"endpaginate"
+block
+
+********************************************
+Supported variables
+********************************************
+
+* paginate: the paginate object to use (required)
+* facet: if set to true, it adds a "facet-link" custom elements to allow live reload of faceting search
+* hash: a hash string that is appended to generated URL
+* class: extra class being added to the container
+{%- endcomment -%}
+
+{%- if paginate.pages > 1 -%}
+  <nav class="{{ class }} pagination" role="navigation" aria-label="{{ 'general.accessibility.pagination' | t }}">
+
+   <div class="pagination-container" style="display:flex; justify-content:center; gap:10px; margin-top:20px;">
+  {%- if paginate.previous -%}
+    <a href="{{ paginate.previous.url }}" class="pagination__item">« Previous</a>
+  {%- endif -%}
+
+  {%- for part in paginate.parts -%}
+    {%- if part.is_link -%}
+      <a href="{{ part.url }}" class="pagination__item">{{ part.title }}</a>
+    {%- else -%}
+      <span class="pagination__item {% if part.title == paginate.current_page %}active{% endif %}">
+        {{ part.title }}
+      </span>
+    {%- endif -%}
+  {%- endfor -%}
+
+  {%- if paginate.next -%}
+    <a href="{{ paginate.next.url }}" class="pagination__item">Next »</a>
+  {%- endif -%}
+</div>
+  </nav>
+{%- endif -%}

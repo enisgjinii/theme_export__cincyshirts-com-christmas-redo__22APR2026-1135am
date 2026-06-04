@@ -340,12 +340,26 @@ async function main() {
 
   for (const variants of Object.values(variantsByProduct)) {
     const sampleVariant = variants[0];
-    const resolved = await resolveShopifyProduct({
-      shopifyGraphQL,
-      title: sampleVariant.product_title,
-      artCode: sampleVariant.art_code,
-      logPrefix: '[push]',
-    });
+    let resolved;
+
+    try {
+      resolved = await resolveShopifyProduct({
+        shopifyGraphQL,
+        title: sampleVariant.product_title,
+        artCode: sampleVariant.art_code,
+        logPrefix: '[push]',
+      });
+    } catch (error) {
+      if (!dryRun) {
+        throw error;
+      }
+
+      resolved = {
+        product: null,
+        resolution: 'resolution-error',
+        error: error.message,
+      };
+    }
 
     if (resolved.product) {
       liveSnapshots.push(buildLiveSnapshotRecord(sampleVariant, resolved.resolution, resolved.product));
@@ -370,7 +384,8 @@ async function main() {
     console.log('[push] DRY_RUN=true -> no Shopify mutations executed.');
     for (const plan of productPlans) {
       if (!plan.resolved.product) {
-        console.log(`[push] Dry run resolution: ${plan.sampleVariant.art_code} (${plan.sampleVariant.product_title}) -> not found in Shopify.`);
+        const reason = plan.resolved.error ? `resolution blocked: ${plan.resolved.error}` : 'not found in Shopify';
+        console.log(`[push] Dry run resolution: ${plan.sampleVariant.art_code} (${plan.sampleVariant.product_title}) -> ${reason}.`);
         continue;
       }
 

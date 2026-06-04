@@ -1,0 +1,18 @@
+
+> cincyshirts-variant-pipeline@0.1.0 stage:dry-run
+> STAGED_ART_CODES=CN18494 npm run stage && SKU_MAP_INPUT=data/staged-sku-map.json node scripts/push-variants.js
+
+
+> cincyshirts-variant-pipeline@0.1.0 stage
+> node scripts/create-staged-sku-map.js
+
+[stage] Wrote 64 variants for 1 products -> data/staged-sku-map.json
+[stage] Report -> data/staged-run-report.md
+[stage] Selected: CN18494
+[push] SKU map input: data/staged-sku-map.json
+[push] Snapshot saved: data/snapshot-2026-06-04T00-32-22.167Z.json
+[push] Prepared products: 1
+[push] Prepared variants: 64
+[push] Exact sync mode: true
+[push] DRY_RUN=true -> no Shopify mutations executed.
+[push] Dry run resolution: CN18494 -> Embrace Change (title:Embrace Change) | existing=13, matching=7, repurpose=6, create=51, delete_legacy=0

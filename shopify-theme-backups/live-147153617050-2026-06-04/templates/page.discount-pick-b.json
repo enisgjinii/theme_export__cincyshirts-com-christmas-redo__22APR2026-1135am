@@ -1,0 +1,253 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "1762805207f5038914": {
+      "type": "_blocks",
+      "settings": {}
+    },
+    "rich_text_ibVKtq": {
+      "type": "rich-text",
+      "blocks": {
+        "image_WrixUj": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/box_pick_1.png",
+            "width_mode": "custom",
+            "max_width": 600,
+            "mobile_max_width": 400
+          }
+        },
+        "heading_kwJFfF": {
+          "type": "heading",
+          "settings": {
+            "text": "GREAT PICK! YOUR DISCOUNT IS BELOW",
+            "heading_tag": "h1",
+            "text_color": "",
+            "gradient": ""
+          }
+        },
+        "richtext_LLa9CC": {
+          "type": "richtext",
+          "disabled": true,
+          "settings": {
+            "content": "<p>Use this text to share information about your brand with your customers. Describe a product, share announcements, or welcome customers to your store.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "image_WrixUj",
+        "heading_kwJFfF",
+        "richtext_LLa9CC"
+      ],
+      "disabled": true,
+      "name": "Rich text",
+      "settings": {
+        "full_width": true,
+        "content_width": "large",
+        "text_position": "center",
+        "background": "#30316e",
+        "background_gradient": "",
+        "text_color": "#ffb74a"
+      }
+    },
+    "slideshow_r7B7cM": {
+      "type": "slideshow",
+      "blocks": {
+        "image_YP4tnz": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/gen_collection_ban.png",
+            "content_max_width": 780,
+            "mobile_text_position": "place-self-center text-center",
+            "desktop_text_position": "sm:place-self-center sm:text-center",
+            "subheading": "",
+            "title": "",
+            "heading_tag": "h0",
+            "button_text": "",
+            "button_link": "",
+            "text_color": "#ffffff",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "overlay_color": "#4d4e8e",
+            "overlay_opacity": 74,
+            "background": "",
+            "background_gradient": ""
+          }
+        }
+      },
+      "block_order": [
+        "image_YP4tnz"
+      ],
+      "name": "Slideshow",
+      "settings": {
+        "full_width": true,
+        "allow_transparent_header": true,
+        "show_initial_transition": false,
+        "image_size": "sm",
+        "controls_type": "dots",
+        "transition_type": "fade_with_text",
+        "autoplay": false,
+        "cycle_speed": 6,
+        "background": "#f2f2f2",
+        "background_gradient": ""
+      }
+    },
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "content_width": "100ch"
+      }
+    },
+    "1745527811a42d44c0": {
+      "type": "apps",
+      "settings": {
+        "full_width": true,
+        "remove_vertical_spacing": false,
+        "remove_horizontal_spacing": false,
+        "background": "",
+        "background_gradient": "",
+        "text_color": ""
+      }
+    },
+    "rich_text_kdp63Y": {
+      "type": "rich-text",
+      "blocks": {
+        "image_F7rNCk": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/HOME.png",
+            "width_mode": "custom",
+            "max_width": 240,
+            "mobile_max_width": 400
+          }
+        },
+        "subheading_69YRDh": {
+          "type": "subheading",
+          "disabled": true,
+          "settings": {
+            "text": "Subheading"
+          }
+        },
+        "heading_G79L3k": {
+          "type": "heading",
+          "settings": {
+            "text": "AHH... FINALLY HOME AGAIN. THAT CUT IN THE HILL SKYLINE REVEAL PICK GOT YOU 25% OF YOUR NEXT ORDER!",
+            "heading_tag": "h1",
+            "text_color": "",
+            "gradient": ""
+          }
+        },
+        "richtext_AVyhYV": {
+          "type": "richtext",
+          "settings": {
+            "content": "<h4><strong>Use code \"IPICKEDCOMINGHOME\" at checkout to redeem. <br/></strong><a href=\"https://cincyshirts.com/discount/IPICKEDCOMINGHOME\" title=\"https://cincyshirts.com/discount/IPICKEDCOMINGHOME\"><strong><br/>Click here to add discount to cart!</strong></a><br/></h4><p><em>Not valid with other discounts. One use per customer. Offer Expires 4/13/26</em></p>"
+          }
+        }
+      },
+      "block_order": [
+        "image_F7rNCk",
+        "subheading_69YRDh",
+        "heading_G79L3k",
+        "richtext_AVyhYV"
+      ],
+      "name": "Rich text",
+      "settings": {
+        "full_width": true,
+        "content_width": "large",
+        "text_position": "center",
+        "background": "#ffb74a",
+        "background_gradient": "",
+        "text_color": ""
+      }
+    },
+    "rich_text_XCyqF9": {
+      "type": "rich-text",
+      "blocks": {
+        "subheading_gnafbz": {
+          "type": "subheading",
+          "disabled": true,
+          "settings": {
+            "text": "Subheading"
+          }
+        },
+        "heading_zLCqTd": {
+          "type": "heading",
+          "settings": {
+            "text": "Heading",
+            "heading_tag": "h1",
+            "text_color": "",
+            "gradient": ""
+          }
+        },
+        "richtext_pNXXgU": {
+          "type": "richtext",
+          "disabled": true,
+          "settings": {
+            "content": "<p>Use this text to share information about your brand with your customers. Describe a product, share announcements, or welcome customers to your store.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "subheading_gnafbz",
+        "heading_zLCqTd",
+        "richtext_pNXXgU"
+      ],
+      "disabled": true,
+      "name": "Rich text",
+      "settings": {
+        "full_width": true,
+        "content_width": "large",
+        "text_position": "center",
+        "background": "",
+        "background_gradient": "",
+        "text_color": ""
+      }
+    },
+    "featured_collection_JrJpVW": {
+      "type": "featured-collection",
+      "name": "Featured collection",
+      "settings": {
+        "collection": "cincy-love-shirts",
+        "products": [],
+        "full_width": true,
+        "stack_products": false,
+        "show_progress_bar": true,
+        "products_count": 50,
+        "products_per_row_mobile": "2",
+        "products_per_row_desktop": 5,
+        "subheading": "",
+        "title": "SINCE YOU PICKED COMING HOME, YOU MAY BE IN TO THESE CINCY TEES!",
+        "content": "",
+        "link_url": "",
+        "link_text": "",
+        "background": "",
+        "background_gradient": "",
+        "text_color": "",
+        "heading_color": "",
+        "heading_gradient": "",
+        "product_card_background": "",
+        "product_card_text_color": ""
+      }
+    }
+  },
+  "order": [
+    "1762805207f5038914",
+    "rich_text_ibVKtq",
+    "slideshow_r7B7cM",
+    "main",
+    "1745527811a42d44c0",
+    "rich_text_kdp63Y",
+    "rich_text_XCyqF9",
+    "featured_collection_JrJpVW"
+  ]
+}

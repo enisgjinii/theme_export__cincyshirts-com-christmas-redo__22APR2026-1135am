@@ -1,0 +1,22 @@
+Shopify production theme actions completed on 2026-06-04.
+
+Store: cincyshirts.myshopify.com
+Live theme: CHRISTMAS REDO
+Theme ID: 147153617050
+Live theme backup path: shopify-theme-backups/live-147153617050-2026-06-04
+
+Commands completed:
+- shopify theme list -s cincyshirts.myshopify.com
+- shopify theme pull -s cincyshirts.myshopify.com --theme 147153617050 --path shopify-theme-backups/live-147153617050-2026-06-04 --force
+- shopify theme check --path shopify-theme-backups/live-147153617050-2026-06-04
+- shopify theme push -s cincyshirts.myshopify.com --theme 147153617050 --path . --only layout/theme.liquid --only snippets/css-variables.liquid --only blocks/ai_gen_block_89b7343.liquid --allow-live --force
+
+Result:
+- Live backup pull: successful
+- Scoped live push: successful
+- Production-scale SKU/variant mutation: not executed
+
+Reason production-scale variant push was not executed:
+- Source-data review remains open in data/product-review.json.
+- 289 product records currently generate zero variants due Phase 1 color mismatch with approved catalog colors.
+- Production-scale variant rollout still requires explicit client approval after source-data review.

@@ -213,7 +213,7 @@
 │                                                                              │
 │  Theme Check Summary.                                                        │
 │                                                                              │
-│  296 files inspected with 24 total offenses found across 8 files.            │
+│  301 files inspected with 24 total offenses found across 8 files.            │
 │  24 warnings.                                                                │
 │                                                                              │
 ╰──────────────────────────────────────────────────────────────────────────────╯

@@ -1,4 +1,21 @@
- M blocks/ai_gen_block_89b7343.liquid
- M layout/theme.liquid
- M snippets/css-variables.liquid
-?? deliverables/final-delivery-2026-06-04/
+ M data/local-run-report.md
+ M data/local-workbook-import-report.md
+ M data/product-review.json
+ M data/sku-map.json
+ M data/staged-run-report.md
+ M data/staged-sku-map.json
+ M deliverables/final-delivery-2026-06-04/logs/code-diff.patch
+ M deliverables/final-delivery-2026-06-04/logs/git-status.txt
+ M deliverables/final-delivery-2026-06-04/logs/theme-check.txt
+ M package.json
+ M scripts/import-local-workbooks.py
+ M scripts/push-variants.js
+?? data/snapshot-2026-06-04T00-29-08.789Z.json
+?? data/snapshot-2026-06-04T00-31-44.226Z.json
+?? data/snapshot-2026-06-04T00-31-52.763Z.json
+?? data/snapshot-2026-06-04T00-32-22.167Z.json
+?? data/snapshot-2026-06-04T00-32-23.277Z.json
+?? deliverables/final-delivery-2026-06-04/logs/local-shopify.txt
+?? deliverables/final-delivery-2026-06-04/logs/phase1-refresh.txt
+?? deliverables/final-delivery-2026-06-04/logs/stage-dry-run.txt
+?? docs/PHASE1_FINAL_DELIVERY.md

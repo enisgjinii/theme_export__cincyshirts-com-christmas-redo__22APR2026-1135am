@@ -1,0 +1,1279 @@
+{% doc %}
+  @prompt
+    Create a slideshow section with a title and subheading where the subheading appears below the title. Include customizable settings for subheading font size with multiple size options (small, medium, large, extra large). The section should support multiple slides with image backgrounds and overlay text., i want the image height taller, enable parralax and i need a button on each slide, I WANT TO BE ABLE TO HAVE EACH SLIDE HAVE ITS OWN OVERALY CONTROLS
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-slideshow-{{ ai_gen_id }} {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .ai-slideshow-slides-{{ ai_gen_id }} {
+    position: relative;
+    width: 100%;
+    height: {{ block.settings.slideshow_height }}px;
+  }
+
+  .ai-slideshow-slide-{{ ai_gen_id }} {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.6s ease, visibility 0.6s ease;
+    overflow: hidden;
+  }
+
+  .ai-slideshow-slide-{{ ai_gen_id }}.active {
+    opacity: 1;
+    visibility: visible;
+    z-index: 1;
+  }
+
+  .ai-slideshow-slide-image-wrapper-{{ ai_gen_id }} {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 120%;
+    {% if block.settings.enable_parallax %}
+      transform: translateY(0);
+      transition: transform 0.1s ease-out;
+    {% endif %}
+  }
+
+  .ai-slideshow-slide-image-{{ ai_gen_id }} {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .ai-slideshow-slide-placeholder-{{ ai_gen_id }} {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #f4f4f4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ai-slideshow-slide-placeholder-{{ ai_gen_id }} svg {
+    width: 100%;
+    height: 100%;
+    max-width: 500px;
+    max-height: 500px;
+  }
+
+  .ai-slideshow-overlay-{{ ai_gen_id }} {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+  }
+
+  .ai-slideshow-content-{{ ai_gen_id }} {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 40px 20px;
+    gap: 20px;
+  }
+
+  .ai-slideshow-text-wrapper-{{ ai_gen_id }} {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 800px;
+  }
+
+  .ai-slideshow-title-{{ ai_gen_id }} {
+    font-size: {{ block.settings.title_size }}px;
+    margin: 0;
+  }
+
+  .ai-slideshow-subheading-{{ ai_gen_id }} {
+    margin: 0;
+  }
+
+  .ai-slideshow-subheading-{{ ai_gen_id }}--small {
+    font-size: 14px;
+  }
+
+  .ai-slideshow-subheading-{{ ai_gen_id }}--medium {
+    font-size: 18px;
+  }
+
+  .ai-slideshow-subheading-{{ ai_gen_id }}--large {
+    font-size: 24px;
+  }
+
+  .ai-slideshow-subheading-{{ ai_gen_id }}--xlarge {
+    font-size: 32px;
+  }
+
+  .ai-slideshow-button-{{ ai_gen_id }} {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 32px;
+    text-decoration: none;
+    border-radius: {{ block.settings.button_border_radius }}px;
+    font-size: 16px;
+    font-weight: 600;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    border: none;
+    cursor: pointer;
+  }
+
+  .ai-slideshow-button-{{ ai_gen_id }}:hover {
+    transform: translateY(-2px);
+  }
+
+  .ai-slideshow-controls-{{ ai_gen_id }} {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 12px;
+    z-index: 3;
+  }
+
+  .ai-slideshow-dot-{{ ai_gen_id }} {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.5);
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+    padding: 0;
+  }
+
+  .ai-slideshow-dot-{{ ai_gen_id }}:hover {
+    background-color: rgba(255, 255, 255, 0.8);
+    transform: scale(1.2);
+  }
+
+  .ai-slideshow-dot-{{ ai_gen_id }}.active {
+    background-color: {{ block.settings.dot_active_color }};
+  }
+
+  .ai-slideshow-arrows-{{ ai_gen_id }} {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 3;
+    background-color: rgba(255, 255, 255, 0.9);
+    border: none;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.3s ease;
+  }
+
+  .ai-slideshow-arrows-{{ ai_gen_id }}:hover {
+    background-color: rgba(255, 255, 255, 1);
+  }
+
+  .ai-slideshow-arrows-{{ ai_gen_id }}--prev {
+    left: 20px;
+  }
+
+  .ai-slideshow-arrows-{{ ai_gen_id }}--next {
+    right: 20px;
+  }
+
+  .ai-slideshow-arrows-{{ ai_gen_id }} svg {
+    width: 24px;
+    height: 24px;
+    stroke: {{ block.settings.arrow_color }};
+  }
+
+  .ai-slideshow-empty-state-{{ ai_gen_id }} {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 12px 20px;
+    font-size: 14px;
+    color: #666;
+    text-align: center;
+    pointer-events: none;
+    z-index: 4;
+  }
+
+  @media screen and (max-width: 749px) {
+    .ai-slideshow-slides-{{ ai_gen_id }} {
+      height: {{ block.settings.slideshow_height | times: 0.6 }}px;
+    }
+
+    .ai-slideshow-title-{{ ai_gen_id }} {
+      font-size: {{ block.settings.title_size | times: 0.6 }}px;
+    }
+
+    .ai-slideshow-subheading-{{ ai_gen_id }}--small {
+      font-size: 12px;
+    }
+
+    .ai-slideshow-subheading-{{ ai_gen_id }}--medium {
+      font-size: 14px;
+    }
+
+    .ai-slideshow-subheading-{{ ai_gen_id }}--large {
+      font-size: 18px;
+    }
+
+    .ai-slideshow-subheading-{{ ai_gen_id }}--xlarge {
+      font-size: 24px;
+    }
+
+    .ai-slideshow-button-{{ ai_gen_id }} {
+      padding: 12px 24px;
+      font-size: 14px;
+    }
+
+    .ai-slideshow-arrows-{{ ai_gen_id }} {
+      width: 40px;
+      height: 40px;
+    }
+
+    .ai-slideshow-arrows-{{ ai_gen_id }}--prev {
+      left: 10px;
+    }
+
+    .ai-slideshow-arrows-{{ ai_gen_id }}--next {
+      right: 10px;
+    }
+  }
+{% endstyle %}
+
+<slideshow-component-{{ ai_gen_id }} class="ai-slideshow-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
+  <div class="ai-slideshow-slides-{{ ai_gen_id }}">
+    {% liquid
+      assign has_any_slide = false
+      for i in (1..5)
+        assign slide_image_key = 'slide_' | append: i | append: '_image'
+        if block.settings[slide_image_key] != blank
+          assign has_any_slide = true
+          break
+        endif
+      endfor
+    %}
+
+    {% for i in (1..5) %}
+      {% liquid
+        assign slide_image_key = 'slide_' | append: i | append: '_image'
+        assign slide_title_key = 'slide_' | append: i | append: '_title'
+        assign slide_subheading_key = 'slide_' | append: i | append: '_subheading'
+        assign slide_button_text_key = 'slide_' | append: i | append: '_button_text'
+        assign slide_button_link_key = 'slide_' | append: i | append: '_button_link'
+        assign slide_overlay_opacity_key = 'slide_' | append: i | append: '_overlay_opacity'
+        assign slide_overlay_color_key = 'slide_' | append: i | append: '_overlay_color'
+        assign slide_title_color_key = 'slide_' | append: i | append: '_title_color'
+        assign slide_subheading_color_key = 'slide_' | append: i | append: '_subheading_color'
+        assign slide_button_bg_key = 'slide_' | append: i | append: '_button_bg'
+        assign slide_button_text_color_key = 'slide_' | append: i | append: '_button_text_color'
+        assign slide_button_hover_bg_key = 'slide_' | append: i | append: '_button_hover_bg'
+        assign slide_text_align_key = 'slide_' | append: i | append: '_text_align'
+        assign slide_vertical_align_key = 'slide_' | append: i | append: '_vertical_align'
+        
+        assign slide_image = block.settings[slide_image_key]
+        assign slide_title = block.settings[slide_title_key]
+        assign slide_subheading = block.settings[slide_subheading_key]
+        assign slide_button_text = block.settings[slide_button_text_key]
+        assign slide_button_link = block.settings[slide_button_link_key]
+        assign slide_overlay_opacity = block.settings[slide_overlay_opacity_key]
+        assign slide_overlay_color = block.settings[slide_overlay_color_key]
+        assign slide_title_color = block.settings[slide_title_color_key]
+        assign slide_subheading_color = block.settings[slide_subheading_color_key]
+        assign slide_button_bg = block.settings[slide_button_bg_key]
+        assign slide_button_text_color = block.settings[slide_button_text_color_key]
+        assign slide_button_hover_bg = block.settings[slide_button_hover_bg_key]
+        assign slide_text_align = block.settings[slide_text_align_key]
+        assign slide_vertical_align = block.settings[slide_vertical_align_key]
+      %}
+
+      {% if slide_image != blank %}
+        <div class="ai-slideshow-slide-{{ ai_gen_id }} {% if forloop.first %}active{% endif %}" data-slide-index="{{ forloop.index0 }}">
+          <div class="ai-slideshow-slide-image-wrapper-{{ ai_gen_id }}" data-parallax-wrapper>
+            <img
+              src="{{ slide_image | image_url: width: 2000 }}"
+              alt="{{ slide_image.alt | escape }}"
+              loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
+              width="{{ slide_image.width }}"
+              height="{{ slide_image.height }}"
+              class="ai-slideshow-slide-image-{{ ai_gen_id }}"
+            >
+          </div>
+          
+          <div 
+            class="ai-slideshow-overlay-{{ ai_gen_id }}" 
+            style="background-color: {{ slide_overlay_color }}; opacity: {{ slide_overlay_opacity | divided_by: 100.0 }};"
+          ></div>
+          
+          <div 
+            class="ai-slideshow-content-{{ ai_gen_id }}"
+            style="align-items: {{ slide_text_align }}; justify-content: {{ slide_vertical_align }}; text-align: {{ slide_text_align }};"
+          >
+            <div class="ai-slideshow-text-wrapper-{{ ai_gen_id }}">
+              {% if slide_title != blank %}
+                <h2 class="ai-slideshow-title-{{ ai_gen_id }}" style="color: {{ slide_title_color }};">{{ slide_title }}</h2>
+              {% endif %}
+              
+              {% if slide_subheading != blank %}
+                <div 
+                  class="ai-slideshow-subheading-{{ ai_gen_id }} ai-slideshow-subheading-{{ ai_gen_id }}--{{ block.settings.subheading_size }}"
+                  style="color: {{ slide_subheading_color }};"
+                >
+                  {{ slide_subheading }}
+                </div>
+              {% endif %}
+            </div>
+            
+            {% if slide_button_text != blank %}
+              <a 
+                href="{{ slide_button_link | default: '#' }}" 
+                class="ai-slideshow-button-{{ ai_gen_id }}"
+                style="background-color: {{ slide_button_bg }}; color: {{ slide_button_text_color }};"
+                onmouseover="this.style.backgroundColor='{{ slide_button_hover_bg }}'"
+                onmouseout="this.style.backgroundColor='{{ slide_button_bg }}'"
+              >
+                {{ slide_button_text }}
+              </a>
+            {% endif %}
+          </div>
+        </div>
+      {% endif %}
+    {% endfor %}
+
+    {% unless has_any_slide %}
+      <div class="ai-slideshow-slide-{{ ai_gen_id }} active" data-slide-index="0">
+        <div class="ai-slideshow-slide-image-wrapper-{{ ai_gen_id }}" data-parallax-wrapper>
+          <div class="ai-slideshow-slide-placeholder-{{ ai_gen_id }}">
+            {{ 'hero-apparel-1' | placeholder_svg_tag }}
+          </div>
+        </div>
+        
+        <div 
+          class="ai-slideshow-overlay-{{ ai_gen_id }}" 
+          style="background-color: {{ block.settings.slide_1_overlay_color }}; opacity: {{ block.settings.slide_1_overlay_opacity | divided_by: 100.0 }};"
+        ></div>
+        
+        <div 
+          class="ai-slideshow-content-{{ ai_gen_id }}"
+          style="align-items: {{ block.settings.slide_1_text_align }}; justify-content: {{ block.settings.slide_1_vertical_align }}; text-align: {{ block.settings.slide_1_text_align }};"
+        >
+          <div class="ai-slideshow-text-wrapper-{{ ai_gen_id }}">
+            <h2 class="ai-slideshow-title-{{ ai_gen_id }}" style="color: {{ block.settings.slide_1_title_color }};">
+              {{ block.settings.slide_1_title | default: 'Welcome to our store' }}
+            </h2>
+            <div 
+              class="ai-slideshow-subheading-{{ ai_gen_id }} ai-slideshow-subheading-{{ ai_gen_id }}--{{ block.settings.subheading_size }}"
+              style="color: {{ block.settings.slide_1_subheading_color }};"
+            >
+              {{ block.settings.slide_1_subheading | default: 'Discover our latest collection' }}
+            </div>
+          </div>
+          
+          <a 
+            href="#" 
+            class="ai-slideshow-button-{{ ai_gen_id }}"
+            style="background-color: {{ block.settings.slide_1_button_bg }}; color: {{ block.settings.slide_1_button_text_color }};"
+            onmouseover="this.style.backgroundColor='{{ block.settings.slide_1_button_hover_bg }}'"
+            onmouseout="this.style.backgroundColor='{{ block.settings.slide_1_button_bg }}'"
+          >
+            {{ block.settings.slide_1_button_text | default: 'Shop now' }}
+          </a>
+        </div>
+        
+        <div class="ai-slideshow-empty-state-{{ ai_gen_id }}">
+          Next, add images to your slides
+        </div>
+      </div>
+    {% endunless %}
+  </div>
+
+  {% if block.settings.show_arrows %}
+    <button class="ai-slideshow-arrows-{{ ai_gen_id }} ai-slideshow-arrows-{{ ai_gen_id }}--prev" aria-label="Previous slide">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+    </button>
+    <button class="ai-slideshow-arrows-{{ ai_gen_id }} ai-slideshow-arrows-{{ ai_gen_id }}--next" aria-label="Next slide">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="9 18 15 12 9 6"></polyline>
+      </svg>
+    </button>
+  {% endif %}
+
+  {% if block.settings.show_dots %}
+    <div class="ai-slideshow-controls-{{ ai_gen_id }}">
+      {% for i in (1..5) %}
+        {% liquid
+          assign slide_image_key = 'slide_' | append: i | append: '_image'
+          assign slide_image = block.settings[slide_image_key]
+        %}
+        {% if slide_image != blank %}
+          <button 
+            class="ai-slideshow-dot-{{ ai_gen_id }} {% if forloop.first %}active{% endif %}" 
+            data-slide-index="{{ forloop.index0 }}"
+            aria-label="Go to slide {{ forloop.index }}"
+          ></button>
+        {% endif %}
+      {% endfor %}
+      
+      {% unless has_any_slide %}
+        <button class="ai-slideshow-dot-{{ ai_gen_id }} active" data-slide-index="0" aria-label="Go to slide 1"></button>
+      {% endunless %}
+    </div>
+  {% endif %}
+</slideshow-component-{{ ai_gen_id }}>
+
+<script>
+  (function() {
+    class SlideshowComponent{{ ai_gen_id }} extends HTMLElement {
+      constructor() {
+        super();
+        this.currentSlide = 0;
+        this.slides = [];
+        this.dots = [];
+        this.autoplayInterval = null;
+        this.parallaxEnabled = {{ block.settings.enable_parallax | json }};
+      }
+
+      connectedCallback() {
+        this.slides = Array.from(this.querySelectorAll('.ai-slideshow-slide-{{ ai_gen_id }}'));
+        this.dots = Array.from(this.querySelectorAll('.ai-slideshow-dot-{{ ai_gen_id }}'));
+        this.prevButton = this.querySelector('.ai-slideshow-arrows-{{ ai_gen_id }}--prev');
+        this.nextButton = this.querySelector('.ai-slideshow-arrows-{{ ai_gen_id }}--next');
+        
+        this.setupEventListeners();
+        
+        if (this.parallaxEnabled) {
+          this.setupParallax();
+        }
+        
+        {% if block.settings.autoplay %}
+          this.startAutoplay();
+        {% endif %}
+      }
+
+      setupEventListeners() {
+        if (this.prevButton) {
+          this.prevButton.addEventListener('click', () => this.previousSlide());
+        }
+        
+        if (this.nextButton) {
+          this.nextButton.addEventListener('click', () => this.nextSlide());
+        }
+        
+        this.dots.forEach((dot, index) => {
+          dot.addEventListener('click', () => this.goToSlide(index));
+        });
+
+        {% if block.settings.autoplay %}
+          this.addEventListener('mouseenter', () => this.stopAutoplay());
+          this.addEventListener('mouseleave', () => this.startAutoplay());
+        {% endif %}
+      }
+
+      setupParallax() {
+        let ticking = false;
+        
+        window.addEventListener('scroll', () => {
+          if (!ticking) {
+            window.requestAnimationFrame(() => {
+              this.updateParallax();
+              ticking = false;
+            });
+            ticking = true;
+          }
+        });
+        
+        this.updateParallax();
+      }
+
+      updateParallax() {
+        const rect = this.getBoundingClientRect();
+        const scrollPercent = (window.innerHeight - rect.top) / (window.innerHeight + rect.height);
+        
+        if (scrollPercent >= 0 && scrollPercent <= 1) {
+          const activeSlide = this.slides[this.currentSlide];
+          const imageWrapper = activeSlide.querySelector('[data-parallax-wrapper]');
+          
+          if (imageWrapper) {
+            const translateY = (scrollPercent - 0.5) * -20;
+            imageWrapper.style.transform = `translateY(${translateY}%)`;
+          }
+        }
+      }
+
+      goToSlide(index) {
+        this.slides[this.currentSlide].classList.remove('active');
+        this.dots[this.currentSlide]?.classList.remove('active');
+        
+        this.currentSlide = index;
+        
+        this.slides[this.currentSlide].classList.add('active');
+        this.dots[this.currentSlide]?.classList.add('active');
+        
+        if (this.parallaxEnabled) {
+          this.updateParallax();
+        }
+      }
+
+      nextSlide() {
+        const nextIndex = (this.currentSlide + 1) % this.slides.length;
+        this.goToSlide(nextIndex);
+      }
+
+      previousSlide() {
+        const prevIndex = (this.currentSlide - 1 + this.slides.length) % this.slides.length;
+        this.goToSlide(prevIndex);
+      }
+
+      startAutoplay() {
+        {% if block.settings.autoplay %}
+          this.stopAutoplay();
+          this.autoplayInterval = setInterval(() => {
+            this.nextSlide();
+          }, {{ block.settings.autoplay_speed | times: 1000 }});
+        {% endif %}
+      }
+
+      stopAutoplay() {
+        if (this.autoplayInterval) {
+          clearInterval(this.autoplayInterval);
+          this.autoplayInterval = null;
+        }
+      }
+
+      disconnectedCallback() {
+        this.stopAutoplay();
+      }
+    }
+
+    customElements.define('slideshow-component-{{ ai_gen_id }}', SlideshowComponent{{ ai_gen_id }});
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Slideshow",
+  "tag": null,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "slideshow_height",
+      "min": 400,
+      "max": 900,
+      "step": 50,
+      "unit": "px",
+      "label": "Slideshow height",
+      "default": 750
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_parallax",
+      "label": "Enable parallax effect",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "range",
+      "id": "title_size",
+      "min": 20,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "label": "Title size",
+      "default": 48
+    },
+    {
+      "type": "select",
+      "id": "subheading_size",
+      "label": "Subheading size",
+      "options": [
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        },
+        {
+          "value": "xlarge",
+          "label": "Extra large"
+        }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "range",
+      "id": "button_border_radius",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Button border radius",
+      "default": 4
+    },
+    {
+      "type": "header",
+      "content": "Controls"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_arrows",
+      "label": "Show navigation arrows",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "arrow_color",
+      "label": "Arrow color",
+      "default": "#000000"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_dots",
+      "label": "Show navigation dots",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "dot_active_color",
+      "label": "Active dot color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Auto-rotate slides",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "autoplay_speed",
+      "min": 3,
+      "max": 10,
+      "step": 1,
+      "unit": "s",
+      "label": "Change slides every",
+      "default": 5
+    },
+    {
+      "type": "header",
+      "content": "Slide 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "slide_1_image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "slide_1_title",
+      "label": "Title",
+      "default": "Welcome to our store"
+    },
+    {
+      "type": "color",
+      "id": "slide_1_title_color",
+      "label": "Title color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "textarea",
+      "id": "slide_1_subheading",
+      "label": "Subheading",
+      "default": "Discover our latest collection"
+    },
+    {
+      "type": "color",
+      "id": "slide_1_subheading_color",
+      "label": "Subheading color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "text",
+      "id": "slide_1_button_text",
+      "label": "Button text",
+      "default": "Shop now"
+    },
+    {
+      "type": "url",
+      "id": "slide_1_button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "color",
+      "id": "slide_1_button_bg",
+      "label": "Button background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "slide_1_button_text_color",
+      "label": "Button text color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "slide_1_button_hover_bg",
+      "label": "Button hover background",
+      "default": "#f0f0f0"
+    },
+    {
+      "type": "color",
+      "id": "slide_1_overlay_color",
+      "label": "Overlay color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "slide_1_overlay_opacity",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "unit": "%",
+      "label": "Overlay opacity",
+      "default": 30
+    },
+    {
+      "type": "select",
+      "id": "slide_1_text_align",
+      "label": "Text alignment",
+      "options": [
+        {
+          "value": "flex-start",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "flex-end",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "select",
+      "id": "slide_1_vertical_align",
+      "label": "Vertical alignment",
+      "options": [
+        {
+          "value": "flex-start",
+          "label": "Top"
+        },
+        {
+          "value": "center",
+          "label": "Middle"
+        },
+        {
+          "value": "flex-end",
+          "label": "Bottom"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "header",
+      "content": "Slide 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "slide_2_image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "slide_2_title",
+      "label": "Title"
+    },
+    {
+      "type": "color",
+      "id": "slide_2_title_color",
+      "label": "Title color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "textarea",
+      "id": "slide_2_subheading",
+      "label": "Subheading"
+    },
+    {
+      "type": "color",
+      "id": "slide_2_subheading_color",
+      "label": "Subheading color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "text",
+      "id": "slide_2_button_text",
+      "label": "Button text"
+    },
+    {
+      "type": "url",
+      "id": "slide_2_button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "color",
+      "id": "slide_2_button_bg",
+      "label": "Button background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "slide_2_button_text_color",
+      "label": "Button text color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "slide_2_button_hover_bg",
+      "label": "Button hover background",
+      "default": "#f0f0f0"
+    },
+    {
+      "type": "color",
+      "id": "slide_2_overlay_color",
+      "label": "Overlay color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "slide_2_overlay_opacity",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "unit": "%",
+      "label": "Overlay opacity",
+      "default": 30
+    },
+    {
+      "type": "select",
+      "id": "slide_2_text_align",
+      "label": "Text alignment",
+      "options": [
+        {
+          "value": "flex-start",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "flex-end",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "select",
+      "id": "slide_2_vertical_align",
+      "label": "Vertical alignment",
+      "options": [
+        {
+          "value": "flex-start",
+          "label": "Top"
+        },
+        {
+          "value": "center",
+          "label": "Middle"
+        },
+        {
+          "value": "flex-end",
+          "label": "Bottom"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "header",
+      "content": "Slide 3"
+    },
+    {
+      "type": "image_picker",
+      "id": "slide_3_image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "slide_3_title",
+      "label": "Title"
+    },
+    {
+      "type": "color",
+      "id": "slide_3_title_color",
+      "label": "Title color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "textarea",
+      "id": "slide_3_subheading",
+      "label": "Subheading"
+    },
+    {
+      "type": "color",
+      "id": "slide_3_subheading_color",
+      "label": "Subheading color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "text",
+      "id": "slide_3_button_text",
+      "label": "Button text"
+    },
+    {
+      "type": "url",
+      "id": "slide_3_button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "color",
+      "id": "slide_3_button_bg",
+      "label": "Button background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "slide_3_button_text_color",
+      "label": "Button text color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "slide_3_button_hover_bg",
+      "label": "Button hover background",
+      "default": "#f0f0f0"
+    },
+    {
+      "type": "color",
+      "id": "slide_3_overlay_color",
+      "label": "Overlay color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "slide_3_overlay_opacity",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "unit": "%",
+      "label": "Overlay opacity",
+      "default": 30
+    },
+    {
+      "type": "select",
+      "id": "slide_3_text_align",
+      "label": "Text alignment",
+      "options": [
+        {
+          "value": "flex-start",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "flex-end",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "select",
+      "id": "slide_3_vertical_align",
+      "label": "Vertical alignment",
+      "options": [
+        {
+          "value": "flex-start",
+          "label": "Top"
+        },
+        {
+          "value": "center",
+          "label": "Middle"
+        },
+        {
+          "value": "flex-end",
+          "label": "Bottom"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "header",
+      "content": "Slide 4"
+    },
+    {
+      "type": "image_picker",
+      "id": "slide_4_image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "slide_4_title",
+      "label": "Title"
+    },
+    {
+      "type": "color",
+      "id": "slide_4_title_color",
+      "label": "Title color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "textarea",
+      "id": "slide_4_subheading",
+      "label": "Subheading"
+    },
+    {
+      "type": "color",
+      "id": "slide_4_subheading_color",
+      "label": "Subheading color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "text",
+      "id": "slide_4_button_text",
+      "label": "Button text"
+    },
+    {
+      "type": "url",
+      "id": "slide_4_button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "color",
+      "id": "slide_4_button_bg",
+      "label": "Button background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "slide_4_button_text_color",
+      "label": "Button text color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "slide_4_button_hover_bg",
+      "label": "Button hover background",
+      "default": "#f0f0f0"
+    },
+    {
+      "type": "color",
+      "id": "slide_4_overlay_color",
+      "label": "Overlay color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "slide_4_overlay_opacity",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "unit": "%",
+      "label": "Overlay opacity",
+      "default": 30
+    },
+    {
+      "type": "select",
+      "id": "slide_4_text_align",
+      "label": "Text alignment",
+      "options": [
+        {
+          "value": "flex-start",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "flex-end",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "select",
+      "id": "slide_4_vertical_align",
+      "label": "Vertical alignment",
+      "options": [
+        {
+          "value": "flex-start",
+          "label": "Top"
+        },
+        {
+          "value": "center",
+          "label": "Middle"
+        },
+        {
+          "value": "flex-end",
+          "label": "Bottom"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "header",
+      "content": "Slide 5"
+    },
+    {
+      "type": "image_picker",
+      "id": "slide_5_image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "slide_5_title",
+      "label": "Title"
+    },
+    {
+      "type": "color",
+      "id": "slide_5_title_color",
+      "label": "Title color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "textarea",
+      "id": "slide_5_subheading",
+      "label": "Subheading"
+    },
+    {
+      "type": "color",
+      "id": "slide_5_subheading_color",
+      "label": "Subheading color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "text",
+      "id": "slide_5_button_text",
+      "label": "Button text"
+    },
+    {
+      "type": "url",
+      "id": "slide_5_button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "color",
+      "id": "slide_5_button_bg",
+      "label": "Button background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "slide_5_button_text_color",
+      "label": "Button text color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "slide_5_button_hover_bg",
+      "label": "Button hover background",
+      "default": "#f0f0f0"
+    },
+    {
+      "type": "color",
+      "id": "slide_5_overlay_color",
+      "label": "Overlay color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "slide_5_overlay_opacity",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "unit": "%",
+      "label": "Overlay opacity",
+      "default": 30
+    },
+    {
+      "type": "select",
+      "id": "slide_5_text_align",
+      "label": "Text alignment",
+      "options": [
+        {
+          "value": "flex-start",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "flex-end",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "select",
+      "id": "slide_5_vertical_align",
+      "label": "Vertical alignment",
+      "options": [
+        {
+          "value": "flex-start",
+          "label": "Top"
+        },
+        {
+          "value": "center",
+          "label": "Middle"
+        },
+        {
+          "value": "flex-end",
+          "label": "Bottom"
+        }
+      ],
+      "default": "center"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Slideshow"
+    }
+  ]
+}
+{% endschema %}

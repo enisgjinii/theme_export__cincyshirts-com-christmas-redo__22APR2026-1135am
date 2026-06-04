@@ -1,0 +1,1286 @@
+{
+  "created_at": "2026-06-04T00:32:23.277Z",
+  "sku_map_summary": {
+    "products_total": 1945,
+    "products_active": 1945,
+    "products_skipped_invalid": 0,
+    "variants_generated": 64,
+    "fallback_rows_used": 8,
+    "fallback_variants_generated": 51,
+    "skipped_combinations": 16970,
+    "duplicate_in_run": 0,
+    "collision_with_current": 0,
+    "products_with_no_variants": 289,
+    "phase1_overrides": 1,
+    "source_variants": 104757,
+    "staged_products": 1
+  },
+  "variants": [
+    {
+      "product_title": "Embrace Change",
+      "art_code": "CN18494",
+      "phase1_color": "SAPPHIRE",
+      "actual_color": "ROYAL",
+      "garment_code": "CREW",
+      "brand_code": "BELLA",
+      "style": "BELLA CREW (ROYAL)",
+      "garment_group": "fleece",
+      "size": "XS",
+      "sku": "CN18494-CREW-BELLA-ROYAL-XS",
+      "base_price": 15,
+      "retail_price": 49.99
+    },
+    {
+      "product_title": "Embrace Change",
+      "art_code": "CN18494",
+      "phase1_color": "SAPPHIRE",
+      "actual_color": "ROYAL",
+      "garment_code": "CREW",
+      "brand_code": "BELLA",
+      "style": "BELLA CREW (ROYAL)",
+      "garment_group": "fleece",
+      "size": "S",
+      "sku": "CN18494-CREW-BELLA-ROYAL-S",
+      "base_price": 15,
+      "retail_price": 49.99
+    },
+    {
+      "product_title": "Embrace Change",
+      "art_code": "CN18494",
+      "phase1_color": "SAPPHIRE",
+      "actual_color": "ROYAL",
+      "garment_code": "CREW",
+      "brand_code": "BELLA",
+      "style": "BELLA CREW (ROYAL)",
+      "garment_group": "fleece",
+      "size": "M",
+      "sku": "CN18494-CREW-BELLA-ROYAL-M",
+      "base_price": 15,
+      "retail_price": 49.99
+    },
+    {
+      "product_title": "Embrace Change",
+      "art_code": "CN18494",
+      "phase1_color": "SAPPHIRE",
+      "actual_color": "ROYAL",
+      "garment_code": "CREW",
+      "brand_code": "BELLA",
+      "style": "BELLA CREW (ROYAL)",
+      "garment_group": "fleece",
+      "size": "L",
+      "sku": "CN18494-CREW-BELLA-ROYAL-L",
+      "base_price": 15,
+      "retail_price": 49.99
+    },
+    {
+      "product_title": "Embrace Change",
+      "art_code": "CN18494",
+      "phase1_color": "SAPPHIRE",
+      "actual_color": "ROYAL",
+      "garment_code": "CREW",
+      "brand_code": "BELLA",
+      "style": "BELLA CREW (ROYAL)",
+      "garment_group": "fleece",
+      "size": "XL",
+      "sku": "CN18494-CREW-BELLA-ROYAL-XL",
+      "base_price": 15,
+      "retail_price": 49.99
+    },
+    {
+      "product_title": "Embrace Change",
+      "art_code": "CN18494",
+      "phase1_color": "SAPPHIRE",
+      "actual_color": "ROYAL",
+      "garment_code": "CREW",
+      "brand_code": "BELLA",
+      "style": "BELLA CREW (ROYAL)",
+      "garment_group": "fleece",
+      "size": "2X",
+      "sku": "CN18494-CREW-BELLA-ROYAL-2X",
+      "base_price": 15,
+      "retail_price": 49.99
+    },
+    {
+      "product_title": "Embrace Change",
+      "art_code": "CN18494",
+      "phase1_color": "SAPPHIRE",
+      "actual_color": "ROYAL",
+      "garment_code": "HOOD",
+      "brand_code": "BELLA",
+      "style": "BELLA HOOD (ROYAL)",
+      "garment_group": "fleece",
+      "size": "S",
+      "sku": "CN18494-HOOD-BELLA-ROYAL-S",
+      "base_price": 15,
+      "retail_price": 55.99
+    },
+    {
+      "product_title": "Embrace Change",
+      "art_code": "CN18494",
+      "phase1_color": "SAPPHIRE",
+      "actual_color": "ROYAL",
+      "garment_code": "HOOD",
+      "brand_code": "BELLA",
+      "style": "BELLA HOOD (ROYAL)",
+      "garment_group": "fleece",
+      "size": "M",
+      "sku": "CN18494-HOOD-BELLA-ROYAL-M",
+      "base_price": 15,
+      "retail_price": 55.99
+    },
+    {
+      "product_title": "Embrace Change",
+      "art_code": "CN18494",
+      "phase1_color": "SAPPHIRE",
+      "actual_color": "ROYAL",
+      "garment_code": "HOOD",
+      "brand_code": "BELLA",
+      "style": "BELLA HOOD (ROYAL)",
+      "garment_group": "fleece",
+      "size": "L",
+      "sku": "CN18494-HOOD-BELLA-ROYAL-L",
+      "base_price": 15,
+      "retail_price": 55.99
+    },
+    {
+      "product_title": "Embrace Change",
+      "art_code": "CN18494",
+      "phase1_color": "SAPPHIRE",
+      "actual_color": "ROYAL",
+      "garment_code": "HOOD",
+      "brand_code": "BELLA",
+      "style": "BELLA HOOD (ROYAL)",
+      "garment_group": "fleece",
+      "size": "XL",
+      "sku": "CN18494-HOOD-BELLA-ROYAL-XL",
+      "base_price": 15,
+      "retail_price": 55.99
+    },
+    {
+      "product_title": "Embrace Change",
+      "art_code": "CN18494",
+      "phase1_color": "SAPPHIRE",
+      "actual_color": "ROYAL",
+      "garment_code": "HOOD",
+      "brand_code": "BELLA",
+      "style": "BELLA HOOD (ROYAL)",
+      "garment_group": "fleece",
+      "size": "2X",
+      "sku": "CN18494-HOOD-BELLA-ROYAL-2X",
+      "base_price": 15,
+      "retail_price": 55.99
+    },
+    {
+      "product_title": "Embrace Change",
+      "art_code": "CN18494",
+      "phase1_color": "SAPPHIRE",
+      "actual_color": "ROYAL",
+      "garment_code": "HOOD",
+      "brand_code": "BELLA",
+      "style": "BELLA HOOD (ROYAL)",
+      "garment_group": "fleece",
+      "size": "3X",
+      "sku": "CN18494-HOOD-BELLA-ROYAL-3X",
+      "base_price": 15,
+      "retail_price": 55.99
+    },
+    {
+      "product_title": "Embrace Change",
+      "art_code": "CN18494",
+      "phase1_color": "SAPPHIRE",
+      "actual_color": "ROYAL",
+      "garment_code": "HOOD",
+      "brand_code": "IND",
+      "style": "IND HOOD (ROYAL)",
+      "garment_group": "fleece",
+      "size": "S",
+      "sku": "CN18494-HOOD-IND-ROYAL-S",
+      "base_price": 15,
+      "retail_price": 45.99
+    },
+    {
+      "product_title": "Embrace Change",
+      "art_code": "CN18494",
+      "phase1_color": "SAPPHIRE",
+      "actual_color": "ROYAL",
+      "garment_code": "HOOD",
+      "brand_code": "IND",
+      "style": "IND HOOD (ROYAL)",
+      "garment_group": "fleece",
+      "size": "M",
+      "sku": "CN18494-HOOD-IND-ROYAL-M",
+      "base_price": 15,
+      "retail_price": 45.99
+    },
+    {
+      "product_title": "Embrace Change",
+      "art_code": "CN18494",
+      "phase1_color": "SAPPHIRE",
+      "actual_color": "ROYAL",
+      "garment_code": "HOOD",
+      "brand_code": "IND",
+      "style": "IND HOOD (ROYAL)",
+      "garment_group": "fleece",
+      "size": "L",
+      "sku": "CN18494-HOOD-IND-ROYAL-L",
+      "base_price": 15,
+      "retail_price": 45.99
+    },
+    {
+      "product_title": "Embrace Change",
+      "art_code": "CN18494",
+      "phase1_color": "SAPPHIRE",
+      "actual_color": "ROYAL",
+      "garment_code": "HOOD",
+      "brand_code": "IND",
+      "style": "IND HOOD (ROYAL)",
+      "garment_group": "fleece",
+      "size": "XL",
+      "sku": "CN18494-HOOD-IND-ROYAL-XL",
+      "base_price": 15,
+      "retail_price": 45.99
+    },
+    {
+      "product_title": "Embrace Change",
+      "art_code": "CN18494",
+      "phase1_color": "SAPPHIRE",
+      "actual_color": "ROYAL",
+      "garment_code": "HOOD",
+      "brand_code": "IND",
+      "style": "IND HOOD (ROYAL)",
+      "garment_group": "fleece",
+      "size": "2X",
+      "sku": "CN18494-HOOD-IND-ROYAL-2X",
+      "base_price": 15,
+      "retail_price": 45.99
+    },
+    {
+      "product_title": "Embrace Change",
+      "art_code": "CN18494",
+      "phase1_color": "SAPPHIRE",
+      "actual_color": "ROYAL",
+      "garment_code": "HOOD",
+      "brand_code": "IND",
+      "style": "IND HOOD (ROYAL)",
+      "garment_group": "fleece",
+      "size": "3X",
+      "sku": "CN18494-HOOD-IND-ROYAL-3X",
+      "base_price": 15,
+      "retail_price": 47.99
+    },
+    {
+      "product_title": "Embrace Change",
+      "art_code": "CN18494",
+      "phase1_color": "SAPPHIRE",
+      "actual_color": "ROYAL",
+      "garment_code": "HOOD",
+      "brand_code": "IND",
+      "style": "IND HOOD (ROYAL)",
+      "garment_group": "fleece",
+      "size": "4X",
+      "sku": "CN18494-HOOD-IND-ROYAL-4X",
+      "base_price": 15,
+      "retail_price": 48.99
+    },
+    {
+      "product_title": "Embrace Change",
+      "art_code": "CN18494",
+      "phase1_color": "SAPPHIRE",
+      "actual_color": "ROYAL",
+      "garment_code": "HOOD",
+      "brand_code": "IND",
+      "style": "IND HOOD (ROYAL)",
+      "garment_group": "fleece",
+      "size": "5X",
+      "sku": "CN18494-HOOD-IND-ROYAL-5X",
+      "base_price": 15,
+      "retail_price": 48.99
+    },
+    {
+      "product_title": "Embrace Change",
+      "art_code": "CN18494",
+      "phase1_color": "SAPPHIRE",
+      "actual_color": "ROYAL",
+      "garment_code": "LSL",
+      "brand_code": "NEXT",
+      "style": "NEXT LSL (ROYAL)",
+      "garment_group": "tshirt",
+      "size": "S",
+      "sku": "CN18494-LSL-NEXT-ROYAL-S",
+      "base_price": 15,
+      "retail_price": 32.99
+    },
+    {
+      "product_title": "Embrace Change",
+      "art_code": "CN18494",
+      "phase1_color": "SAPPHIRE",
+      "actual_color": "ROYAL",
+      "garment_code": "LSL",
+      "brand_code": "NEXT",
+      "style": "NEXT LSL (ROYAL)",
+      "garment_group": "tshirt",
+      "size": "M",
+      "sku": "CN18494-LSL-NEXT-ROYAL-M",
+      "base_price": 15,
+      "retail_price": 32.99
+    },
+    {
+      "product_title": "Embrace Change",
+      "art_code": "CN18494",
+      "phase1_color": "SAPPHIRE",
+      "actual_color": "ROYAL",
+      "garment_code": "LSL",
+      "brand_code": "NEXT",
+      "style": "NEXT LSL (ROYAL)",
+      "garment_group": "tshirt",
+      "size": "L",
+      "sku": "CN18494-LSL-NEXT-ROYAL-L",
+      "base_price": 15,
+      "retail_price": 32.99
+    },
+    {
+      "product_title": "Embrace Change",
+      "art_code": "CN18494",
+      "phase1_color": "SAPPHIRE",
+      "actual_color": "ROYAL",
+      "garment_code": "LSL",
+      "brand_code": "NEXT",
+      "style": "NEXT LSL (ROYAL)",
+      "garment_group": "tshirt",
+      "size": "XL",
+      "sku": "CN18494-LSL-NEXT-ROYAL-XL",
+      "base_price": 15,
+      "retail_price": 32.99
+    },
+    {
+      "product_title": "Embrace Change",
+      "art_code": "CN18494",
+      "phase1_color": "SAPPHIRE",
+      "actual_color": "ROYAL",
+      "garment_code": "LSL",
+      "brand_code": "NEXT",
+      "style": "NEXT LSL (ROYAL)",
+      "garment_group": "tshirt",
+      "size": "2X",
+      "sku": "CN18494-LSL-NEXT-ROYAL-2X",
+      "base_price": 15,
+      "retail_price": 34.99
+    },
+    {
+      "product_title": "Embrace Change",
+      "art_code": "CN18494",
+      "phase1_color": "SAPPHIRE",
+      "actual_color": "ROYAL",
+      "garment_code": "LSL",
+      "brand_code": "NEXT",
+      "style": "NEXT LSL (ROYAL)",
+      "garment_group": "tshirt",
+      "size": "3X",
+      "sku": "CN18494-LSL-NEXT-ROYAL-3X",
+      "base_price": 15,
+      "retail_price": 34.99
+    },
+    {
+      "product_title": "Embrace Change",
+      "art_code": "CN18494",
+      "phase1_color": "SAPPHIRE",
+      "actual_color": "ROYAL",
+      "garment_code": "LTEE",
+      "brand_code": "BELLA",
+      "style": "BELLA LTEE (ROYAL)",
+      "garment_group": "tshirt",
+      "size": "XS",
+      "sku": "CN18494-LTEE-BELLA-ROYAL-XS",
+      "base_price": 15,
+      "retail_price": 27.99
+    },
+    {
+      "product_title": "Embrace Change",
+      "art_code": "CN18494",
+      "phase1_color": "SAPPHIRE",
+      "actual_color": "ROYAL",
+      "garment_code": "LTEE",
+      "brand_code": "BELLA",
+      "style": "BELLA LTEE (ROYAL)",
+      "garment_group": "tshirt",
+      "size": "S",
+      "sku": "CN18494-LTEE-BELLA-ROYAL-S",
+      "base_price": 15,
+      "retail_price": 27.99
+    },
+    {
+      "product_title": "Embrace Change",
+      "art_code": "CN18494",
+      "phase1_color": "SAPPHIRE",
+      "actual_color": "ROYAL",
+      "garment_code": "LTEE",
+      "brand_code": "BELLA",
+      "style": "BELLA LTEE (ROYAL)",
+      "garment_group": "tshirt",
+      "size": "M",
+      "sku": "CN18494-LTEE-BELLA-ROYAL-M",
+      "base_price": 15,
+      "retail_price": 27.99
+    },
+    {
+      "product_title": "Embrace Change",
+      "art_code": "CN18494",
+      "phase1_color": "SAPPHIRE",
+      "actual_color": "ROYAL",
+      "garment_code": "LTEE",
+      "brand_code": "BELLA",
+      "style": "BELLA LTEE (ROYAL)",
+      "garment_group": "tshirt",
+      "size": "L",
+      "sku": "CN18494-LTEE-BELLA-ROYAL-L",
+      "base_price": 15,
+      "retail_price": 27.99
+    },
+    {
+      "product_title": "Embrace Change",
+      "art_code": "CN18494",
+      "phase1_color": "SAPPHIRE",
+      "actual_color": "ROYAL",
+      "garment_code": "LTEE",
+      "brand_code": "BELLA",
+      "style": "BELLA LTEE (ROYAL)",
+      "garment_group": "tshirt",
+      "size": "XL",
+      "sku": "CN18494-LTEE-BELLA-ROYAL-XL",
+      "base_price": 15,
+      "retail_price": 27.99
+    },
+    {
+      "product_title": "Embrace Change",
+      "art_code": "CN18494",
+      "phase1_color": "SAPPHIRE",
+      "actual_color": "ROYAL",
+      "garment_code": "LTEE",
+      "brand_code": "BELLA",
+      "style": "BELLA LTEE (ROYAL)",
+      "garment_group": "tshirt",
+      "size": "2X",
+      "sku": "CN18494-LTEE-BELLA-ROYAL-2X",
+      "base_price": 15,
+      "retail_price": 29.99
+    },
+    {
+      "product_title": "Embrace Change",
+      "art_code": "CN18494",
+      "phase1_color": "SAPPHIRE",
+      "actual_color": "ROYAL",
+      "garment_code": "LTEE",
+      "brand_code": "BELLA",
+      "style": "BELLA LTEE (ROYAL)",
+      "garment_group": "tshirt",
+      "size": "3X",
+      "sku": "CN18494-LTEE-BELLA-ROYAL-3X",
+      "base_price": 15,
+      "retail_price": 29.99
+    },
+    {
+      "product_title": "Embrace Change",
+      "art_code": "CN18494",
+      "phase1_color": "SAPPHIRE",
+      "actual_color": "ROYAL",
+      "garment_code": "LTEE",
+      "brand_code": "NEXT",
+      "style": "NEXT LTEE (ROYAL)",
+      "garment_group": "tshirt",
+      "size": "XS",
+      "sku": "CN18494-LTEE-NEXT-ROYAL-XS",
+      "base_price": 15,
+      "retail_price": 27.99
+    },
+    {
+      "product_title": "Embrace Change",
+      "art_code": "CN18494",
+      "phase1_color": "SAPPHIRE",
+      "actual_color": "ROYAL",
+      "garment_code": "LTEE",
+      "brand_code": "NEXT",
+      "style": "NEXT LTEE (ROYAL)",
+      "garment_group": "tshirt",
+      "size": "S",
+      "sku": "CN18494-LTEE-NEXT-ROYAL-S",
+      "base_price": 15,
+      "retail_price": 27.99
+    },
+    {
+      "product_title": "Embrace Change",
+      "art_code": "CN18494",
+      "phase1_color": "SAPPHIRE",
+      "actual_color": "ROYAL",
+      "garment_code": "LTEE",
+      "brand_code": "NEXT",
+      "style": "NEXT LTEE (ROYAL)",
+      "garment_group": "tshirt",
+      "size": "M",
+      "sku": "CN18494-LTEE-NEXT-ROYAL-M",
+      "base_price": 15,
+      "retail_price": 27.99
+    },
+    {
+      "product_title": "Embrace Change",
+      "art_code": "CN18494",
+      "phase1_color": "SAPPHIRE",
+      "actual_color": "ROYAL",
+      "garment_code": "LTEE",
+      "brand_code": "NEXT",
+      "style": "NEXT LTEE (ROYAL)",
+      "garment_group": "tshirt",
+      "size": "L",
+      "sku": "CN18494-LTEE-NEXT-ROYAL-L",
+      "base_price": 15,
+      "retail_price": 27.99
+    },
+    {
+      "product_title": "Embrace Change",
+      "art_code": "CN18494",
+      "phase1_color": "SAPPHIRE",
+      "actual_color": "ROYAL",
+      "garment_code": "LTEE",
+      "brand_code": "NEXT",
+      "style": "NEXT LTEE (ROYAL)",
+      "garment_group": "tshirt",
+      "size": "XL",
+      "sku": "CN18494-LTEE-NEXT-ROYAL-XL",
+      "base_price": 15,
+      "retail_price": 27.99
+    },
+    {
+      "product_title": "Embrace Change",
+      "art_code": "CN18494",
+      "phase1_color": "SAPPHIRE",
+      "actual_color": "ROYAL",
+      "garment_code": "LTEE",
+      "brand_code": "NEXT",
+      "style": "NEXT LTEE (ROYAL)",
+      "garment_group": "tshirt",
+      "size": "2X",
+      "sku": "CN18494-LTEE-NEXT-ROYAL-2X",
+      "base_price": 15,
+      "retail_price": 29.99
+    },
+    {
+      "product_title": "Embrace Change",
+      "art_code": "CN18494",
+      "phase1_color": "SAPPHIRE",
+      "actual_color": "ROYAL",
+      "garment_code": "LTEE",
+      "brand_code": "NEXT",
+      "style": "NEXT LTEE (ROYAL)",
+      "garment_group": "tshirt",
+      "size": "3X",
+      "sku": "CN18494-LTEE-NEXT-ROYAL-3X",
+      "base_price": 15,
+      "retail_price": 29.99
+    },
+    {
+      "product_title": "Embrace Change",
+      "art_code": "CN18494",
+      "phase1_color": "SAPPHIRE",
+      "actual_color": "SAPPHIRE",
+      "garment_code": "TANK",
+      "brand_code": "BELLA",
+      "style": "BELLA TANK",
+      "garment_group": "tshirt",
+      "size": "XS",
+      "sku": "CN18494-TANK-BELLA-SAPPHIRE-XS",
+      "base_price": 15,
+      "retail_price": 29.99
+    },
+    {
+      "product_title": "Embrace Change",
+      "art_code": "CN18494",
+      "phase1_color": "SAPPHIRE",
+      "actual_color": "SAPPHIRE",
+      "garment_code": "TANK",
+      "brand_code": "BELLA",
+      "style": "BELLA TANK",
+      "garment_group": "tshirt",
+      "size": "S",
+      "sku": "CN18494-TANK-BELLA-SAPPHIRE-S",
+      "base_price": 15,
+      "retail_price": 29.99
+    },
+    {
+      "product_title": "Embrace Change",
+      "art_code": "CN18494",
+      "phase1_color": "SAPPHIRE",
+      "actual_color": "SAPPHIRE",
+      "garment_code": "TANK",
+      "brand_code": "BELLA",
+      "style": "BELLA TANK",
+      "garment_group": "tshirt",
+      "size": "M",
+      "sku": "CN18494-TANK-BELLA-SAPPHIRE-M",
+      "base_price": 15,
+      "retail_price": 29.99
+    },
+    {
+      "product_title": "Embrace Change",
+      "art_code": "CN18494",
+      "phase1_color": "SAPPHIRE",
+      "actual_color": "SAPPHIRE",
+      "garment_code": "TANK",
+      "brand_code": "BELLA",
+      "style": "BELLA TANK",
+      "garment_group": "tshirt",
+      "size": "L",
+      "sku": "CN18494-TANK-BELLA-SAPPHIRE-L",
+      "base_price": 15,
+      "retail_price": 29.99
+    },
+    {
+      "product_title": "Embrace Change",
+      "art_code": "CN18494",
+      "phase1_color": "SAPPHIRE",
+      "actual_color": "SAPPHIRE",
+      "garment_code": "TANK",
+      "brand_code": "BELLA",
+      "style": "BELLA TANK",
+      "garment_group": "tshirt",
+      "size": "XL",
+      "sku": "CN18494-TANK-BELLA-SAPPHIRE-XL",
+      "base_price": 15,
+      "retail_price": 29.99
+    },
+    {
+      "product_title": "Embrace Change",
+      "art_code": "CN18494",
+      "phase1_color": "SAPPHIRE",
+      "actual_color": "SAPPHIRE",
+      "garment_code": "TANK",
+      "brand_code": "BELLA",
+      "style": "BELLA TANK",
+      "garment_group": "tshirt",
+      "size": "2X",
+      "sku": "CN18494-TANK-BELLA-SAPPHIRE-2X",
+      "base_price": 15,
+      "retail_price": 29.99
+    },
+    {
+      "product_title": "Embrace Change",
+      "art_code": "CN18494",
+      "phase1_color": "SAPPHIRE",
+      "actual_color": "SAPPHIRE",
+      "garment_code": "TEE",
+      "brand_code": "CC",
+      "style": "CC TEE",
+      "garment_group": "tshirt",
+      "size": "S",
+      "sku": "CN18494-TEE-CC-SAPPHIRE-S",
+      "base_price": 15,
+      "retail_price": 32.99
+    },
+    {
+      "product_title": "Embrace Change",
+      "art_code": "CN18494",
+      "phase1_color": "SAPPHIRE",
+      "actual_color": "SAPPHIRE",
+      "garment_code": "TEE",
+      "brand_code": "CC",
+      "style": "CC TEE",
+      "garment_group": "tshirt",
+      "size": "M",
+      "sku": "CN18494-TEE-CC-SAPPHIRE-M",
+      "base_price": 15,
+      "retail_price": 32.99
+    },
+    {
+      "product_title": "Embrace Change",
+      "art_code": "CN18494",
+      "phase1_color": "SAPPHIRE",
+      "actual_color": "SAPPHIRE",
+      "garment_code": "TEE",
+      "brand_code": "CC",
+      "style": "CC TEE",
+      "garment_group": "tshirt",
+      "size": "L",
+      "sku": "CN18494-TEE-CC-SAPPHIRE-L",
+      "base_price": 15,
+      "retail_price": 32.99
+    },
+    {
+      "product_title": "Embrace Change",
+      "art_code": "CN18494",
+      "phase1_color": "SAPPHIRE",
+      "actual_color": "SAPPHIRE",
+      "garment_code": "TEE",
+      "brand_code": "CC",
+      "style": "CC TEE",
+      "garment_group": "tshirt",
+      "size": "XL",
+      "sku": "CN18494-TEE-CC-SAPPHIRE-XL",
+      "base_price": 15,
+      "retail_price": 32.99
+    },
+    {
+      "product_title": "Embrace Change",
+      "art_code": "CN18494",
+      "phase1_color": "SAPPHIRE",
+      "actual_color": "SAPPHIRE",
+      "garment_code": "TEE",
+      "brand_code": "CC",
+      "style": "CC TEE",
+      "garment_group": "tshirt",
+      "size": "2X",
+      "sku": "CN18494-TEE-CC-SAPPHIRE-2X",
+      "base_price": 15,
+      "retail_price": 34.99
+    },
+    {
+      "product_title": "Embrace Change",
+      "art_code": "CN18494",
+      "phase1_color": "SAPPHIRE",
+      "actual_color": "SAPPHIRE",
+      "garment_code": "TEE",
+      "brand_code": "CC",
+      "style": "CC TEE",
+      "garment_group": "tshirt",
+      "size": "3X",
+      "sku": "CN18494-TEE-CC-SAPPHIRE-3X",
+      "base_price": 15,
+      "retail_price": 35.99
+    },
+    {
+      "product_title": "Embrace Change",
+      "art_code": "CN18494",
+      "phase1_color": "SAPPHIRE",
+      "actual_color": "SAPPHIRE",
+      "garment_code": "TEE",
+      "brand_code": "CC",
+      "style": "CC TEE",
+      "garment_group": "tshirt",
+      "size": "4X",
+      "sku": "CN18494-TEE-CC-SAPPHIRE-4X",
+      "base_price": 15,
+      "retail_price": 35.99
+    },
+    {
+      "product_title": "Embrace Change",
+      "art_code": "CN18494",
+      "phase1_color": "SAPPHIRE",
+      "actual_color": "ROYAL",
+      "garment_code": "TEE",
+      "brand_code": "GILDAN",
+      "style": "GILDAN TEE (ROYAL)",
+      "garment_group": "tshirt",
+      "size": "S",
+      "sku": "CN18494-TEE-GILDAN-ROYAL-S",
+      "base_price": 15,
+      "retail_price": 24.99
+    },
+    {
+      "product_title": "Embrace Change",
+      "art_code": "CN18494",
+      "phase1_color": "SAPPHIRE",
+      "actual_color": "ROYAL",
+      "garment_code": "TEE",
+      "brand_code": "GILDAN",
+      "style": "GILDAN TEE (ROYAL)",
+      "garment_group": "tshirt",
+      "size": "M",
+      "sku": "CN18494-TEE-GILDAN-ROYAL-M",
+      "base_price": 15,
+      "retail_price": 24.99
+    },
+    {
+      "product_title": "Embrace Change",
+      "art_code": "CN18494",
+      "phase1_color": "SAPPHIRE",
+      "actual_color": "ROYAL",
+      "garment_code": "TEE",
+      "brand_code": "GILDAN",
+      "style": "GILDAN TEE (ROYAL)",
+      "garment_group": "tshirt",
+      "size": "L",
+      "sku": "CN18494-TEE-GILDAN-ROYAL-L",
+      "base_price": 15,
+      "retail_price": 24.99
+    },
+    {
+      "product_title": "Embrace Change",
+      "art_code": "CN18494",
+      "phase1_color": "SAPPHIRE",
+      "actual_color": "ROYAL",
+      "garment_code": "TEE",
+      "brand_code": "GILDAN",
+      "style": "GILDAN TEE (ROYAL)",
+      "garment_group": "tshirt",
+      "size": "XL",
+      "sku": "CN18494-TEE-GILDAN-ROYAL-XL",
+      "base_price": 15,
+      "retail_price": 24.99
+    },
+    {
+      "product_title": "Embrace Change",
+      "art_code": "CN18494",
+      "phase1_color": "SAPPHIRE",
+      "actual_color": "ROYAL",
+      "garment_code": "TEE",
+      "brand_code": "GILDAN",
+      "style": "GILDAN TEE (ROYAL)",
+      "garment_group": "tshirt",
+      "size": "2X",
+      "sku": "CN18494-TEE-GILDAN-ROYAL-2X",
+      "base_price": 15,
+      "retail_price": 26.99
+    },
+    {
+      "product_title": "Embrace Change",
+      "art_code": "CN18494",
+      "phase1_color": "SAPPHIRE",
+      "actual_color": "ROYAL",
+      "garment_code": "TEE",
+      "brand_code": "GILDAN",
+      "style": "GILDAN TEE (ROYAL)",
+      "garment_group": "tshirt",
+      "size": "3X",
+      "sku": "CN18494-TEE-GILDAN-ROYAL-3X",
+      "base_price": 15,
+      "retail_price": 27.99
+    },
+    {
+      "product_title": "Embrace Change",
+      "art_code": "CN18494",
+      "phase1_color": "SAPPHIRE",
+      "actual_color": "ROYAL",
+      "garment_code": "TEE",
+      "brand_code": "GILDAN",
+      "style": "GILDAN TEE (ROYAL)",
+      "garment_group": "tshirt",
+      "size": "4X",
+      "sku": "CN18494-TEE-GILDAN-ROYAL-4X",
+      "base_price": 15,
+      "retail_price": 27.99
+    },
+    {
+      "product_title": "Embrace Change",
+      "art_code": "CN18494",
+      "phase1_color": "SAPPHIRE",
+      "actual_color": "ROYAL",
+      "garment_code": "TEE",
+      "brand_code": "GILDAN",
+      "style": "GILDAN TEE (ROYAL)",
+      "garment_group": "tshirt",
+      "size": "5X",
+      "sku": "CN18494-TEE-GILDAN-ROYAL-5X",
+      "base_price": 15,
+      "retail_price": 27.99
+    },
+    {
+      "product_title": "Embrace Change",
+      "art_code": "CN18494",
+      "phase1_color": "SAPPHIRE",
+      "actual_color": "ROYAL",
+      "garment_code": "YTEE",
+      "brand_code": "RS",
+      "style": "RS YTEE (ROYAL)",
+      "garment_group": "tshirt",
+      "size": "2T",
+      "sku": "CN18494-YTEE-RS-ROYAL-2T",
+      "base_price": 15,
+      "retail_price": 24.99
+    },
+    {
+      "product_title": "Embrace Change",
+      "art_code": "CN18494",
+      "phase1_color": "SAPPHIRE",
+      "actual_color": "ROYAL",
+      "garment_code": "YTEE",
+      "brand_code": "RS",
+      "style": "RS YTEE (ROYAL)",
+      "garment_group": "tshirt",
+      "size": "3T",
+      "sku": "CN18494-YTEE-RS-ROYAL-3T",
+      "base_price": 15,
+      "retail_price": 24.99
+    },
+    {
+      "product_title": "Embrace Change",
+      "art_code": "CN18494",
+      "phase1_color": "SAPPHIRE",
+      "actual_color": "ROYAL",
+      "garment_code": "YTEE",
+      "brand_code": "RS",
+      "style": "RS YTEE (ROYAL)",
+      "garment_group": "tshirt",
+      "size": "4T",
+      "sku": "CN18494-YTEE-RS-ROYAL-4T",
+      "base_price": 15,
+      "retail_price": 24.99
+    }
+  ],
+  "live_product_snapshots": [
+    {
+      "art_code": "CN18494",
+      "requested_product_title": "Embrace Change",
+      "resolved_by": "title:Embrace Change",
+      "product": {
+        "id": "gid://shopify/Product/8908313231514",
+        "title": "Embrace Change",
+        "handle": "embrace-change",
+        "option_names": [
+          "Style",
+          "Color",
+          "Size"
+        ],
+        "variants": [
+          {
+            "id": "gid://shopify/ProductVariant/47937130496154",
+            "sku": "CN18494-TEE-SOFT-SAPPHIRE-S",
+            "price": 30,
+            "compareAtPrice": null,
+            "inventoryPolicy": "CONTINUE",
+            "taxable": true,
+            "inventoryItem": {
+              "tracked": false,
+              "requiresShipping": true,
+              "sku": "CN18494-TEE-SOFT-SAPPHIRE-S"
+            },
+            "selectedOptions": [
+              {
+                "name": "Style",
+                "value": "Softstyle T-Shirt"
+              },
+              {
+                "name": "Color",
+                "value": "Sapphire"
+              },
+              {
+                "name": "Size",
+                "value": "S"
+              }
+            ]
+          },
+          {
+            "id": "gid://shopify/ProductVariant/47937130528922",
+            "sku": "CN18494-TEE-SOFT-SAPPHIRE-M",
+            "price": 30,
+            "compareAtPrice": null,
+            "inventoryPolicy": "CONTINUE",
+            "taxable": true,
+            "inventoryItem": {
+              "tracked": false,
+              "requiresShipping": true,
+              "sku": "CN18494-TEE-SOFT-SAPPHIRE-M"
+            },
+            "selectedOptions": [
+              {
+                "name": "Style",
+                "value": "Softstyle T-Shirt"
+              },
+              {
+                "name": "Color",
+                "value": "Sapphire"
+              },
+              {
+                "name": "Size",
+                "value": "M"
+              }
+            ]
+          },
+          {
+            "id": "gid://shopify/ProductVariant/47937130561690",
+            "sku": "CN18494-TEE-SOFT-SAPPHIRE-L",
+            "price": 30,
+            "compareAtPrice": null,
+            "inventoryPolicy": "CONTINUE",
+            "taxable": true,
+            "inventoryItem": {
+              "tracked": false,
+              "requiresShipping": true,
+              "sku": "CN18494-TEE-SOFT-SAPPHIRE-L"
+            },
+            "selectedOptions": [
+              {
+                "name": "Style",
+                "value": "Softstyle T-Shirt"
+              },
+              {
+                "name": "Color",
+                "value": "Sapphire"
+              },
+              {
+                "name": "Size",
+                "value": "L"
+              }
+            ]
+          },
+          {
+            "id": "gid://shopify/ProductVariant/47937130594458",
+            "sku": "CN18494-TEE-SOFT-SAPPHIRE-XL",
+            "price": 30,
+            "compareAtPrice": null,
+            "inventoryPolicy": "CONTINUE",
+            "taxable": true,
+            "inventoryItem": {
+              "tracked": false,
+              "requiresShipping": true,
+              "sku": "CN18494-TEE-SOFT-SAPPHIRE-XL"
+            },
+            "selectedOptions": [
+              {
+                "name": "Style",
+                "value": "Softstyle T-Shirt"
+              },
+              {
+                "name": "Color",
+                "value": "Sapphire"
+              },
+              {
+                "name": "Size",
+                "value": "XL"
+              }
+            ]
+          },
+          {
+            "id": "gid://shopify/ProductVariant/47937130627226",
+            "sku": "CN18494-TEE-SOFT-SAPPHIRE-2X",
+            "price": 30,
+            "compareAtPrice": null,
+            "inventoryPolicy": "CONTINUE",
+            "taxable": true,
+            "inventoryItem": {
+              "tracked": false,
+              "requiresShipping": true,
+              "sku": "CN18494-TEE-SOFT-SAPPHIRE-2X"
+            },
+            "selectedOptions": [
+              {
+                "name": "Style",
+                "value": "Softstyle T-Shirt"
+              },
+              {
+                "name": "Color",
+                "value": "Sapphire"
+              },
+              {
+                "name": "Size",
+                "value": "2XL"
+              }
+            ]
+          },
+          {
+            "id": "gid://shopify/ProductVariant/47937130659994",
+            "sku": "CN18494-TEE-SOFT-SAPPHIRE-3X",
+            "price": 30,
+            "compareAtPrice": null,
+            "inventoryPolicy": "CONTINUE",
+            "taxable": true,
+            "inventoryItem": {
+              "tracked": false,
+              "requiresShipping": true,
+              "sku": "CN18494-TEE-SOFT-SAPPHIRE-3X"
+            },
+            "selectedOptions": [
+              {
+                "name": "Style",
+                "value": "Softstyle T-Shirt"
+              },
+              {
+                "name": "Color",
+                "value": "Sapphire"
+              },
+              {
+                "name": "Size",
+                "value": "3XL"
+              }
+            ]
+          },
+          {
+            "id": "gid://shopify/ProductVariant/47937208189082",
+            "sku": "CN18494-TEE-CC-SAPPHIRE-S",
+            "price": 35,
+            "compareAtPrice": null,
+            "inventoryPolicy": "CONTINUE",
+            "taxable": true,
+            "inventoryItem": {
+              "tracked": false,
+              "requiresShipping": true,
+              "sku": "CN18494-TEE-CC-SAPPHIRE-S"
+            },
+            "selectedOptions": [
+              {
+                "name": "Style",
+                "value": "Comfort Colors Garment-Dyed Heavyweight T-Shirt"
+              },
+              {
+                "name": "Color",
+                "value": "Sapphire"
+              },
+              {
+                "name": "Size",
+                "value": "S"
+              }
+            ]
+          },
+          {
+            "id": "gid://shopify/ProductVariant/47937208221850",
+            "sku": "CN18494-TEE-CC-SAPPHIRE-M",
+            "price": 35,
+            "compareAtPrice": null,
+            "inventoryPolicy": "CONTINUE",
+            "taxable": true,
+            "inventoryItem": {
+              "tracked": false,
+              "requiresShipping": true,
+              "sku": "CN18494-TEE-CC-SAPPHIRE-M"
+            },
+            "selectedOptions": [
+              {
+                "name": "Style",
+                "value": "Comfort Colors Garment-Dyed Heavyweight T-Shirt"
+              },
+              {
+                "name": "Color",
+                "value": "Sapphire"
+              },
+              {
+                "name": "Size",
+                "value": "M"
+              }
+            ]
+          },
+          {
+            "id": "gid://shopify/ProductVariant/47937208254618",
+            "sku": "CN18494-TEE-CC-SAPPHIRE-L",
+            "price": 35,
+            "compareAtPrice": null,
+            "inventoryPolicy": "CONTINUE",
+            "taxable": true,
+            "inventoryItem": {
+              "tracked": false,
+              "requiresShipping": true,
+              "sku": "CN18494-TEE-CC-SAPPHIRE-L"
+            },
+            "selectedOptions": [
+              {
+                "name": "Style",
+                "value": "Comfort Colors Garment-Dyed Heavyweight T-Shirt"
+              },
+              {
+                "name": "Color",
+                "value": "Sapphire"
+              },
+              {
+                "name": "Size",
+                "value": "L"
+              }
+            ]
+          },
+          {
+            "id": "gid://shopify/ProductVariant/47937208287386",
+            "sku": "CN18494-TEE-CC-SAPPHIRE-XL",
+            "price": 35,
+            "compareAtPrice": null,
+            "inventoryPolicy": "CONTINUE",
+            "taxable": true,
+            "inventoryItem": {
+              "tracked": false,
+              "requiresShipping": true,
+              "sku": "CN18494-TEE-CC-SAPPHIRE-XL"
+            },
+            "selectedOptions": [
+              {
+                "name": "Style",
+                "value": "Comfort Colors Garment-Dyed Heavyweight T-Shirt"
+              },
+              {
+                "name": "Color",
+                "value": "Sapphire"
+              },
+              {
+                "name": "Size",
+                "value": "XL"
+              }
+            ]
+          },
+          {
+            "id": "gid://shopify/ProductVariant/47937208320154",
+            "sku": "CN18494-TEE-CC-SAPPHIRE-2X",
+            "price": 35,
+            "compareAtPrice": null,
+            "inventoryPolicy": "CONTINUE",
+            "taxable": true,
+            "inventoryItem": {
+              "tracked": false,
+              "requiresShipping": true,
+              "sku": "CN18494-TEE-CC-SAPPHIRE-2X"
+            },
+            "selectedOptions": [
+              {
+                "name": "Style",
+                "value": "Comfort Colors Garment-Dyed Heavyweight T-Shirt"
+              },
+              {
+                "name": "Color",
+                "value": "Sapphire"
+              },
+              {
+                "name": "Size",
+                "value": "2XL"
+              }
+            ]
+          },
+          {
+            "id": "gid://shopify/ProductVariant/47937208352922",
+            "sku": "CN18494-TEE-CC-SAPPHIRE-3X",
+            "price": 35,
+            "compareAtPrice": null,
+            "inventoryPolicy": "CONTINUE",
+            "taxable": true,
+            "inventoryItem": {
+              "tracked": false,
+              "requiresShipping": true,
+              "sku": "CN18494-TEE-CC-SAPPHIRE-3X"
+            },
+            "selectedOptions": [
+              {
+                "name": "Style",
+                "value": "Comfort Colors Garment-Dyed Heavyweight T-Shirt"
+              },
+              {
+                "name": "Color",
+                "value": "Sapphire"
+              },
+              {
+                "name": "Size",
+                "value": "3XL"
+              }
+            ]
+          },
+          {
+            "id": "gid://shopify/ProductVariant/47937208385690",
+            "sku": "CN18494-TEE-CC-SAPPHIRE-4X",
+            "price": 35,
+            "compareAtPrice": null,
+            "inventoryPolicy": "CONTINUE",
+            "taxable": true,
+            "inventoryItem": {
+              "tracked": false,
+              "requiresShipping": true,
+              "sku": "CN18494-TEE-CC-SAPPHIRE-4X"
+            },
+            "selectedOptions": [
+              {
+                "name": "Style",
+                "value": "Comfort Colors Garment-Dyed Heavyweight T-Shirt"
+              },
+              {
+                "name": "Color",
+                "value": "Sapphire"
+              },
+              {
+                "name": "Size",
+                "value": "4XL"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

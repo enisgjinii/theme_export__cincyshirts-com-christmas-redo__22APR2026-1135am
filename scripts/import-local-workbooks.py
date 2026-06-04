@@ -16,6 +16,7 @@ DESIGN_WORKBOOK = ROOT / "Gravy Keg Design List.xlsx"
 PRODUCT_REVIEW_OUTPUT = DATA_DIR / "product-review.json"
 
 ART_RE = re.compile(r"^CN\d{4,5}$", re.I)
+SIZE_RE = re.compile(r"^(XS|S|M|L|XL|[2-9]X|[2-9]XL|[2-6]T)$", re.I)
 
 
 def fail(message):
@@ -94,7 +95,7 @@ def import_garment_catalog():
             except (TypeError, ValueError):
                 retail_price = None
 
-            if garment_code == "UNKNOWN" or brand_code == "UNKNOWN" or not color or not size_token or retail_price is None:
+            if garment_code == "UNKNOWN" or brand_code == "UNKNOWN" or not color or not size_token or not SIZE_RE.match(size_token) or retail_price is None:
                 skipped.append({"sheet": sheet_name, "row": row_number, "garment": garment_name, "brand": brand_name, "reason": "unmapped_or_incomplete"})
                 continue
 

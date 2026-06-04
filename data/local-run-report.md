@@ -1,8 +1,8 @@
 # Local Phase 1 Run Report
 
-Generated: 2026-06-04T00:10:53.670Z
+Generated: 2026-06-04T00:32:21.142Z
 Dry run: true
-Latest snapshot: snapshot-2026-05-13T14-19-00.544Z.json
+Latest snapshot: snapshot-2026-06-04T00-31-52.763Z.json
 
 ## Summary
 
@@ -1645,5 +1645,5 @@ Latest snapshot: snapshot-2026-05-13T14-19-00.544Z.json
 - Shopify live mutation: not executed when DRY_RUN=true
 - Phase gate: Cincy Shirts only, single color_phase1 per design
 - Review output before approval: data/sku-map.json
-- Review snapshot before rollback planning: data/snapshot-2026-05-13T14-19-00.544Z.json
+- Review snapshot before rollback planning: data/snapshot-2026-06-04T00-31-52.763Z.json
 

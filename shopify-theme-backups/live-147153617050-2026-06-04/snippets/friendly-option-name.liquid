@@ -1,0 +1,32 @@
+{%- liquid
+  assign display_name = option.name | default: ''
+  assign option_name_downcase = display_name | downcase
+  assign tee_quality_count = 0
+  assign non_tee_count = 0
+  assign is_style_like_option = false
+
+  if option_name_downcase contains 'style' or option_name_downcase contains 'garment' or option_name_downcase contains 'quality'
+    assign is_style_like_option = true
+  endif
+
+  if option != blank and is_style_like_option
+    for option_value in option.values
+      assign raw_option_label = option_value.name | default: option_value | strip
+      assign base_option_label = raw_option_label | split: ' (' | first | strip
+
+      case base_option_label
+        when 'GILDAN TEE', 'NEXT TEE', 'CC TEE', 'BELLA TEE'
+          assign tee_quality_count = tee_quality_count | plus: 1
+        else
+          assign non_tee_count = non_tee_count | plus: 1
+      endcase
+    endfor
+
+    if tee_quality_count > 1 and non_tee_count == 0
+      assign display_name = 'T-Shirt Quality'
+    elsif tee_quality_count > 1 and non_tee_count > 0
+      assign display_name = 'Style & Quality'
+    endif
+  endif
+-%}
+{{- display_name -}}

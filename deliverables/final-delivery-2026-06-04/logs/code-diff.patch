@@ -1,68 +1,85 @@
-diff --git a/blocks/ai_gen_block_89b7343.liquid b/blocks/ai_gen_block_89b7343.liquid
-index 28db7bd..0bae233 100644
---- a/blocks/ai_gen_block_89b7343.liquid
-+++ b/blocks/ai_gen_block_89b7343.liquid
-@@ -279,6 +279,8 @@
-                     src="{{ overlay_image | image_url: width: 1200 }}"
-                     alt="{{ overlay_image.alt | escape }}"
-                     loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
-+                    width="{{ overlay_image.width }}"
-+                    height="{{ overlay_image.height }}"
-                     class="ai-slideshow-overlay-image-{{ ai_gen_id }} {% if overlay_full_width %}full-width{% endif %}"
-                     style="
-                       max-height: {{ overlay_height_desktop }}px;
-@@ -291,6 +293,8 @@
-                 src="{{ overlay_image | image_url: width: 1200 }}"
-                 alt="{{ overlay_image.alt | escape }}"
-                 loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
-+                width="{{ overlay_image.width }}"
-+                height="{{ overlay_image.height }}"
-                 class="ai-slideshow-overlay-image-{{ ai_gen_id }} {% if overlay_full_width %}full-width{% endif %}"
-                 style="
-                   max-height: {{ overlay_height_desktop }}px;
-diff --git a/layout/theme.liquid b/layout/theme.liquid
-index 328a28d..ac9eaee 100644
---- a/layout/theme.liquid
-+++ b/layout/theme.liquid
-@@ -66,7 +66,7 @@ NOTE TO DEVELOPERS: welcome to Impact theme! We hope that you will enjoy editing
+diff --git a/package.json b/package.json
+index 2403328..b2570ca 100644
+--- a/package.json
++++ b/package.json
+@@ -15,9 +15,10 @@
+     "validate": "node scripts/validate-catalog.js",
+     "generate": "node scripts/generate-skus.js",
+     "stage": "node scripts/create-staged-sku-map.js",
+-    "stage:dry-run": "npm run stage && SKU_MAP_INPUT=data/staged-sku-map.json node scripts/push-variants.js",
++    "stage:dry-run": "STAGED_ART_CODES=CN18494 npm run stage && SKU_MAP_INPUT=data/staged-sku-map.json node scripts/push-variants.js",
+     "report": "node scripts/local-report.js",
+-    "local": "npm run validate && npm run generate && npm run push && npm run rollback && npm run report",
++    "local": "npm run validate && npm run generate && npm run report",
++    "local:shopify": "STAGED_ART_CODES=CN18494 npm run stage && SKU_MAP_INPUT=data/staged-sku-map.json node scripts/push-variants.js && npm run rollback",
+     "refresh": "npm run import:local && npm run local",
+     "preview": "node scripts/preview-admin.js",
+     "push": "node scripts/push-variants.js",
+diff --git a/scripts/import-local-workbooks.py b/scripts/import-local-workbooks.py
+index 0a4ebae..25441a2 100644
+--- a/scripts/import-local-workbooks.py
++++ b/scripts/import-local-workbooks.py
+@@ -16,6 +16,7 @@ DESIGN_WORKBOOK = ROOT / "Gravy Keg Design List.xlsx"
+ PRODUCT_REVIEW_OUTPUT = DATA_DIR / "product-review.json"
  
-     <link href="https://trustspot.io/index.php/api/pub/product_widget_css/7137/widget.css" rel="stylesheet" type="text/css"/>
-     <script>trustspot_key='a3ecbdec427207c852d5eaeafcfac8a17e0f4fb93d1a7ba486227ef0e8114aee47e939a3af72bb29e02e49e1ac7524700c56c6bc02892d4736c87b874a8d3c56';</script>
--    <script src="https://trustspot.io/assets/js/trustspot_product_reviews.js"></script>
-+    <script src="https://trustspot.io/assets/js/trustspot_product_reviews.js" defer></script>
-   </head>
- 
-   <body class="{% if settings.zoom_image_on_hover %}zoom-image--enabled{% endif %}">
-@@ -102,4 +102,4 @@ NOTE TO DEVELOPERS: welcome to Impact theme! We hope that you will enjoy editing
+ ART_RE = re.compile(r"^CN\d{4,5}$", re.I)
++SIZE_RE = re.compile(r"^(XS|S|M|L|XL|[2-9]X|[2-9]XL|[2-6]T)$", re.I)
  
  
-   </body>
--</html>
-\ No newline at end of file
-+</html>
-diff --git a/snippets/css-variables.liquid b/snippets/css-variables.liquid
-index 173eefd..16b236a 100644
---- a/snippets/css-variables.liquid
-+++ b/snippets/css-variables.liquid
-@@ -218,10 +218,10 @@ note that this may have impact on different places.
-      */
+ def fail(message):
+@@ -94,7 +95,7 @@ def import_garment_catalog():
+             except (TypeError, ValueError):
+                 retail_price = None
  
-     --stagger-products-reveal-opacity: {% if settings.stagger_products_apparition %}0{% else %}1{% endif %};
--    --cursor-close-svg-url: url({{ 'cursor-close.svg' | asset_url }});
--    --cursor-zoom-in-svg-url: url({{ 'cursor-zoom-in.svg' | asset_url }});
--    --cursor-zoom-out-svg-url: url({{ 'cursor-zoom-out.svg' | asset_url }});
--    --checkmark-svg-url: url({{ 'checkmark.svg' | asset_url }});
-+    --cursor-close-svg-url: url({{ 'cursor-close.svg.liquid' | asset_url }});
-+    --cursor-zoom-in-svg-url: url({{ 'cursor-zoom-in.svg.liquid' | asset_url }});
-+    --cursor-zoom-out-svg-url: url({{ 'cursor-zoom-out.svg.liquid' | asset_url }});
-+    --checkmark-svg-url: url({{ 'checkmark.svg.liquid' | asset_url }});
-   }
+-            if garment_code == "UNKNOWN" or brand_code == "UNKNOWN" or not color or not size_token or retail_price is None:
++            if garment_code == "UNKNOWN" or brand_code == "UNKNOWN" or not color or not size_token or not SIZE_RE.match(size_token) or retail_price is None:
+                 skipped.append({"sheet": sheet_name, "row": row_number, "garment": garment_name, "brand": brand_name, "reason": "unmapped_or_incomplete"})
+                 continue
  
-   [dir="rtl"]:root {
-@@ -352,4 +352,4 @@ note that this may have impact on different places.
+diff --git a/scripts/push-variants.js b/scripts/push-variants.js
+index 443356b..913a503 100644
+--- a/scripts/push-variants.js
++++ b/scripts/push-variants.js
+@@ -340,12 +340,26 @@ async function main() {
+ 
+   for (const variants of Object.values(variantsByProduct)) {
+     const sampleVariant = variants[0];
+-    const resolved = await resolveShopifyProduct({
+-      shopifyGraphQL,
+-      title: sampleVariant.product_title,
+-      artCode: sampleVariant.art_code,
+-      logPrefix: '[push]',
+-    });
++    let resolved;
++
++    try {
++      resolved = await resolveShopifyProduct({
++        shopifyGraphQL,
++        title: sampleVariant.product_title,
++        artCode: sampleVariant.art_code,
++        logPrefix: '[push]',
++      });
++    } catch (error) {
++      if (!dryRun) {
++        throw error;
++      }
++
++      resolved = {
++        product: null,
++        resolution: 'resolution-error',
++        error: error.message,
++      };
++    }
+ 
+     if (resolved.product) {
+       liveSnapshots.push(buildLiveSnapshotRecord(sampleVariant, resolved.resolution, resolved.product));
+@@ -370,7 +384,8 @@ async function main() {
+     console.log('[push] DRY_RUN=true -> no Shopify mutations executed.');
+     for (const plan of productPlans) {
+       if (!plan.resolved.product) {
+-        console.log(`[push] Dry run resolution: ${plan.sampleVariant.art_code} (${plan.sampleVariant.product_title}) -> not found in Shopify.`);
++        const reason = plan.resolved.error ? `resolution blocked: ${plan.resolved.error}` : 'not found in Shopify';
++        console.log(`[push] Dry run resolution: ${plan.sampleVariant.art_code} (${plan.sampleVariant.product_title}) -> ${reason}.`);
+         continue;
        }
  
-   {%- endcase -%}
--</style>
-\ No newline at end of file
-+</style>

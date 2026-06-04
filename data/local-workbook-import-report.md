@@ -1,6 +1,6 @@
 # Local Workbook Import Report
 
-Generated: 2026-04-29T13:24:03.118413+00:00
+Generated: 2026-06-04T00:32:20.232171+00:00
 
 ## Inputs
 
@@ -13,7 +13,7 @@ Generated: 2026-04-29T13:24:03.118413+00:00
 - Products imported: 1944
 - Master List CN products found: 6587
 - Current SKUs imported: 5647
-- Garment rows skipped: 1060
+- Garment rows skipped: 1074
 - Product rows skipped: 810
 - Products with multiple source colors: 455
 - Product review queue items: 5130
@@ -393,6 +393,104 @@ Generated: 2026-04-29T13:24:03.118413+00:00
 [
   {
     "sheet": "T SHIRTS",
+    "row": 884,
+    "garment": "TODDLER T SHIRT",
+    "brand": "RABBIT SKINS 3321",
+    "reason": "unmapped_or_incomplete"
+  },
+  {
+    "sheet": "T SHIRTS",
+    "row": 888,
+    "garment": "TODDLER T SHIRT",
+    "brand": "RABBIT SKINS 3321",
+    "reason": "unmapped_or_incomplete"
+  },
+  {
+    "sheet": "T SHIRTS",
+    "row": 892,
+    "garment": "TODDLER T SHIRT",
+    "brand": "RABBIT SKINS 3321",
+    "reason": "unmapped_or_incomplete"
+  },
+  {
+    "sheet": "T SHIRTS",
+    "row": 896,
+    "garment": "TODDLER T SHIRT",
+    "brand": "RABBIT SKINS 3321",
+    "reason": "unmapped_or_incomplete"
+  },
+  {
+    "sheet": "T SHIRTS",
+    "row": 900,
+    "garment": "TODDLER T SHIRT",
+    "brand": "RABBIT SKINS 3321",
+    "reason": "unmapped_or_incomplete"
+  },
+  {
+    "sheet": "T SHIRTS",
+    "row": 904,
+    "garment": "TODDLER T SHIRT",
+    "brand": "RABBIT SKINS 3321",
+    "reason": "unmapped_or_incomplete"
+  },
+  {
+    "sheet": "T SHIRTS",
+    "row": 908,
+    "garment": "TODDLER T SHIRT",
+    "brand": "RABBIT SKINS 3321",
+    "reason": "unmapped_or_incomplete"
+  },
+  {
+    "sheet": "T SHIRTS",
+    "row": 912,
+    "garment": "TODDLER T SHIRT",
+    "brand": "RABBIT SKINS 3321",
+    "reason": "unmapped_or_incomplete"
+  },
+  {
+    "sheet": "T SHIRTS",
+    "row": 916,
+    "garment": "TODDLER T SHIRT",
+    "brand": "RABBIT SKINS 3321",
+    "reason": "unmapped_or_incomplete"
+  },
+  {
+    "sheet": "T SHIRTS",
+    "row": 920,
+    "garment": "TODDLER T SHIRT",
+    "brand": "RABBIT SKINS 3321",
+    "reason": "unmapped_or_incomplete"
+  },
+  {
+    "sheet": "T SHIRTS",
+    "row": 924,
+    "garment": "TODDLER T SHIRT",
+    "brand": "RABBIT SKINS 3321",
+    "reason": "unmapped_or_incomplete"
+  },
+  {
+    "sheet": "T SHIRTS",
+    "row": 928,
+    "garment": "TODDLER T SHIRT",
+    "brand": "RABBIT SKINS 3321",
+    "reason": "unmapped_or_incomplete"
+  },
+  {
+    "sheet": "T SHIRTS",
+    "row": 932,
+    "garment": "TODDLER T SHIRT",
+    "brand": "RABBIT SKINS 3321",
+    "reason": "unmapped_or_incomplete"
+  },
+  {
+    "sheet": "T SHIRTS",
+    "row": 936,
+    "garment": "TODDLER T SHIRT",
+    "brand": "RABBIT SKINS 3321",
+    "reason": "unmapped_or_incomplete"
+  },
+  {
+    "sheet": "T SHIRTS",
     "row": 1027,
     "garment": null,
     "brand": null,
@@ -464,104 +562,6 @@ Generated: 2026-04-29T13:24:03.118413+00:00
   {
     "sheet": "T SHIRTS",
     "row": 1037,
-    "garment": null,
-    "brand": null,
-    "reason": "unmapped_or_incomplete"
-  },
-  {
-    "sheet": "T SHIRTS",
-    "row": 1038,
-    "garment": null,
-    "brand": null,
-    "reason": "unmapped_or_incomplete"
-  },
-  {
-    "sheet": "T SHIRTS",
-    "row": 1039,
-    "garment": null,
-    "brand": null,
-    "reason": "unmapped_or_incomplete"
-  },
-  {
-    "sheet": "T SHIRTS",
-    "row": 1040,
-    "garment": null,
-    "brand": null,
-    "reason": "unmapped_or_incomplete"
-  },
-  {
-    "sheet": "T SHIRTS",
-    "row": 1041,
-    "garment": null,
-    "brand": null,
-    "reason": "unmapped_or_incomplete"
-  },
-  {
-    "sheet": "T SHIRTS",
-    "row": 1042,
-    "garment": null,
-    "brand": null,
-    "reason": "unmapped_or_incomplete"
-  },
-  {
-    "sheet": "T SHIRTS",
-    "row": 1043,
-    "garment": null,
-    "brand": null,
-    "reason": "unmapped_or_incomplete"
-  },
-  {
-    "sheet": "T SHIRTS",
-    "row": 1044,
-    "garment": null,
-    "brand": null,
-    "reason": "unmapped_or_incomplete"
-  },
-  {
-    "sheet": "T SHIRTS",
-    "row": 1045,
-    "garment": null,
-    "brand": null,
-    "reason": "unmapped_or_incomplete"
-  },
-  {
-    "sheet": "T SHIRTS",
-    "row": 1046,
-    "garment": null,
-    "brand": null,
-    "reason": "unmapped_or_incomplete"
-  },
-  {
-    "sheet": "T SHIRTS",
-    "row": 1047,
-    "garment": null,
-    "brand": null,
-    "reason": "unmapped_or_incomplete"
-  },
-  {
-    "sheet": "T SHIRTS",
-    "row": 1048,
-    "garment": null,
-    "brand": null,
-    "reason": "unmapped_or_incomplete"
-  },
-  {
-    "sheet": "T SHIRTS",
-    "row": 1049,
-    "garment": null,
-    "brand": null,
-    "reason": "unmapped_or_incomplete"
-  },
-  {
-    "sheet": "T SHIRTS",
-    "row": 1050,
-    "garment": null,
-    "brand": null,
-    "reason": "unmapped_or_incomplete"
-  },
-  {
-    "sheet": "T SHIRTS",
-    "row": 1051,
     "garment": null,
     "brand": null,
     "reason": "unmapped_or_incomplete"
