@@ -1,14 +1,14 @@
 # Source Data Audit
 
-Generated: 2026-04-29T13:01:07.976Z
+Generated: 2026-06-04T00:10:44.755Z
 
 ## Product Workbook
 
 - Workbook: 1FOTlS_EjSgcrJcy12DT_36kcwG4-r98tQkiWiyn12I8
-- Master List rows with art-like code: 13412
-- Master List CN rows: 6344
-- Master List CN 4-digit rows: 2902
-- Master List CN 5-digit rows: 3311
+- Master List rows with art-like code: 13520
+- Master List CN rows: 6408
+- Master List CN 4-digit rows: 2903
+- Master List CN 5-digit rows: 3372
 - CS HIT DETAIL data rows: 5878
 - CS HIT DETAIL CN art rows: 5342
 - CS HIT DETAIL rows with current SKU: 5612
@@ -18,17 +18,17 @@ Generated: 2026-04-29T13:01:07.976Z
 | Key | Count |
 | --- | ---: |
 | AT | 51 |
-| CN | 6344 |
-| CS | 16 |
+| CN | 6408 |
+| CS | 15 |
 | CU | 91 |
-| DF | 1653 |
+| DF | 1677 |
 | FC | 1085 |
 | FN | 8 |
 | GG | 2 |
 | ITC | 1869 |
 | MU | 5 |
 | ON | 1 |
-| OS | 1996 |
+| OS | 2017 |
 | OSS | 13 |
 | RT | 47 |
 | US | 231 |

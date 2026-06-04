@@ -1,15 +1,17 @@
 # Staged Shopify Test Report
 
-Generated: 2026-05-09T08:39:35.571Z
+Generated: 2026-06-04T00:10:00.377Z
 Source variants: 104757
-Staged products: 1
-Staged variants: 80
-Filter mode: STAGED_ART_CODES
+Staged products: 3
+Staged variants: 245
+Filter mode: STAGED_LIMIT
 
 ## Selected Products
 
 | Art Code | Product | Phase 1 Color | Variants |
 |---|---|---:|---:|
+| CN10048 | Apparently I'm an NKU fan - Keep Cincinnati | WHITE | 85 |
+| CN10119 | GL64000 | BLACK | 80 |
 | CN10124 | Bengal Tiger Cincy Unisex | BLACK | 80 |
 
 ## Dry-Run Command
