@@ -1,0 +1,20 @@
+[push] SKU map input: data/skyline-staged-sku-map.json
+[push] Snapshot saved: data/snapshot-2026-06-09T17-16-22.586Z.json
+[push] Prepared products: 14
+[push] Prepared variants: 829
+[push] Exact sync mode: false
+[push] DRY_RUN=true -> no Shopify mutations executed.
+[push] Dry run resolution: CN11071 -> Skyline Chili Hat Trick (title:Skyline Chili Hat Trick) | existing=24, matching=0, repurpose=0, create=43, delete_legacy=0
+[push] Dry run resolution: CN15620 -> Skyline Retro Sign Cin Cin Nati (title:Skyline Retro Sign Cin Cin Nati) | existing=18, matching=0, repurpose=0, create=85, delete_legacy=0
+[push] Dry run resolution: CN15645 -> Inaugural Cincinnati Chili Week 2024 Skyline (title:Inaugural Cincinnati Chili Week 2024 Skyline) | existing=7, matching=0, repurpose=0, create=18, delete_legacy=0
+[push] Dry run resolution: CN15798 -> The Way Of The Irish - Skyline Chili (title:The Way Of The Irish - Skyline Chili) | existing=20, matching=0, repurpose=0, create=80, delete_legacy=0
+[push] Dry run resolution: CN15932 -> Today's Lineup - Skyline Chili (title:Today's Lineup - Skyline Chili) | existing=12, matching=0, repurpose=0, create=76, delete_legacy=0
+[push] Dry run resolution: CN16485 -> 75 Years of Skyline Chili (title:75 Years of Skyline Chili) | existing=17, matching=0, repurpose=0, create=64, delete_legacy=0
+[push] Dry run resolution: CN17045 -> It's Alive - Skyline Chili Halloween 3-Way (title:It's Alive - Skyline Chili Halloween 3-Way) | existing=18, matching=0, repurpose=0, create=80, delete_legacy=0
+[push] Dry run resolution: CN17046 -> Skyline Chili Halloween Jingle (title:Skyline Chili Halloween Jingle) | existing=18, matching=0, repurpose=0, create=43, delete_legacy=0
+[push] Dry run resolution: CN17084 -> Don't Forget The Milk And Coneys (title:Don't Forget The Milk And Coneys) | existing=28, matching=0, repurpose=0, create=85, delete_legacy=0
+[push] Dry run resolution: CN17086 -> We Wish You A Coney Christmas Snow Globe (title:We Wish You A Coney Christmas Snow Globe) | existing=28, matching=0, repurpose=0, create=8, delete_legacy=0
+[push] Dry run resolution: CN17860 -> Cheese Coney Club (art_code:CN17860) | existing=12, matching=0, repurpose=0, create=80, delete_legacy=0
+[push] Dry run resolution: CN18058 -> Skyline Bear (art_code:CN18058) | existing=32, matching=0, repurpose=0, create=53, delete_legacy=0
+[push] Dry run resolution: CN18099 -> Baby It's Chili Outside | Skyline (title:Baby It's Chili Outside | Skyline) | existing=8, matching=0, repurpose=0, create=57, delete_legacy=0
+[push] Dry run resolution: CN18101 -> Skyline Sweater | Skyline (title:Skyline Sweater | Skyline) | existing=8, matching=0, repurpose=0, create=57, delete_legacy=0

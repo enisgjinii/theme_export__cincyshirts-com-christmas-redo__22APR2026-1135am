@@ -1,0 +1,62 @@
+[push] SKU map input: data/skyline-staged-sku-map.json
+[push] Snapshot saved: data/snapshot-2026-06-09T17-16-36.241Z.json
+[push] Prepared products: 14
+[push] Prepared variants: 829
+[push] Exact sync mode: false
+[push] Processing product: Skyline Chili Hat Trick (CN11071)
+[push] Resolved live product: Skyline Chili Hat Trick (title:Skyline Chili Hat Trick)
+[push] Sync plan -> update 0, create 43, delete legacy 0
+[push] Creating 43 variants for product gid://shopify/Product/7340811419802...
+[push] Processing product: Skyline Retro Sign Cin Cin Nati (CN15620)
+[push] Resolved live product: Skyline Retro Sign Cin Cin Nati (title:Skyline Retro Sign Cin Cin Nati)
+[push] Sync plan -> update 0, create 85, delete legacy 0
+[push] Creating 85 variants for product gid://shopify/Product/8053316550810...
+[push] Processing product: Inaugural Cincinnati Chili Week 2024 Skyline (CN15645)
+[push] Resolved live product: Inaugural Cincinnati Chili Week 2024 Skyline (title:Inaugural Cincinnati Chili Week 2024 Skyline)
+[push] Sync plan -> update 0, create 18, delete legacy 0
+[push] Creating 18 variants for product gid://shopify/Product/8056973033626...
+[push] Processing product: The Way Of The Irish - Skyline Chili (CN15798)
+[push] Resolved live product: The Way Of The Irish - Skyline Chili (title:The Way Of The Irish - Skyline Chili)
+[push] Sync plan -> update 0, create 80, delete legacy 0
+[push] Creating 80 variants for product gid://shopify/Product/8076943589530...
+[push] Processing product: Today's Lineup - Skyline Chili (CN15932)
+[push] Resolved live product: Today's Lineup - Skyline Chili (title:Today's Lineup - Skyline Chili)
+[push] Sync plan -> update 0, create 76, delete legacy 0
+[push] Creating 76 variants for product gid://shopify/Product/8096637714586...
+[push] Processing product: 75 Years of Skyline Chili (CN16485)
+[push] Resolved live product: 75 Years of Skyline Chili (title:75 Years of Skyline Chili)
+[push] Sync plan -> update 0, create 64, delete legacy 0
+[push] Creating 64 variants for product gid://shopify/Product/8278829727898...
+[push] Processing product: It's Alive - Skyline Chili Halloween 3-Way (CN17045)
+[push] Resolved live product: It's Alive - Skyline Chili Halloween 3-Way (title:It's Alive - Skyline Chili Halloween 3-Way)
+[push] Sync plan -> update 0, create 80, delete legacy 0
+[push] Creating 80 variants for product gid://shopify/Product/8378247708826...
+[push] Processing product: Skyline Chili Halloween Jingle (CN17046)
+[push] Resolved live product: Skyline Chili Halloween Jingle (title:Skyline Chili Halloween Jingle)
+[push] Sync plan -> update 0, create 43, delete legacy 0
+[push] Creating 43 variants for product gid://shopify/Product/8378249576602...
+[push] Processing product: Don't Forget The Milk And Coneys (CN17084)
+[push] Resolved live product: Don't Forget The Milk And Coneys (title:Don't Forget The Milk And Coneys)
+[push] Sync plan -> update 0, create 85, delete legacy 0
+[push] Creating 85 variants for product gid://shopify/Product/8382163189914...
+[push] Processing product: We Wish You A Coney Christmas Snow Globe (CN17086)
+[push] Resolved live product: We Wish You A Coney Christmas Snow Globe (title:We Wish You A Coney Christmas Snow Globe)
+[push] Sync plan -> update 0, create 8, delete legacy 0
+[push] Creating 8 variants for product gid://shopify/Product/8382167285914...
+[push] Processing product: cheese coney club (CN17860)
+[push] Resolved live product: Cheese Coney Club (art_code:CN17860)
+[push] Sync plan -> update 0, create 80, delete legacy 0
+[push] Creating 80 variants for product gid://shopify/Product/8599098032282...
+[push] Processing product: skyline bear (CN18058)
+[push] Resolved live product: Skyline Bear (art_code:CN18058)
+[push] Sync plan -> update 0, create 53, delete legacy 0
+[push] Creating 53 variants for product gid://shopify/Product/8675052060826...
+[push] Processing product: Baby It's Chili Outside | Skyline (CN18099)
+[push] Resolved live product: Baby It's Chili Outside | Skyline (title:Baby It's Chili Outside | Skyline)
+[push] Sync plan -> update 0, create 57, delete legacy 0
+[push] Creating 57 variants for product gid://shopify/Product/8682838884506...
+[push] Processing product: Skyline Sweater | Skyline (CN18101)
+[push] Resolved live product: Skyline Sweater | Skyline (title:Skyline Sweater | Skyline)
+[push] Sync plan -> update 0, create 57, delete legacy 0
+[push] Creating 57 variants for product gid://shopify/Product/8682844553370...
+[push] Successfully completed live push.

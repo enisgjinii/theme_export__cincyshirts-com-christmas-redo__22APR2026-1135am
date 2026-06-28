@@ -1,0 +1,12 @@
+
+> cincyshirts-variant-pipeline@0.1.0 stage:skyline
+> STAGED_TAG=skyline node scripts/stage-tagged-products.js
+
+[stage-tag] Fetching Shopify products tagged 'skyline'...
+[stage-tag] Shopify tagged products: 95
+[stage-tag] Staged products: 14
+[stage-tag] Staged variants: 829
+[stage-tag] Unmatched tagged products: 81
+[stage-tag] Wrote data/skyline-staged-sku-map.json
+[stage-tag] Wrote data/skyline-shopify-products.json
+[stage-tag] Wrote data/skyline-staged-run-report.md
