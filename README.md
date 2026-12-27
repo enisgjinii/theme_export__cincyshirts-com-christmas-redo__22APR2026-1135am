@@ -63,3 +63,16 @@ This workspace includes a local-first pipeline for Cincy Shirts Phase 1 (single-
 The local workflow does not mutate Shopify when `DRY_RUN=true`.
 
 Even if `DRY_RUN=false`, live push and rollback refuse to run unless `LIVE_SHOPIFY_APPROVED=true` is also set. Do not set that flag until dry-run output, collision checks, staging tests, and rollback path are approved.
+
+---
+
+## Author & maintainer
+
+**Enis Gjini** — Full-Stack Engineer & founder of [ANEN Builds](https://anenbuilds.com)  
+Kosovo · Available worldwide
+
+I build software for products that don't fit into templates — real-time 3D configurators, custom commerce platforms, business software and AI-powered tools — from the first interface to the infrastructure behind it.
+
+**Cincy Shirts — Christmas Theme Export & Variant Pipeline** is part of my project portfolio. It is built with Express. See [AUTHOR.md](AUTHOR.md) for my full profile.
+
+[GitHub](https://github.com/enisgjinii) · [Portfolio](https://enis-gjini.framer.website/) · [ANEN Builds](https://anenbuilds.com) · [LinkedIn](https://linkedin.com/in/enisgjinii) · [hello@enis.dev](mailto:hello@enis.dev)
